@@ -7,13 +7,11 @@
 # 70 s stops the programme's timeline.
 #
 # The subject of this UC is a Player that predates this specification, on
-# any device. context/04 states it "uniform across device classes D1..D5" and
-# its Coverage row reads "primary continues (legacy)" in every cell; G.10
-# says the same for "D1 to D5". So the outcomes for D1..D5 here are those of
-# a legacy Player on that class's hardware, identical to `legacy`. The
-# format gives D1..D5 the R3.1 rows of a Player of this specification; a
-# Player of this specification on these documents follows G.9 instead, whose
-# overlay resolution document Annex G does not contain.
+# any device: context/04 states its expected behaviour for the Legacy Player
+# ("uniform across device classes D1..D5"), and its Coverage row has "—" in
+# every D1..D5 cell, so the vector has the `legacy` outcome only. A Player of
+# this specification on these documents is UC-17's subject (Annex G.9 refers
+# there).
 #
 # G.2-1 has three Events with @id 1 (the insertion, the overlay window, the
 # pause window), each in an EventStream of its own scheme; the opportunity
@@ -22,7 +20,7 @@
 # as the absence of any request to their URIs (G.7, R-BC-1, R-BC-2).
 format: sgai-scenario/1
 uc: UC-07
-uc_sha256: c179d0cea8087cac192295684d4db0fc10a0e524ceae3263d8ef766552803661
+uc_sha256: 2addad9906d3a4c811457bcb6e4074b0810b8d032363def085e1d3a81731bb96
 timescale: 1000
 tolerance: 250
 play_from: 830000
@@ -35,11 +33,6 @@ fixtures:
   - path: examples/annex-g/G.5-1.mpd
     url: https://ads-cdn.example.com/cr/701/cr701.mpd
 player_capabilities:
-  D1: {sgai-video-decoders: 2, sgai-image-over-video: 1, sgai-html-over-video: 1, sgai-custom-layout: 0, sgai-ad-audio: 0}
-  D2: {sgai-video-decoders: 2, sgai-image-over-video: 0, sgai-html-over-video: 0, sgai-custom-layout: 0, sgai-ad-audio: 0}
-  D3: {sgai-video-decoders: 1, sgai-image-over-video: 1, sgai-html-over-video: 1, sgai-custom-layout: 0, sgai-ad-audio: 0}
-  D4: {sgai-video-decoders: 1, sgai-image-over-video: 1, sgai-html-over-video: 0, sgai-custom-layout: 0, sgai-ad-audio: 0}
-  D5: {sgai-video-decoders: 1, sgai-image-over-video: 0, sgai-html-over-video: 0, sgai-custom-layout: 0, sgai-ad-audio: 0}
   legacy: {predates_spec: true}
 # A legacy Player discloses nothing (C5 "not in this MPD", G.7).
 sends_capabilities: []
@@ -53,7 +46,7 @@ aps:
 actions: []
 
 outcomes:
-  legacy: &legacy
+  legacy:
     summary: The episode, the standard 30 s break at 900 s, then the episode from 900 s; nothing non-linear, no request for either SGAI window, no error.
     requests:
       # G.6 step 3: from 840 s it resolves the insertion's @uri.
@@ -81,11 +74,6 @@ outcomes:
     beacons:
       - {at: 70000, fixture: examples/annex-g/G.5-1.mpd, id: "1", url: "https://t.example.com/imp?cr=701"}
       - {at: 100000, fixture: examples/annex-g/G.5-1.mpd, id: "2", url: "https://t.example.com/complete?cr=701"}
-  D1: *legacy
-  D2: *legacy
-  D3: *legacy
-  D4: *legacy
-  D5: *legacy
 
 variants:
   - id: pause-requests-nothing
@@ -96,7 +84,7 @@ variants:
       3 s.
     actions: [{at: 5000, do: pause}, {at: 8000, do: resume}]
     outcomes:
-      legacy: &legacy_paused
+      legacy:
         summary: An ordinary 3 s pause with no request, then the standard break at 900 s and the episode from 900 s.
         requests:
           - {at: {from: 13000, to: 73000}, url: "https://aps.example.com/linear/mid?show=8&b=1", answered_by: examples/annex-g/G.4-1.mpd}
@@ -111,11 +99,6 @@ variants:
         beacons:
           - {at: 73000, fixture: examples/annex-g/G.5-1.mpd, id: "1", url: "https://t.example.com/imp?cr=701"}
           - {at: 103000, fixture: examples/annex-g/G.5-1.mpd, id: "2", url: "https://t.example.com/complete?cr=701"}
-      D1: *legacy_paused
-      D2: *legacy_paused
-      D3: *legacy_paused
-      D4: *legacy_paused
-      D5: *legacy_paused
 
 missing_carrier: []
 
