@@ -6,7 +6,7 @@
 # at runtime is tested: what each declared value makes it do.
 format: sgai-scenario/1
 criterion: R32.1
-criterion_sha256: 8fef3afc4557ba66f99afcc820d7e30d0f7d0ed914979eb172ec4e8837970de0
+criterion_sha256: b0fe83d98d713c9aa7e9237f1ac6bfb8caa6cce1bfc6bb8eaafe8c25433f88db
 timescale: 1000
 tolerance: 250
 play_from: 0

@@ -1204,7 +1204,9 @@ squeezeback layouts (side-by-side and L-shape).
   primary content is paused. When the viewer resumes primary
   playback, the Player dismisses any active pause-ad form
   immediately; its beacons are R13.3's. The pause-ad's lifecycle is
-  bounded by the pause-state interval.
+  bounded by the pause-state interval. A pause ad with no media timeline
+  of its own is timed on one the Player gives it, which advances while
+  the ad is on screen even though the primary content is paused (R16.3).
 
   The presentation surface of a pause-ad form — fullscreen or partial
   overlay — is governed separately by R21. The presentation-time freeze
@@ -1218,6 +1220,18 @@ squeezeback layouts (side-by-side and L-shape).
     from the screen within one rendering frame and return to the
     primary content immediately, whether or not an ad is
     mid-presentation. The beacons of the dismissed pause-ad are R13.3's.
+  - **R16.3** (Player): A pause ad with no media timeline of its own (an
+    image, an HTML document) gets one from the Player: it starts at zero
+    when the ad is first rendered and advances at the rate of the wall
+    clock while the ad stays on screen, whatever the playback speed of
+    the primary content. Its beacons (R13.1) and the dismissal delay
+    (R35.2) are measured on the pause slot's timeline, which is one and
+    continuous: it starts at zero when the slot's first ad begins
+    rendering and runs on through the sequence of candidates (R7.1) and
+    every pass of `repeat` (R32.1), each ad occupying a stretch of it
+    that advances with its media or, with none, with the wall clock. An
+    ad's beacons are measured from the start of its stretch; the
+    dismissal delay, from the start of the slot.
 
 - **R32. Exhausted pause-ad candidates while the viewer is still paused.**
   *Gist: When the pause-ad candidates run out and the pause continues, the APS declares which of three behaviours applies: repeat, request again, or stop.*
@@ -1246,7 +1260,8 @@ squeezeback layouts (side-by-side and L-shape).
     exhausted while the viewer is still paused:
 
     - **`repeat`** — the sequence is presented again from the start,
-      for as long as the pause lasts;
+      for as long as the pause lasts; each pass is a new presentation of
+      each candidate, and its beacons fire again;
     - **`request-again`** — a new resolution document is requested for
       the same pause;
     - **`stop`** — no further ad is presented; the paused primary frame

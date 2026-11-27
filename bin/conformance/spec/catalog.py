@@ -140,7 +140,7 @@ add(player("R30.2"))
 # --- Presentation ----------------------------------------------------------------------
 add(rule("R3.1", nv="the class is derived and never sent: a reserved-looking name for it fails R29.1a, and a vendor-named one cannot be "
                     "recognised by code; giving each class its behaviour is " + TEXT))
-add(player("R3.2")); add(player("R16.1"))
+add(player("R3.2")); add(player("R16.1")); add(player("R16.3"))
 add(rule("R32.1a", RES, C.exhaustion_declared, notes="a pause document declares which behaviour applies"))
 add(rule("R32.1b", nv="what repeat, request-again and stop mean, and the default, bind the Player (level 3)"))
 add(rule("R32.4", nv=TEXT))

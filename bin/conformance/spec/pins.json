@@ -371,8 +371,8 @@
  },
  "R32.1": {
   "holder": "APS",
-  "sha256": "8fef3afc4557ba66f99afcc820d7e30d0f7d0ed914979eb172ec4e8837970de0",
-  "text": "- **R32.1** (APS): A resolution document for a pause slot MUST declare which of three behaviours applies once its candidates are exhausted while the viewer is still paused: - **`repeat`** — the sequence is presented again from the start, for as long as the pause lasts; - **`request-again`** — a new resolution document is requested for the same pause; - **`stop`** — no further ad is presented; the paused primary frame is shown. A document that declares none means `stop`, and `stop` MUST then apply."
+  "sha256": "b0fe83d98d713c9aa7e9237f1ac6bfb8caa6cce1bfc6bb8eaafe8c25433f88db",
+  "text": "- **R32.1** (APS): A resolution document for a pause slot MUST declare which of three behaviours applies once its candidates are exhausted while the viewer is still paused: - **`repeat`** — the sequence is presented again from the start, for as long as the pause lasts; each pass is a new presentation of each candidate, and its beacons fire again; - **`request-again`** — a new resolution document is requested for the same pause; - **`stop`** — no further ad is presented; the paused primary frame is shown. A document that declares none means `stop`, and `stop` MUST then apply."
  },
  "R32.2": {
   "holder": "Player",
@@ -853,5 +853,10 @@
   "holder": "Player",
   "sha256": "034bfb74eed9258ed900de316921536ba36d938df798893d81613b026c20e595",
   "text": "- **R1.9** (Player): When the alternative is a live presentation, the Player SHOULD start it at its live edge minus the same delay at which it was playing the primary content, so the viewer sees the alternative with the same latency as the main presentation. MPEG-DASH 6th edition says a live alternative \"always starts at the live edge\" (§5.16.2.2.6), with the live edge defined as wall-clock time NOW; no Player plays exactly at NOW, so each one picks a delay, and this criterion says which. Where that is not possible, the Player starts it as close to that point as it can."
+ },
+ "R16.3": {
+  "holder": "Player",
+  "sha256": "5a0b62de9f4c8898d9bcb83c025af097f6e8996fad456109d7f7479e099c6630",
+  "text": "- **R16.3** (Player): A pause ad with no media timeline of its own (an image, an HTML document) gets one from the Player: it starts at zero when the ad is first rendered and advances at the rate of the wall clock while the ad stays on screen, whatever the playback speed of the primary content. Its beacons (R13.1) and the dismissal delay (R35.2) are measured on the pause slot's timeline, which is one and continuous: it starts at zero when the slot's first ad begins rendering and runs on through the sequence of candidates (R7.1) and every pass of `repeat` (R32.1), each ad occupying a stretch of it that advances with its media or, with none, with the wall clock. An ad's beacons are measured from the start of its stretch; the dismissal delay, from the start of the slot."
  }
 }

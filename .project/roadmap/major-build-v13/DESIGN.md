@@ -21,3 +21,19 @@ Después, el mismo 2026-10-27, multiview también salió del v13 y quedó en bac
 
 Se invoca como dice el `CLAUDE.md` del proyecto (`build-all.prompt`, con
 `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`, en background).
+
+## Texto decidido para el build (fase 12, N-12, ADR 0099)
+
+`spec-source/` no se tocó en la fase 12; el v13 escribe esto tal cual.
+
+- **§3.1, "Slot timeline", la parte de pausa** pasa a: *"For a pause slot
+  it is the timeline of the pause ad itself, which advances while the pause
+  ad is on screen even though the primary content's presentation time is
+  frozen (§4.5.10). A pause ad with no media timeline of its own (an image,
+  an HTML document) gets one from the Player: it starts at zero when the ad
+  is first rendered and advances at the rate of the wall clock while the ad
+  stays on screen. For a linear or an overlay slot it advances at the
+  playback speed of the primary content (§4.5.12); a pause slot advances at
+  normal speed, since the primary content is paused."*
+- **PLY-65** suma, para `repeat`, lo mismo que R32.1: *"each pass is a new
+  presentation of each candidate, and its beacons fire again"*.

@@ -701,6 +701,20 @@ Player action after the resume, outside the pause-ad window. This
 variant applies across device classes on top of each class's D1–D5
 rendering behavior above.
 
+**`repeat` variant (one image candidate):** the resolution document
+carries a single image candidate with a declared duration of 30 s
+(R19.3) and beacons at 0, 15 and 30 s of its presentation, and declares
+`repeat` (R32.1); the viewer stays paused for 70 s. The image has no
+media timeline of its own, so the Player times it on one that starts
+when the image is first rendered and advances with the wall clock while
+it is on screen (R16.3). The candidate is presented in three passes,
+starting at 0, 30 and 60 s of the pause; each pass is a new
+presentation of the candidate, and its beacons fire again, measured
+from the start of that pass. The viewer resumes 10 s into the third
+pass: the image is removed (R16.1), and of that pass only the beacon at
+0 s has fired (R13.3). This applies on every class that renders an
+image pause ad (D1, D3, D4); D2 and D5 skip the opportunity, as above.
+
 **Notes / open questions:**
 - Resolved: the Player may resolve a pause opportunity ahead of the
   pause, within an offset the Publisher declares or, when it declares
