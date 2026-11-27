@@ -848,5 +848,10 @@
   "holder": "Player",
   "sha256": "d8e0764f0ab3333b48cfe6f334e69f58f19d5d37aafa23c5b9d5111c54797043",
   "text": "- **R4.12** (Player): In normal playback an event counts as executed at its scheduled time (PRTA = PRT, MPEG-DASH 6th edition §5.16.2.2.1 step 4). The delay that @clip subtracts is only the one the base names: a join, a seek, or a previous alternative still playing. Implementation note: a real Player always executes an event slightly after its scheduled time, by the latency of the loop that detects it (a few to a few hundred milliseconds). That latency is an implementation tolerance, not a late start: it MUST NOT shorten the ad. Otherwise an 8 s ad started 1 ms late is cut at 7.999 s and its complete beacon never fires."
+ },
+ "R1.9": {
+  "holder": "Player",
+  "sha256": "034bfb74eed9258ed900de316921536ba36d938df798893d81613b026c20e595",
+  "text": "- **R1.9** (Player): When the alternative is a live presentation, the Player SHOULD start it at its live edge minus the same delay at which it was playing the primary content, so the viewer sees the alternative with the same latency as the main presentation. MPEG-DASH 6th edition says a live alternative \"always starts at the live edge\" (§5.16.2.2.6), with the live edge defined as wall-clock time NOW; no Player plays exactly at NOW, so each one picks a delay, and this criterion says which. Where that is not possible, the Player starts it as close to that point as it can."
  }
 }

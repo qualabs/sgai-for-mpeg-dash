@@ -352,6 +352,15 @@ and the boundaries of what this spec does and does not define.
     sample: the last frame starts slightly before it. Read literally, a
     Player could never fire such an event, and that is where the
     `complete` beacon of every ad converted from VAST falls.
+  - **R1.9** (Player): When the alternative is a live presentation, the
+    Player SHOULD start it at its live edge minus the same delay at which
+    it was playing the primary content, so the viewer sees the
+    alternative with the same latency as the main presentation.
+    MPEG-DASH 6th edition says a live alternative "always starts at the
+    live edge" (§5.16.2.2.6), with the live edge defined as wall-clock
+    time NOW; no Player plays exactly at NOW, so each one picks a delay,
+    and this criterion says which. Where that is not possible, the
+    Player starts it as close to that point as it can.
 
 - **R2. Honour the actor's responsibilities.**
   *Gist: Four actors with fixed roles: the Publisher declares constraints, the ADS decides which ads to serve, the APS converts that into the resolution document, and the Player validates and renders.*
