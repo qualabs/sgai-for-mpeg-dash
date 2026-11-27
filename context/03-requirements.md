@@ -839,13 +839,44 @@ admissible ad-type vocabulary, and the admissible creative carriers.
     - `linear`: the ad takes over the primary content surface for the
       slot.
 
-    | Token | Primary content occupies | IAB type |
-    |---|---|---|
-    | `squeezeback-l-shape-upper-left` | the upper-left 60% of the frame; the ad runs across the bottom and up the right edge | *L-Shape* (see R27) |
-    | `squeezeback-l-shape-upper-right` | the upper-right 60% of the frame; the ad runs across the bottom and up the left edge | *L-Shape* (see R27) |
-    | `squeezeback-double-box` | the centre-left 25% of the frame; the ad occupies the centre-right 25%; no background | *Double Box Video* (see R26) |
-    | `squeezeback-double-box-background` | the centre-left 25% of the frame; the ad occupies the centre-right 25%, over an advertiser-branded background | *Double Box Video + Background* (see R26) |
-    | `squeezeback-frame` | the centre 60% of the frame; the ad surrounds it on every side | *Frame* (see R27) |
+    Each rectangle is x, y, width, height in percent of the video
+    viewport, origin top-left, as R39.2's region.
+
+    | Token | Primary content | Ad | IAB type |
+    |---|---|---|---|
+    | `squeezeback-l-shape-upper-left` | 0, 0, 77.46, 77.46 | the rest of the frame: across the bottom and up the right edge | *L-Shape* (see R27) |
+    | `squeezeback-l-shape-upper-right` | 22.54, 0, 77.46, 77.46 | the rest of the frame: across the bottom and up the left edge | *L-Shape* (see R27) |
+    | `squeezeback-double-box` | 0, 25, 50, 50 | 50, 25, 50, 50; no background | *Double Box Video* (see R26) |
+    | `squeezeback-double-box-background` | 0, 25, 50, 50 | 50, 25, 50, 50, over an advertiser-branded background | *Double Box Video + Background* (see R26) |
+    | `squeezeback-frame` | 11.27, 11.27, 77.46, 77.46 | the rest of the frame, on every side | *Frame* (see R27) |
+
+    Where each value comes from: the IAB guidelines give the L-Shape and
+    the Frame as content taking 60% of the 1920 × 1080 screen, and each
+    box of the Double Box Video as 25% (v2.0, line 121); they say
+    neither area nor side, and give no coordinates. The share is read as
+    area with the frame's aspect ratio kept: a side of √0.60 = 77.46% for
+    the L-shape and the frame, and √0.25 = 50% for each box. The position
+    is the one the token names and the placement the guidelines describe
+    (line 125): the L-shape at its named corner (100 − 77.46 = 22.54 for
+    the right one), the frame centred ((100 − 77.46) / 2 = 11.27), the
+    two boxes side by side, one in each half, centred vertically
+    ((100 − 50) / 2 = 25).
+
+    Reference: IAB Tech Lab, "Ad Format Guidelines for Digital Video
+    and CTV" v2.0 (final, 2026-07-22), `v2.0.md` at commit `1c3cfa68c11d`
+    (2026-06-22): "Squeezeback", lines 120, 121 and 125.
+    https://github.com/InteractiveAdvertisingBureau/Ad-Format-Guidelines-for-Digital-Video-CTV/blob/1c3cfa68c11db238de1ca91691a6d713c8b54a93/v2.0.md
+
+    Note: the example videos of the IAB's CTV Ad Portfolio page
+    (https://iabtechlab.com/standards/ctv-ad-portfolio/, 1920 × 1080) are
+    illustrative, not normative. Measured, they give the area reading:
+    the L-Shape's content is about 1473 × 828 at (0, 0), about 59% of
+    the area; the Double Box's boxes are about 960 × 535, centred
+    vertically, one in each half, about 24.8% each.
+
+    Note: the Frame example measures about 1390 × 781, centred, about 52%
+    of the area, against the 60% of the guidelines' text. This
+    specification follows the text.
 
 - **R15. Admissible creative carrier formats.**
   *Gist: Ad creatives come in exactly three carrier formats: video, image, and HTML.*

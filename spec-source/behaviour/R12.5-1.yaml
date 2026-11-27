@@ -18,7 +18,7 @@
 # (sgai-extension.xsd LayoutTokenType), so no fixture can carry it.
 format: sgai-scenario/1
 criterion: R12.5
-criterion_sha256: a6d320b9a5bf5ae07c1e23cbb907354b2b9839cc8f70b409499e1343f6087cdb
+criterion_sha256: 212bca59564e71c652ff417c55a251f00dcb1381e66e7c69cf7f24b1e6517e25
 timescale: 1000
 tolerance: 250
 play_from: 0
