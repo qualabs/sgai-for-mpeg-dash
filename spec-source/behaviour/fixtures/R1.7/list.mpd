@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011"
+     type="list"
+     profiles="urn:mpeg:dash:profile:list:2024"
+     minBufferTime="PT2S">
+  <Period id="ad-1" duration="PT15S">
+    <ImportedMPD earliestResolutionTimeOffset="0">https://ads-cdn.example.com/b/r1-7-1/ad.mpd</ImportedMPD>
+  </Period>
+</MPD>

@@ -1,0 +1,72 @@
+# R1.7 — an insertion does not trigger itself again: its return to RT = PRTA
+# (Table 57), inside its own active interval, is not entering it. Loaded: an
+# InsertPresentation whose active interval is 100 s to 130 s (PRT 100000,
+# @duration 30000) with @executeOnce="false", a List MPD of one 15 s ad.
+# Playback starts at 95 s. The ad plays once and the primary content goes
+# on from 100 s; at session 25 s (programme 105 s) the viewer seeks to 90 s,
+# a user seek (§5.16.2.2.7), and the insertion executes again when the
+# playhead reaches 100 s, as @executeOnce="false" allows.
+#
+# A Player that reads §5.16.2.2.5 step 1a literally (QE reset at the
+# termination) re-adds the event at RT = PRTA, still inside its active
+# interval, and plays the ad again in a loop. Seen failing on the reference
+# mutated that way (phase 11 T-05 M21; .project/phases/12-reference-player-fixes/tasks/T-02/f1/).
+# This test takes over the edge vector E2 of reference-player/test/edges/.
+format: sgai-scenario/1
+criterion: R1.7
+criterion_sha256: a62e448fb402c8b6e1a6001f2968719edd58786993568508f31cabd1ee610bf6
+timescale: 1000
+tolerance: 250
+play_from: 95000
+observe_until: 55000
+entry: behaviour/fixtures/R1.7/main.mpd
+fixtures:
+- {path: behaviour/fixtures/R1.7/main.mpd, class: publisher-mpd}
+- {path: behaviour/fixtures/R1.7/list.mpd, url: 'https://aps.example.com/b/r1-7-1/break', class: list-mpd}
+- {path: behaviour/fixtures/R1.7/ad.mpd, url: 'https://ads-cdn.example.com/b/r1-7-1/ad.mpd', class: sps-mpd}
+player_capabilities:
+  D1: {sgai-video-decoders: 2, sgai-image-over-video: 1, sgai-html-over-video: 1, sgai-custom-layout: 0, sgai-ad-audio: 0}
+sends_capabilities: []
+actions:
+- {at: 25000, do: seek, to: 90000}
+outcomes:
+  D1:
+    summary: 'R1.7: "An insertion does not trigger itself again: resuming inside the same event''s active interval is not entering it."
+      The ad once at 100 s, the primary content from 100 s; after the seek to 90 s the playhead enters the interval again at 100 s and
+      the ad plays a second time, then the primary content from 100 s.'
+    requests:
+    # @earliestResolutionTimeOffset 5 s before 100 s: 95 s, where playback starts.
+    - at: {from: 0, to: 5000}
+      url: https://aps.example.com/b/r1-7-1/break
+      answered_by: behaviour/fixtures/R1.7/list.mpd
+    - at: {from: 0, to: 5000}
+      url: https://ads-cdn.example.com/b/r1-7-1/ad.mpd
+      answered_by: behaviour/fixtures/R1.7/ad.mpd
+    # "The alternative MPD is resolved at each execution of the Event" (§5.16.2.2.6): again after the seek, before 100 s.
+    - at: {from: 25000, to: 35000}
+      url: https://aps.example.com/b/r1-7-1/break
+      answered_by: behaviour/fixtures/R1.7/list.mpd
+    - at: {from: 25000, to: 35000}
+      url: https://ads-cdn.example.com/b/r1-7-1/ad.mpd
+      answered_by: behaviour/fixtures/R1.7/ad.mpd
+    selection:
+    - opportunity: &opp {fixture: behaviour/fixtures/R1.7/main.mpd, event_id: '1'}
+      result: presented
+      presented:
+      - {candidate: &ad {fixture: behaviour/fixtures/R1.7/list.mpd, id: ad-1}, option: null, layout: linear}
+    - opportunity: *opp
+      result: presented
+      presented:
+      - {candidate: *ad, option: null, layout: linear}
+    presentation:
+    - {start: 0, end: 5000, layout: none, shows: [{element: primary, from: 95000}]}
+    - {start: 5000, end: 20000, layout: linear, shows: [{element: ad, candidate: *ad, option: null}]}
+    - {start: 20000, end: 25000, layout: none, shows: [{element: primary, from: 100000}], note: 'RT = PRTA, inside the active interval: not entering it'}
+    - {start: 25000, end: 35000, layout: none, shows: [{element: primary, from: 90000}], note: after the seek to 90 s}
+    - {start: 35000, end: 50000, layout: linear, shows: [{element: ad, candidate: *ad, option: null}]}
+    - {start: 50000, end: 55000, layout: none, shows: [{element: primary, from: 100000}]}
+    beacons:
+    - {at: 5000, fixture: behaviour/fixtures/R1.7/ad.mpd, id: '1', url: 'https://t.example.com/r1-7-1/imp'}
+    - {at: 20000, fixture: behaviour/fixtures/R1.7/ad.mpd, id: '2', url: 'https://t.example.com/r1-7-1/complete'}
+    - {at: 35000, fixture: behaviour/fixtures/R1.7/ad.mpd, id: '1', url: 'https://t.example.com/r1-7-1/imp'}
+    - {at: 50000, fixture: behaviour/fixtures/R1.7/ad.mpd, id: '2', url: 'https://t.example.com/r1-7-1/complete'}
