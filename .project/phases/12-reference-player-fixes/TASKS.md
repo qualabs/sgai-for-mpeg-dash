@@ -5,7 +5,7 @@
 | T-01 | `context/` dice lo que el líder decidió en N-1 a N-12, con las citas y hashes al día       | done | agent | —    | `tasks/T-01/README.md` |
 | T-02 | Cada decisión tiene el test o vector que la cubre, visto fallar                           | pending | agent | —    | —        |
 | T-03 | La referencia toma la lectura decidida en cada punto                                       | pending | agent | —    | —        |
-| T-04 | La clase legacy es el dash.js fijado con el lineal de la 6ta                               | in-progress | agent | —    | —        |
+| T-04 | La clase legacy es el dash.js fijado con el lineal de la 6ta                               | done | agent | —    | `tasks/T-04/README.md` |
 | T-05 | Los vectores mal escritos dicen lo que dicta el texto                                     | pending | agent | —    | —        |
 | T-06 | El formato dice capacidades por clase, la alternativa, los campos SHOULD y la media defectuosa | pending | agent | —    | —        |
 | T-07 | Los 3 jobs inestables dan el mismo veredicto cargados que solos                           | pending | agent | —    | —        |
@@ -168,6 +168,11 @@ repo: se citan oraciones.
   da FAIL en los 6; la muestra de regresión del modo `sgai` igual que en T-08.
   ADR de D-1.
 - **nivel de verificación:** alto. Cambia qué mide toda una clase.
+- **post-ejecución:** 2026-11-27, UC-14 legacy sigue en FAIL en `selection` y
+  `presentation`: el legacy ya presenta el slate (`requests` en PASS), y el
+  vector lo escribe `shows: []`; lo cierra N-10 (T-06 y T-02). El `--help` de
+  `check-dash-conformance.py` decía "legacy: the same dash.js without the
+  module"; corregido. La ADR de D-1 es la 0100.
 
 ## T-05 — Vectores mal escritos
 

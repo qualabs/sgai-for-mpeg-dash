@@ -2495,3 +2495,7 @@ ADR 0088–0106 escritas (una por decisión del diseño). T-09: `context/` cita 
 ## 2026-11-27 — 12 T-01: `context/` dice lo decidido
 
 Un commit por decisión (N-1 a N-12 menos N-10, que no cambia la spec, más lo que dejó T-09). Nuevos: R1.7, R1.8, R1.9, R4.12, R6.8, R13.9, R16.3, R36.8; cambiados: R4.5, R6.5, R12.4, R12.5, R13.1, R13.3, R13.8, R16 (intro), R32.1, R34.6, R36.1, R40.9; retirado R13.7; UC-07 sólo legacy, UC-23 nuevo, variante `repeat` de UC-05; cuarta fila de "Deliberately open". Los 16 textos literales del diseño, verificados palabra por palabra por un script visto fallar. Gates de `context/` en 0; `--source` con los mismos 6 FAIL. `check-behaviour` y `check-scenarios` en 2 a propósito: hashes y 6 criterios nuevos sin test, que son de T-02.
+
+## 2026-11-27 — 12 T-04: legacy es un Player de la 6ta
+
+La clase `legacy` es ahora el dash.js fijado con el esqueleto de la referencia y sólo su familia lineal, con lo `svta` ignorado (ADR 0100). De los 18 FAIL legacy de la fase 11 quedan 2, de UC-14, que son del vector (el slate escrito como nada) y los cierra N-10. Tres mutaciones de batería y ocho unitarias, todas en rojo; el modo `sgai` da el mismo veredicto que en la fase 11 en la muestra.
