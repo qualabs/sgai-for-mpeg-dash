@@ -1,0 +1,158 @@
+# UC-23 — A third-party ad whose media runs longer than declared.
+# Expected behaviour: context/04 UC-23. It has no annex: its documents are
+# the fixtures of fixtures/UC-23/.
+#
+# A VOD programme with an InsertPresentation at 10:00 (@maxDuration 30000),
+# resolved to a List MPD of two 15 s ads, A and B. A's encode declares 2 s
+# segments that are 2.2 s long (real_segment_duration): its 8 segments carry
+# 17.6 s of media for 15 s declared. The same encode is the video option of
+# the one candidate of an overlay window at 10:10 (20 s, @durationCap 20000);
+# its second option is a 15 s image. Playback starts at 9:55, so the break
+# runs at session 5-35 s, the programme returns at 10:00 (RT = PRTA), and
+# the overlay window opens at session 45 s.
+# B's callback events carry @id 11 and 12, not A's 1 and 2: a List MPD's
+# Periods are one presentation, and an event already processed with the same
+# @schemeIdUri, @value and @id is ignored (§5.10.2.4).
+#
+# On a Player built on dash.js the linear and the overlay outcomes cannot
+# fail on A's surplus: dash.js trims the media at the end of the Period, as
+# §5.3.5.1 does. They judge a Player that does not; they were seen failing
+# on the reference mutated to end each ad on its <video>'s `ended` with
+# useAppendWindow false (.project/phases/12-reference-player-fixes/tasks/T-02/f1/).
+#
+# The legacy outcome: context/04 says it "executes the break with its base
+# semantics (§5.16) and ends A at its declared duration"; it does not
+# recognise the overlay window (UC-07), so the window is `ignored`.
+format: sgai-scenario/1
+uc: UC-23
+uc_sha256: f69743a7a37e90fca97eb6fa2bc0f7311c73ab4fc67a6f20243b8c561398294e
+timescale: 1000
+tolerance: 250
+play_from: 595000
+observe_until: 67000
+entry: scenarios/fixtures/UC-23/main.mpd
+defective_media: >-
+  A (ad-a.mpd, and overlay-a.mpd, the same encode as an overlay's video
+  option) is a third-party encode whose segments are 2.2 s long while its
+  SegmentTemplate@duration says 2 s: conformant as a document, longer than
+  declared as media — UC-23's scenario.
+fixtures:
+  - {path: scenarios/fixtures/UC-23/main.mpd, class: publisher-mpd}
+  - {path: scenarios/fixtures/UC-23/break.mpd, url: 'https://aps.example.com/linear/break?show=23&b=1', class: list-mpd}
+  - {path: scenarios/fixtures/UC-23/ad-a.mpd, url: 'https://ads-cdn.example.com/uc23/a.mpd', class: sps-mpd, real_segment_duration: 2200}
+  - {path: scenarios/fixtures/UC-23/ad-b.mpd, url: 'https://ads-cdn.example.com/uc23/b.mpd', class: sps-mpd}
+  - {path: scenarios/fixtures/UC-23/overlay.xml, url: 'https://aps.example.com/nl/overlay?show=23&w=2', class: overlay-list}
+  - {path: scenarios/fixtures/UC-23/overlay-a.mpd, url: 'https://ads-cdn.example.com/uc23/a-overlay.mpd', class: sps-mpd, real_segment_duration: 2200}
+player_capabilities:
+  D1: {sgai-video-decoders: 2, sgai-image-over-video: 1, sgai-html-over-video: 1, sgai-custom-layout: 0, sgai-ad-audio: 0}
+  D2: {sgai-video-decoders: 2, sgai-image-over-video: 0, sgai-html-over-video: 0, sgai-custom-layout: 0, sgai-ad-audio: 0}
+  D3: {sgai-video-decoders: 1, sgai-image-over-video: 1, sgai-html-over-video: 1, sgai-custom-layout: 0, sgai-ad-audio: 0}
+  D4: {sgai-video-decoders: 1, sgai-image-over-video: 1, sgai-html-over-video: 0, sgai-custom-layout: 0, sgai-ad-audio: 0}
+  D5: {sgai-video-decoders: 1, sgai-image-over-video: 0, sgai-html-over-video: 0, sgai-custom-layout: 0, sgai-ad-audio: 0}
+  legacy: {predates_spec: true}
+sends_capabilities: []
+actions: []
+
+outcomes:
+  D1:
+    summary: A 5-20 s, ended at its declared 15 s; B 20-35 s whole; the programme from 10:00; the video overlay 45-60 s, removed at its declared 15 s.
+    requests:
+      # @earliestResolutionTimeOffset 10 s before 10:00: 9:50, before playback starts.
+      - &list {at: {from: 0, to: 5000}, url: 'https://aps.example.com/linear/break?show=23&b=1', answered_by: scenarios/fixtures/UC-23/break.mpd}
+      - &a {at: {from: 0, to: 5000}, url: 'https://ads-cdn.example.com/uc23/a.mpd', answered_by: scenarios/fixtures/UC-23/ad-a.mpd}
+      # ImportedMPD@earliestResolutionTimeOffset 15 s before B's start: from the break's start.
+      - &b {at: {from: 5000, to: 20000}, url: 'https://ads-cdn.example.com/uc23/b.mpd', answered_by: scenarios/fixtures/UC-23/ad-b.mpd}
+      # @earliestResolutionTimeOffset 5 s before 10:10: 10:05, session 40 s.
+      - &resolve {at: {from: 40000, to: 45000}, url: 'https://aps.example.com/nl/overlay?show=23&w=2', answered_by: scenarios/fixtures/UC-23/overlay.xml}
+      - &sub {at: {from: 40000, to: 45000}, url: 'https://ads-cdn.example.com/uc23/a-overlay.mpd', answered_by: scenarios/fixtures/UC-23/overlay-a.mpd}
+    selection:
+      - &break
+        opportunity: {fixture: scenarios/fixtures/UC-23/main.mpd, event_id: "1"}
+        result: presented
+        presented:
+          - {candidate: &ca {fixture: scenarios/fixtures/UC-23/break.mpd, id: ad-a}, option: null, layout: linear}
+          - {candidate: &cb {fixture: scenarios/fixtures/UC-23/break.mpd, id: ad-b}, option: null, layout: linear}
+      - opportunity: &opp {fixture: scenarios/fixtures/UC-23/main.mpd, event_id: "2"}
+        result: presented
+        presented:
+          - {candidate: &co {fixture: scenarios/fixtures/UC-23/overlay.xml, index: 1}, option: {index: 1}, layout: overlay-lower-third}
+    presentation:
+      - &before {start: 0, end: 5000, layout: none, shows: [{element: primary, from: 595000}]}
+      - &adA {start: 5000, end: 20000, layout: linear, shows: [{element: ad, candidate: *ca, option: null}], note: "A to its declared 15 s; its media runs to 17.6 s"}
+      - &adB {start: 20000, end: 35000, layout: linear, shows: [{element: ad, candidate: *cb, option: null}]}
+      - &back {start: 35000, end: 45000, layout: none, shows: [{element: primary, from: 600000}]}
+      - {start: 45000, end: 60000, layout: overlay-lower-third, shows: [{element: primary, from: 610000}, {element: ad, candidate: *co, option: {index: 1}}], note: "A's encode to its declared 15 s; its media runs to 17.6 s"}
+      - &after {start: 60000, end: 67000, layout: none, shows: [{element: primary, from: 625000}]}
+    beacons: &all_beacons
+      - &bA1 {at: 5000, fixture: scenarios/fixtures/UC-23/ad-a.mpd, id: "1", url: "https://t.example.com/imp?cr=2301"}
+      - &bA2 {at: 20000, fixture: scenarios/fixtures/UC-23/ad-a.mpd, id: "2", url: "https://t.example.com/complete?cr=2301"}
+      - &bB1 {at: 20000, fixture: scenarios/fixtures/UC-23/ad-b.mpd, id: "11", url: "https://t.example.com/imp?cr=2302"}
+      - &bB2 {at: 35000, fixture: scenarios/fixtures/UC-23/ad-b.mpd, id: "12", url: "https://t.example.com/complete?cr=2302"}
+      - {at: 45000, fixture: scenarios/fixtures/UC-23/overlay.xml, candidate: *co, id: "1", url: "https://t.example.com/imp?cr=2301o"}
+      - {at: 60000, fixture: scenarios/fixtures/UC-23/overlay.xml, candidate: *co, id: "2", url: "https://t.example.com/complete?cr=2301o"}
+  D2:
+    summary: As D1 — the video overlay on the second decoder.
+    requests: [*list, *a, *b, *resolve, *sub]
+    selection:
+      - *break
+      - opportunity: *opp
+        result: presented
+        presented:
+          - {candidate: *co, option: {index: 1}, layout: overlay-lower-third}
+    presentation:
+      - *before
+      - *adA
+      - *adB
+      - *back
+      - {start: 45000, end: 60000, layout: overlay-lower-third, shows: [{element: primary, from: 610000}, {element: ad, candidate: *co, option: {index: 1}}]}
+      - *after
+    beacons: *all_beacons
+  D3: &image
+    summary: The break as D1; the overlay's image option 45-60 s (one decoder, no video over video).
+    requests: [*list, *a, *b, *resolve]
+    selection:
+      - *break
+      - opportunity: *opp
+        result: presented
+        presented:
+          - {candidate: *co, option: {index: 2}, layout: overlay-lower-third}
+    presentation:
+      - *before
+      - *adA
+      - *adB
+      - *back
+      - {start: 45000, end: 60000, layout: overlay-lower-third, shows: [{element: primary, from: 610000}, {element: ad, candidate: *co, option: {index: 2}}]}
+      - *after
+    beacons: *all_beacons
+  D4: *image
+  D5:
+    summary: The break as D1; the overlay is declined (no overlay capability).
+    requests: [*list, *a, *b, *resolve]
+    selection:
+      - *break
+      - opportunity: *opp
+        result: declined
+        presented: []
+    presentation:
+      - *before
+      - *adA
+      - *adB
+      - {start: 35000, end: 67000, layout: none, shows: [{element: primary, from: 600000}]}
+    beacons: [*bA1, *bA2, *bB1, *bB2]
+  legacy:
+    summary: The break with its base semantics, A ended at its declared 15 s as its Period ends; the overlay window is not recognised.
+    requests: [*list, *a, *b]
+    selection:
+      - *break
+      - opportunity: *opp
+        result: ignored
+        presented: []
+    presentation:
+      - *before
+      - *adA
+      - *adB
+      - {start: 35000, end: 67000, layout: none, shows: [{element: primary, from: 600000}]}
+    beacons: [*bA1, *bA2, *bB1, *bB2]
+
+missing_carrier: []
+disagreements: []

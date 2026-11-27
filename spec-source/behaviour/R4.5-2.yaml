@@ -1,0 +1,59 @@
+# R4.5 on a non-linear form — an overlay's video option whose media runs
+# longer than declared is removed at its declared duration. Loaded: an
+# overlay window 2 s to 12 s (@durationCap 10000, which does not bind) whose
+# one candidate is a 5 s video lower-third, the same encode as R4.5-1's ad1:
+# segments 2.2 s long declared as 2 s, so its 3 segments carry 6.6 s of
+# media for 5 s declared. A Player that ends the form on the media's real end
+# shows it until about 8.6 s and fires its complete there.
+#
+# On a Player built on dash.js this test cannot fail: dash.js trims the media
+# at the end of the Period (appendWindowEnd, useAppendWindow true by
+# default), and the reference counts the form on its slot timeline. It judges
+# a Player that does neither; it was seen failing only on the reference
+# mutated to end the video option on its <video>'s `ended` with
+# useAppendWindow false (.project/phases/12-reference-player-fixes/tasks/T-02/f1/).
+format: sgai-scenario/1
+criterion: R4.5
+criterion_sha256: 8d0d47a9e9ce220d42c86a990b60a0dd7b94687a91b8883b849496bb3f14683c
+timescale: 1000
+tolerance: 250
+play_from: 0
+observe_until: 10000
+entry: behaviour/fixtures/R4.5/overlay-main.mpd
+defective_media: >-
+  the video option (overlay-ad1.mpd) is a third-party encode whose segments
+  are 2.2 s long while its SegmentTemplate@duration says 2 s: conformant as a
+  document, longer than declared as media — the case R4.5 is about.
+fixtures:
+- {path: behaviour/fixtures/R4.5/overlay-main.mpd, class: publisher-mpd}
+- {path: behaviour/fixtures/R4.5/overlay.xml, url: 'https://aps.example.com/b/r4-5-2/overlay', class: overlay-list}
+- {path: behaviour/fixtures/R4.5/overlay-ad1.mpd, url: 'https://ads-cdn.example.com/b/r4-5-2/ad1.mpd', class: sps-mpd, real_segment_duration: 2200}
+# The video lower-third needs a second decoder (§5.3.7): D1.
+player_capabilities:
+  D1: {sgai-video-decoders: 2, sgai-image-over-video: 1, sgai-html-over-video: 1, sgai-custom-layout: 0, sgai-ad-audio: 0}
+sends_capabilities: []
+actions: []
+outcomes:
+  D1:
+    summary: 'R4.5: "the Player MUST end the candidate at its declared duration and MUST NOT present the media past it ... the beacon
+      schedule (R13.1) [is] computed on declared durations". The video lower-third 2-7 s over the primary content, its complete at
+      7 s, then the primary content alone.'
+    requests:
+    - at: {from: 0, to: 2000}
+      url: https://aps.example.com/b/r4-5-2/overlay
+      answered_by: behaviour/fixtures/R4.5/overlay.xml
+    - at: {from: 0, to: 2000}
+      url: https://ads-cdn.example.com/b/r4-5-2/ad1.mpd
+      answered_by: behaviour/fixtures/R4.5/overlay-ad1.mpd
+    selection:
+    - opportunity: {fixture: behaviour/fixtures/R4.5/overlay-main.mpd, event_id: '1'}
+      result: presented
+      presented:
+      - {candidate: &o {fixture: behaviour/fixtures/R4.5/overlay.xml, index: 1}, option: {index: 1}, layout: overlay-lower-third}
+    presentation:
+    - {start: 0, end: 2000, layout: none, shows: [{element: primary, from: 0}]}
+    - {start: 2000, end: 7000, layout: overlay-lower-third, shows: [{element: primary, from: 2000}, {element: ad, candidate: *o, option: {index: 1}}], note: 'to its declared 5 s; its media runs to 6.6 s'}
+    - {start: 7000, end: 10000, layout: none, shows: [{element: primary, from: 7000}]}
+    beacons:
+    - {at: 2000, fixture: behaviour/fixtures/R4.5/overlay.xml, candidate: *o, id: '1', url: 'https://t.example.com/r4-5-2/imp'}
+    - {at: 7000, fixture: behaviour/fixtures/R4.5/overlay.xml, candidate: *o, id: '2', url: 'https://t.example.com/r4-5-2/complete'}

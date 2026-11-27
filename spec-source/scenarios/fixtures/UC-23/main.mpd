@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- UC-23: a VOD programme with an inherited linear insertion at 10:00 (30 s
+     maximum, a List MPD of two 15 s ads) and an overlay window at 10:10 whose
+     candidate's video option is ad A's encode. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011"
+     xmlns:svta="urn:svta:dash:sgai:2026"
+     type="static"
+     profiles="urn:mpeg:dash:profile:isoff-live:2011"
+     mediaPresentationDuration="PT30M"
+     minBufferTime="PT2S">
+  <BaseURL>https://content.example.com/uc23/</BaseURL>
+  <Period id="main" start="PT0S">
+    <EventStream schemeIdUri="urn:mpeg:dash:event:alternativeMPD:insert:2025"
+                 timescale="1000">
+      <Event id="1" presentationTime="600000" duration="1000">
+        <InsertPresentation uri="https://aps.example.com/linear/break?show=23&amp;b=1"
+                            earliestResolutionTimeOffset="10000"
+                            maxDuration="30000"/>
+      </Event>
+    </EventStream>
+    <EventStream schemeIdUri="urn:svta:dash:sgai-overlay:2026" timescale="1000">
+      <Event id="2" presentationTime="610000" duration="20000">
+        <svta:OverlayPresentation uri="https://aps.example.com/nl/overlay?show=23&amp;w=2"
+                                  durationCap="20000"
+                                  earliestResolutionTimeOffset="5000"/>
+      </Event>
+    </EventStream>
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4"
+                   codecs="avc1.64001F" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="1000" duration="2000" startNumber="1"
+                       initialization="video/$RepresentationID$/init.mp4"
+                       media="video/$RepresentationID$/$Number$.m4s"/>
+      <Representation id="v720" bandwidth="3000000" width="1280" height="720"/>
+    </AdaptationSet>
+    <AdaptationSet id="2" contentType="audio" mimeType="audio/mp4"
+                   codecs="mp4a.40.2" lang="en" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="1000" duration="2000" startNumber="1"
+                       initialization="audio/$RepresentationID$/init.mp4"
+                       media="audio/$RepresentationID$/$Number$.m4s"/>
+      <Representation id="a128" bandwidth="128000" audioSamplingRate="48000"/>
+    </AdaptationSet>
+  </Period>
+</MPD>

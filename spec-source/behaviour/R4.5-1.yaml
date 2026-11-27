@@ -1,0 +1,74 @@
+# R4.5 on a linear insertion — a candidate whose media runs longer than its
+# declared duration ends at the declared duration, and the next one starts
+# there. Loaded: an InsertPresentation at 2 s (@maxDuration 10000, which does
+# not bind: 5 + 4 s; @executeOnce so the return to PRTA does not re-execute
+# it), a List MPD of ad1 (5 s declared) and ad2 (4 s). ad1 is a third-party
+# encode whose segments are 2.2 s long while its SegmentTemplate declares
+# 2 s (real_segment_duration): its 3 segments carry 6.6 s of media for 5 s
+# declared. A Player that waits for the media's real end shows ad1 until
+# about 8.6 s and moves ad2 and the return by as much.
+#
+# On a Player built on dash.js this test cannot fail: dash.js trims the media
+# at the end of the Period (appendWindowEnd = Period start + duration,
+# useAppendWindow true by default), as §5.3.5.1 does. It judges a Player that
+# does not; it was seen failing only on the reference mutated to end each
+# Part on its <video>'s `ended` with useAppendWindow false
+# (.project/phases/12-reference-player-fixes/tasks/T-02/f1/).
+format: sgai-scenario/1
+criterion: R4.5
+criterion_sha256: 8d0d47a9e9ce220d42c86a990b60a0dd7b94687a91b8883b849496bb3f14683c
+timescale: 1000
+tolerance: 250
+play_from: 0
+observe_until: 13000
+entry: behaviour/fixtures/R4.5/linear-main.mpd
+defective_media: >-
+  ad1 (linear-ad1.mpd) is a third-party encode whose segments are 2.2 s long
+  while its SegmentTemplate@duration says 2 s: conformant as a document
+  (§5.3.9.2.1, within @tolerance for its 3 segments), longer than declared as
+  media — the case R4.5 is about.
+fixtures:
+- {path: behaviour/fixtures/R4.5/linear-main.mpd, class: publisher-mpd}
+- {path: behaviour/fixtures/R4.5/linear-list.mpd, url: 'https://aps.example.com/b/r4-5-1/break', class: list-mpd}
+- {path: behaviour/fixtures/R4.5/linear-ad1.mpd, url: 'https://ads-cdn.example.com/b/r4-5-1/ad1.mpd', class: sps-mpd, real_segment_duration: 2200}
+- {path: behaviour/fixtures/R4.5/linear-ad2.mpd, url: 'https://ads-cdn.example.com/b/r4-5-1/ad2.mpd', class: sps-mpd}
+player_capabilities:
+  D1: {sgai-video-decoders: 2, sgai-image-over-video: 1, sgai-html-over-video: 1, sgai-custom-layout: 0, sgai-ad-audio: 0}
+sends_capabilities: []
+actions: []
+outcomes:
+  D1:
+    summary: 'R4.5: "the Player MUST end the candidate at its declared duration and MUST NOT present the media past it ... The next
+      candidate, or the primary content, starts at that point; ... the beacon schedule (R13.1) [is] computed on declared durations".
+      ad1 2-7 s with its complete at 7 s, ad2 7-11 s with its impression at 7 s, then the primary content from PRTA (2 s).'
+    requests:
+    - at: {from: 0, to: 2000}
+      url: https://aps.example.com/b/r4-5-1/break
+      answered_by: behaviour/fixtures/R4.5/linear-list.mpd
+    - at: {from: 0, to: 2000}
+      url: https://ads-cdn.example.com/b/r4-5-1/ad1.mpd
+      answered_by: behaviour/fixtures/R4.5/linear-ad1.mpd
+    # ImportedMPD@earliestResolutionTimeOffset 5 s before ad2's start (5 s): from the break's start.
+    - at: {from: 2000, to: 7000}
+      url: https://ads-cdn.example.com/b/r4-5-1/ad2.mpd
+      answered_by: behaviour/fixtures/R4.5/linear-ad2.mpd
+    selection:
+    - opportunity: {fixture: behaviour/fixtures/R4.5/linear-main.mpd, event_id: '1'}
+      result: presented
+      presented:
+      - candidate: &ad1 {fixture: behaviour/fixtures/R4.5/linear-list.mpd, id: ad-1}
+        option: null
+        layout: linear
+      - candidate: &ad2 {fixture: behaviour/fixtures/R4.5/linear-list.mpd, id: ad-2}
+        option: null
+        layout: linear
+    presentation:
+    - {start: 0, end: 2000, layout: none, shows: [{element: primary, from: 0}]}
+    - {start: 2000, end: 7000, layout: linear, shows: [{element: ad, candidate: *ad1, option: null}], note: 'ad1 to its declared 5 s; its media runs to 6.6 s'}
+    - {start: 7000, end: 11000, layout: linear, shows: [{element: ad, candidate: *ad2, option: null}]}
+    - {start: 11000, end: 13000, layout: none, shows: [{element: primary, from: 2000}]}
+    beacons:
+    - {at: 2000, fixture: behaviour/fixtures/R4.5/linear-ad1.mpd, id: '1', url: 'https://t.example.com/r4-5-1/ad1-imp'}
+    - {at: 7000, fixture: behaviour/fixtures/R4.5/linear-ad1.mpd, id: '2', url: 'https://t.example.com/r4-5-1/ad1-complete'}
+    - {at: 7000, fixture: behaviour/fixtures/R4.5/linear-ad2.mpd, id: '11', url: 'https://t.example.com/r4-5-1/ad2-imp'}
+    - {at: 11000, fixture: behaviour/fixtures/R4.5/linear-ad2.mpd, id: '12', url: 'https://t.example.com/r4-5-1/ad2-complete'}
