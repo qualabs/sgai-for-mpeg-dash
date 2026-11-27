@@ -72,7 +72,7 @@ a substitute for the per-device sub-sections inside each UC.
 | UC-01 Slot at start of session (pre-roll) | Linear | full-fidelity linear | linear (same) | linear on single decoder | linear on single decoder | linear on single decoder |
 | UC-02 Mid-content slot (mid-roll) | Linear | full-fidelity linear | linear with optional pre-buffer | linear on single decoder | linear on single decoder | linear on single decoder |
 | UC-06 Multi-ad break | Verification | full sequence | full sequence | full sequence on single decoder | full sequence on single decoder | full sequence on single decoder |
-| UC-07 Legacy Player encounters new constructs | Cross-cutting | primary continues (legacy) | primary continues (legacy) | primary continues (legacy) | primary continues (legacy) | primary continues (legacy) |
+| UC-07 Legacy Player encounters new constructs | Cross-cutting | — | — | — | — | — |
 | UC-11 ClickThrough | Interaction | reads carrier, fires click on activation | same | same | same | same |
 | UC-12 Overlapping same-family windows + fallback | Selection | first window wins; the next window is attempted whenever an attempt produces no ad, including a document with no candidates or with none the device can render | same | same | same | same |
 | UC-03 Coexisting overlay | Non-linear | highest-fidelity overlay | video overlay or side-by-side (if allowed) or skip | HTML or image overlay | image overlay | skip (graceful) |
@@ -812,7 +812,9 @@ never reaches the APS resolution step (and the ADS is never
 consulted) because it does not recognize the construct that would
 trigger the request.
 
-**Expected behavior (uniform across device classes D1..D5):**
+**Expected behavior** of the **Legacy Player** (uniform across device
+classes D1..D5; a Player of this specification facing the same
+constructs is UC-17's subject):
 
 - **Player decision:** the Player encounters an unrecognized event
   type or construct in the manifest. Under the base rules for
