@@ -1,0 +1,26 @@
+PASS            UC-13 D1                     requests      2 request(s) as expected
+PASS            UC-13 D1                     selection     1 opportunit(y/ies) as expected
+PASS            UC-13 D1                     presentation  3 segment(s) as expected; startup 968 before the first frame
+PASS            UC-13 D1                     beacons       3 beacon(s) as expected
+PASS            UC-13 D2                     requests      2 request(s) as expected
+PASS            UC-13 D2                     selection     1 opportunit(y/ies) as expected
+PASS            UC-13 D2                     presentation  3 segment(s) as expected; startup 301 before the first frame
+PASS            UC-13 D2                     beacons       3 beacon(s) as expected
+PASS            UC-13 D3                     requests      1 request(s) as expected
+PASS            UC-13 D3                     selection     1 opportunit(y/ies) as expected
+PASS            UC-13 D3                     presentation  3 segment(s) as expected; startup 475 before the first frame
+PASS            UC-13 D3                     beacons       3 beacon(s) as expected
+PASS            UC-13 D4                     requests      1 request(s) as expected
+PASS            UC-13 D4                     selection     1 opportunit(y/ies) as expected
+PASS            UC-13 D4                     presentation  3 segment(s) as expected; startup 387 before the first frame
+PASS            UC-13 D4                     beacons       3 beacon(s) as expected
+PASS            UC-13 D5                     requests      2 request(s) as expected
+PASS            UC-13 D5                     selection     1 opportunit(y/ies) as expected
+PASS            UC-13 D5                     presentation  3 segment(s) as expected; startup 1196 before the first frame
+PASS            UC-13 D5                     beacons       3 beacon(s) as expected
+PASS            UC-19 D1                     requests      1 request(s) as expected
+PASS            UC-19 D1                     selection     1 opportunit(y/ies) as expected
+PASS            UC-19 D1                     presentation  3 segment(s) as expected; startup 277 before the first frame
+NOT_VERIFIABLE  UC-19 D1                     audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-19 D1                     beacons       3 beacon(s) as expected
+exit 0: PASS 24  FAIL 0  NOT_VERIFIABLE 1; wall 326.4 s; content 48.4 s (8 ffmpeg runs, 0 cuts from the cache), players 276.8 s

@@ -1,0 +1,2 @@
+RED (caught)	T-01 pin: KeyError again	bin/test_conformance_spec.py MissingPin.test_a_missing_pin_exits_2_and_names_it	Ran 1 test in 0.204s / FAILED (failures=1)
+RED (caught)	T-01 pin: stale silent	bin/test_conformance_spec.py MissingPin	Ran 3 tests in 0.786s / FAILED (failures=2)

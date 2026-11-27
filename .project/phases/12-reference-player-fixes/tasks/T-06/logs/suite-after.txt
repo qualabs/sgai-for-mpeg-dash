@@ -1,0 +1,30 @@
+0 2s bin/test_apply_spec_patch.py Ran 35 tests in 2.101s OK 
+0 7s bin/test_assemble_spec.py Ran 15 tests in 6.377s OK 
+0 0s bin/test_behaviour_compare.py Ran 161 tests in 0.254s OK 
+0 7s bin/test_behaviour_harness.py Ran 80 tests in 6.333s OK 
+0 8s bin/test_behaviour_opt_in.py Ran 11 tests in 6.930s OK 
+0 0s bin/test_behaviour_summary.py Ran 15 tests in 0.003s OK 
+1 84s bin/test_check_behaviour.py Ran 62 tests in 83.628s FAILED (failures=43) 
+0 2s bin/test_check_context_interfaces.py Ran 19 tests in 1.397s OK 
+0 0s bin/test_check_incremental.py Ran 15 tests in 0.093s OK 
+0 1s bin/test_check_promotable_conformance.py Ran 5 tests in 0.678s OK 
+0 0s bin/test_check_promotable_flags.py Ran 1 test in 0.000s OK 
+1 54s bin/test_check_scenarios.py Ran 82 tests in 54.245s FAILED (failures=32) 
+0 1s bin/test_check_trace.py Ran 38 tests in 0.684s OK 
+0 1s bin/test_compare_candidates.py Ran 11 tests in 0.739s OK 
+0 1s bin/test_conformance_core.py Ran 9 tests in 0.814s OK 
+0 1s bin/test_conformance_dash.py Ran 6 tests in 0.441s OK 
+0 30s bin/test_conformance_players.py Ran 6 tests in 29.228s OK 
+0 10s bin/test_conformance_source.py Ran 32 tests in 8.021s OK 
+0 6s bin/test_conformance_spec.py Ran 62 tests in 5.749s OK 
+0 7s bin/test_gen_syntax_tables.py Ran 37 tests in 6.129s OK 
+0 2s bin/test_lint_spec.py Ran 32 tests in 1.674s OK 
+0 0s bin/test_measure_run.py Ran 4 tests in 0.495s OK 
+0 2s bin/test_name_candidates.py Ran 22 tests in 1.705s OK 
+0 0s bin/test_promote.py Ran 6 tests in 0.049s OK 
+0 1s bin/test_reference_legacy.py Ran 14 tests in 0.574s OK 
+0 1s bin/test_step_inputs.py Ran 8 tests in 0.080s OK 
+0 1s bin/test_strip_legacy_annotations.py Ran 9 tests in 1.764s OK 
+0 11s bin/test_validate.py Ran 34 tests in 10.732s OK 
+0 2s bin/test_validation_summary.py Ran 13 tests in 0.722s OK 
+0 0s bin/test_walk_batches.py Ran 9 tests in 0.008s OK 
