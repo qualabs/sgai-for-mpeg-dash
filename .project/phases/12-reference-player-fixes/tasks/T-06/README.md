@@ -32,6 +32,10 @@ linear vector names List MPD candidates as `ad`) point to this reading. Written
 in `scenarios/README.md`. If the lead reads ADR 0097 the wide way, the change is
 `presented_matches` and the schema's `alternative`, and every linear vector.
 
+The lead confirmed the narrow reading (2026-11-27): `ad` in a vector is the
+candidate's identity, an instrument detail, and never a claim by the
+specification about what the content is.
+
 **N-11.** `check-scenarios.py` already required only the classes the Coverage
 row states: on today's `context/04` UC-07 states `{legacy}` (test
 `CoverageRow.test_uc07_as_context_04_says`). Today's tree shows it: 5
