@@ -3,10 +3,10 @@
 # alternative MPD (alt.mpd, 10 s) declares an overlay window from its 2 s to
 # its 6 s; that window's one candidate is a 4 s image.
 #
-# The format has no element for an alternative presentation that is not a
-# List MPD candidate (as in scenarios/UC-14.yaml): while it is on screen the
-# segment's `shows` lists only the overlay, and the note says what is under
-# it.
+# alt.mpd is an alternative MPD that is not a List MPD: it is recorded as
+# `element: alternative` with its document (context/03 R40: whether an
+# alternative is an ad is not observable by a Player; ADR 0097), and in
+# `selection` as `{document, layout: linear}` for the main MPD's event 1.
 format: sgai-scenario/1
 criterion: R40.6
 criterion_sha256: 1c3a083220883cb2f745d4692e60e6dd43faae0c7892e0aa6582dce974d48b20
@@ -49,15 +49,19 @@ outcomes:
         url: https://aps.example.com/beh/r40-6/overlay
         answered_by: behaviour/fixtures/R40.6/overlay.xml
     selection:
+      - opportunity: {fixture: behaviour/fixtures/R40.6/main.mpd, event_id: "1"}
+        result: presented
+        presented:
+          - {document: behaviour/fixtures/R40.6/alt.mpd, layout: linear}
       - opportunity: {fixture: behaviour/fixtures/R40.6/alt.mpd, event_id: "1"}
         result: presented
         presented:
           - {candidate: &a {fixture: behaviour/fixtures/R40.6/overlay.xml, index: 1}, option: {index: 1}, layout: overlay-lower-third}
     presentation:
       - {start: 0, end: 2000, layout: none, shows: [{element: primary, from: 0}]}
-      - {start: 2000, end: 4000, layout: none, shows: [], note: "the alternative presentation (alt.mpd) from its 0 s"}
-      - {start: 4000, end: 8000, layout: overlay-lower-third, shows: [{element: ad, candidate: *a, option: {index: 1}}], note: "the image over the alternative presentation, its 2 s to 6 s"}
-      - {start: 8000, end: 12000, layout: none, shows: [], note: "the alternative presentation alone, its 6 s to 10 s"}
+      - {start: 2000, end: 4000, layout: linear, shows: [&alt {element: alternative, document: behaviour/fixtures/R40.6/alt.mpd}], note: "the alternative presentation (alt.mpd) from its 0 s"}
+      - {start: 4000, end: 8000, layout: overlay-lower-third, shows: [*alt, {element: ad, candidate: *a, option: {index: 1}}], note: "the image over the alternative presentation, its 2 s to 6 s"}
+      - {start: 8000, end: 12000, layout: linear, shows: [*alt], note: "the alternative presentation alone, its 6 s to 10 s"}
       - {start: 12000, end: 14000, layout: none, shows: [{element: primary, from: 2000}]}
     beacons:
       - {at: 4000, fixture: behaviour/fixtures/R40.6/overlay.xml, candidate: *a, id: "1", url: "https://t.example.com/r40-6/a-imp"}

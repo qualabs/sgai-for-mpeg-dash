@@ -5,27 +5,36 @@
 # per device class, N.7 timing). The candidate carries no @id, so it is
 # named by document order.
 #
+# The slate is an alternative MPD that is not a List MPD: it executes the
+# channel's event 31 and is recorded as `element: alternative` with its
+# document (context/03 R40: whether an alternative is an ad is not
+# observable by a Player; ADR 0097), in `selection` as
+# `{document, layout: linear}` for event 31.
+#
 # Timing, from the documents: the channel's AST is 19:00:00Z, so its event
-# 31 at 45:00 is at 19:45:00Z; the slate's AST is 19:44:00Z and the slate
-# "always starts at the live edge" (N.4), which at 19:45:00Z is slate time
-# 60 s — the overlay window's start (slate Event 1, presentationTime 60000).
-# So, on a harness whose wall clock follows the channel's, the window opens
-# as the slate begins. N.4's "Its overlay window opens one minute into the
-# slate" and N.7's "slate 1:00" are slate-timeline instants; read as one
-# minute of elapsed slate they would put the overlay 60 s later. This is
-# reported as a finding of the annex, not resolved here. The tolerance is
-# one segment (2 s), because the slate and the channel are both live and
-# their live-edge latencies need not be equal.
+# 31 at 45:00 is at 19:45:00Z of the channel's timeline. The slate is live
+# and its AST is 19:44:00Z. A Player that starts it at its live edge minus
+# the delay at which it was playing the channel (context/03 R1.9, SHOULD)
+# enters it at slate time 60 s — the overlay window's start (slate Event 1,
+# presentationTime 60000) — so on a harness whose wall clock follows the
+# channel's, the window opens as the slate begins and runs its 20 s. N.4's
+# "Its overlay window opens one minute into the slate" and N.7's "slate
+# 1:00" are slate-timeline instants; read as one minute of elapsed slate
+# they would put the overlay 60 s later. This is reported as a finding of
+# the annex, not resolved here.
+#
+# What depends on that alignment is marked `strength: should` (R1.9): the
+# end of the overlay over the slate (the slate-alone segment after it, whose
+# start is that end) and its complete beacon. A Player that starts the slate
+# nearer its live edge enters the window late and cuts it short; those
+# items then give SHOULD_NOT_MET, not FAIL. The overlay's start, at the
+# slate's first frame, stays MUST, and so does everything else. The
+# tolerance is one segment (2 s).
 #
 # Playback starts at the channel's live edge at its publishTime (44:00).
 # The MPD refreshes of both dynamic MPDs (minimumUpdatePeriod) re-fetch the
 # same fixtures and are not recorded. The slate ends when the Publisher ends
 # it (N.7), which no document says; observation ends while it still runs.
-#
-# The format has no element for the slate: it is neither the primary
-# content (no main presentation time is shown) nor an ad candidate. While
-# it is on screen the segment's layout is `none` and `shows` lists no
-# element besides the overlay; the note says what is there.
 format: sgai-scenario/1
 uc: UC-14
 uc_sha256: f4bcb575e0b91bd3ba1a04e73015f51007ba32f155f80861f7fdbf0a3c52628f
@@ -71,6 +80,11 @@ outcomes:
         answered_by: examples/annex-n/N.3-2.xml
         matches: examples/annex-n/N.3-1.http
     selection:
+      - &blackout
+        opportunity: {fixture: examples/annex-n/N.2-1.mpd, event_id: "31"}
+        result: presented
+        presented:
+          - {document: examples/annex-n/N.4-1.mpd, layout: linear}
       - opportunity: &opp {fixture: examples/annex-n/N.4-1.mpd, event_id: "1"}
         result: presented
         presented:
@@ -80,27 +94,29 @@ outcomes:
       - start: 60000
         end: 80000
         layout: overlay-lower-third
-        shows: [{element: ad, candidate: *c1, option: {index: 1}}]
+        shows: [&slate_el {element: alternative, document: examples/annex-n/N.4-1.mpd}, {element: ad, candidate: *c1, option: {index: 1}}]
         note: the HTML lower-third composited over the blackout slate (N.4-1), not over the channel
-      - &slate_alone {start: 80000, end: 90000, layout: none, shows: [], note: the blackout slate (N.4-1) alone; the channel is not output}
+      - &slate_alone {start: 80000, end: 90000, layout: linear, shows: [*slate_el], strength: should, note: "the blackout slate (N.4-1) alone; the channel is not output. Its start is the overlay's end (R1.9)"}
     beacons: &all_beacons
       - {at: 60000, fixture: examples/annex-n/N.3-2.xml, candidate: *c1, id: "1", url: "https://t.example.com/imp?cr=1401"}
-      - {at: 80000, fixture: examples/annex-n/N.3-2.xml, candidate: *c1, id: "2", url: "https://t.example.com/complete?cr=1401"}
+      - {at: 80000, fixture: examples/annex-n/N.3-2.xml, candidate: *c1, id: "2", url: "https://t.example.com/complete?cr=1401", strength: should}
   D2:
     summary: The channel until 45:00, then the slate alone; both options are non-video surfaces, so the overlay is declined.
     requests: [*slate, *resolve]
     selection:
+      - *blackout
       - opportunity: *opp
         result: declined
         presented: []
     presentation: &no_overlay
       - *channel
-      - {start: 60000, end: 90000, layout: none, shows: [], note: the blackout slate (N.4-1) alone; the channel is not output}
+      - {start: 60000, end: 90000, layout: linear, shows: [*slate_el], note: the blackout slate (N.4-1) alone; the channel is not output}
     beacons: []
   D3:
     summary: As D1 — the HTML lower-third over the slate for 20 s.
     requests: [*slate, *resolve]
     selection:
+      - *blackout
       - opportunity: *opp
         result: presented
         presented:
@@ -110,7 +126,7 @@ outcomes:
       - start: 60000
         end: 80000
         layout: overlay-lower-third
-        shows: [{element: ad, candidate: *c1, option: {index: 1}}]
+        shows: [*slate_el, {element: ad, candidate: *c1, option: {index: 1}}]
         note: the HTML lower-third composited over the blackout slate (N.4-1)
       - *slate_alone
     beacons: *all_beacons
@@ -118,6 +134,7 @@ outcomes:
     summary: The HTML option fails; the image lower-third over the slate for 20 s.
     requests: [*slate, *resolve]
     selection:
+      - *blackout
       - opportunity: *opp
         result: presented
         presented:
@@ -127,7 +144,7 @@ outcomes:
       - start: 60000
         end: 80000
         layout: overlay-lower-third
-        shows: [{element: ad, candidate: *c1, option: {index: 2}}]
+        shows: [*slate_el, {element: ad, candidate: *c1, option: {index: 2}}]
         note: the image lower-third composited over the blackout slate (N.4-1)
       - *slate_alone
     beacons: *all_beacons
@@ -135,6 +152,7 @@ outcomes:
     summary: The channel until 45:00, then the slate alone; no overlay capability, the overlay is declined.
     requests: [*slate, *resolve]
     selection:
+      - *blackout
       - opportunity: *opp
         result: declined
         presented: []
@@ -144,6 +162,7 @@ outcomes:
     summary: Plays the slate and ignores the window it does not recognise; the blackout holds and no ad is shown.
     requests: [*slate]
     selection:
+      - *blackout
       - opportunity: *opp
         result: ignored
         presented: []
