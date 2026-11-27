@@ -9,12 +9,13 @@
 # The viewer selects 8 s into the linear ad (K.5 step 1, 10:08) and 4 s
 # into the overlay (K.5 step 2, 25:04).
 #
-# What an activation does is not recordable in this format: the
-# destination handed to the device has no field, and a click-tracking URL
-# (`ClickThrough@trackingUris`) has no @id, so it cannot be a `beacons`
-# entry. The outcomes record what the activation must NOT change: the
-# timeline beacons and the presentation (K.5 "The impression and complete
-# beacons are unaffected: they are on the timeline").
+# What an activation does is in `clicks` and `destinations` (K.5): at 68 s
+# one GET to each of K.3-1's two `ClickThrough@trackingUris` and its @uri
+# handed to the device; at 984 s K.4-1's @uri opened, with nothing to fire
+# (its ClickThrough has no @trackingUris). Where the overlay does not render
+# (D2, D5; K.7) there is nothing to click at 984 s. The timeline beacons and
+# the presentation do not change (K.5 "The impression and complete beacons
+# are unaffected: they are on the timeline").
 format: sgai-scenario/1
 uc: UC-11
 uc_sha256: 345272a152be178b63d5f8920be46a2dab0500e38e89414f7389b999da0bb80d
@@ -97,6 +98,16 @@ outcomes:
       - &b_imp {at: 60000, fixture: examples/annex-k/K.3-2.mpd, id: "1", url: "https://t.example.com/imp?cr=1101"}
       - &b_complete {at: 80000, fixture: examples/annex-k/K.3-2.mpd, id: "2", url: "https://t.example.com/complete?cr=1101"}
       - {at: 980000, fixture: examples/annex-k/K.4-1.xml, candidate: *c1102, id: "1", url: "https://t.example.com/imp?cr=1102"}
+    clicks: &clicks
+      # K.5 step 1: "issues one GET to each of the two tracking URLs";
+      # K.3-1 trackingUris="https://t.example.com/click?cr=1101 https://verify.example.net/c?id=1101".
+      - {at: 68000, fixture: examples/annex-k/K.3-1.mpd, candidate: *c1101, url: "https://t.example.com/click?cr=1101"}
+      - {at: 68000, fixture: examples/annex-k/K.3-1.mpd, candidate: *c1101, url: "https://verify.example.net/c?id=1101"}
+    destinations:
+      # K.5 step 1: "hands https://brand-f.example.com/trial to the device".
+      - &d1101 {at: 68000, fixture: examples/annex-k/K.3-1.mpd, candidate: *c1101}
+      # K.5 step 2: "The Player opens https://brand-g.example.com/menu".
+      - {at: 984000, fixture: examples/annex-k/K.4-1.xml, candidate: *c1102}
   D2: &linear_only
     summary: >-
       The 20 s linear ad at 10:00, selected at 8 s; the image overlay does not
@@ -112,6 +123,8 @@ outcomes:
       - *p_linear
       - {start: 80000, end: 1005000, layout: none, shows: [{element: primary, from: 600000}]}
     beacons: [*b_imp, *b_complete]
+    clicks: *clicks
+    destinations: [*d1101]
   D3: *rendered
   D4: *rendered
   D5: *linear_only
