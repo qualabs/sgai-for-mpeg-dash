@@ -38,7 +38,8 @@ DIR/behaviour/R*.yaml and the UC vectors of DIR/scenarios/UC-*.yaml (DIR
 defaults to spec-source). It is opt-in: nothing else in the project runs it,
 and it takes none of the other modes' options. --only UC-NN or R<n>.<m>
 (every test of that criterion), repeatable or comma-separated; --class D1..D5
-or legacy (legacy: the same dash.js without the module); --vector FILE runs a
+or legacy (legacy: the same dash.js with the linear family alone, svta
+ignored, ADR 0100); --vector FILE runs a
 vector file as it is (a copy, a draft); --concurrency N jobs at once (default
 2, or SGAI_BEHAVIOUR_CONCURRENCY). Times are on the session clock of
 spec-source/scenarios/README.md, which advances with what is presented;
