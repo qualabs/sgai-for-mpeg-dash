@@ -1,0 +1,8 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/R1.9-current --only R1.9
+ 19:40:33 up 15 days,  1:35,  0 users,  load average: 7.01, 4.97, 4.64
+1 PASS, 2 FAIL, 1 SHOULD_NOT_MET
+FAIL R1.9-1 D1 selection | expected: selection[0] event 1 (urn:mpeg:dash:event:alternativeMPD:replace:2025) of behaviour/fixtures/R1.9/main.mpd (presented): expected linear alternative behaviour/fixtures/R1.9/alt.mpd | observed: observed linear [ad behaviour/fixtures/R1.9/alt.mpd:alt option null] | log: .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/R1.9-current/behaviour.log:2
+FAIL R1.9-1 D1 presentation | expected: [should] observed a change at 73886 from linear [ad behaviour/fixtures/R1.9/alt.mpd:alt option null] to overlay-lower-third [ad behaviour/fixtures/R1.9/alt.mpd:alt option null, ad behaviour/fixture... | observed: none observed within 2000 (on screen: overlay-lower-third [ad behaviour/fixtures/R1.9/alt.mpd:alt option null, ad behaviour/fixtures/R1.9/overlay.xml:#1 option #1] from 73886); [should] presentatio... | log: .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/R1.9-current/behaviour.log:3
+SHOULD_NOT_MET R1.9-1 D1 beacons | expected: beacons[0] https://t.example.com/r1-9/imp (@id 1) expected at 80000 | observed: observed at 73883; beacons[1] https://t.example.com/r1-9/complete (@id 2) expected at 90000; observed at 83857; unexpected beacon https://t.example.com/r1-9/imp at 73883; unexpected beacon https://... | log: .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/R1.9-current/behaviour.log:4
+exit 1; wall 99.5 s; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/R1.9-current/behaviour.log
+exit 1

@@ -1,0 +1,13 @@
+First run of UC-23 on the current reference, with ad-b.mpd's callback events at @id 1 and 2 (A's ids).
+The full log was overwritten by the rerun; the summary as printed:
+
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .../logs/UC-23-current --only UC-23
+ 18:42:06 up 15 days, 37 min,  0 users,  load average: 2.26, 2.57, 2.66
+18 PASS, 6 FAIL
+FAIL UC-23 D1 beacons | expected: beacons[2] https://t.example.com/imp?cr=2302 (@id 1) expected at 20000 | observed: observed at never; beacons[3] https://t.example.com/complete?cr=2302 (@id 2) expected at 35000; observed at never
+(the same for D2, D3, D4, D5, legacy)
+exit 1; wall 410.9 s
+
+Cause: the fixture, not the Player. A List MPD's Periods are one presentation and §5.10.2.4 ignores an
+event already processed with the same @schemeIdUri, @value and @id (sgai-linear.js fireCallbacks); B
+reused A's ids. Fixed by giving B @id 11 and 12, as R4.2-2's ad2 does.

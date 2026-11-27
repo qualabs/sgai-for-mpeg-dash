@@ -1,0 +1,25 @@
+PASS            UC-23 D1                     requests      5 request(s) as expected
+PASS            UC-23 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-23 D1                     presentation  6 segment(s) as expected; startup 276 before the first frame
+PASS            UC-23 D1                     beacons       6 beacon(s) as expected
+PASS            UC-23 D2                     requests      5 request(s) as expected
+PASS            UC-23 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-23 D2                     presentation  6 segment(s) as expected; startup 292 before the first frame
+PASS            UC-23 D2                     beacons       6 beacon(s) as expected
+PASS            UC-23 D3                     requests      4 request(s) as expected
+PASS            UC-23 D3                     selection     2 opportunit(y/ies) as expected
+PASS            UC-23 D3                     presentation  6 segment(s) as expected; startup 441 before the first frame
+PASS            UC-23 D3                     beacons       6 beacon(s) as expected
+PASS            UC-23 D4                     requests      4 request(s) as expected
+PASS            UC-23 D4                     selection     2 opportunit(y/ies) as expected
+PASS            UC-23 D4                     presentation  6 segment(s) as expected; startup 308 before the first frame
+PASS            UC-23 D4                     beacons       6 beacon(s) as expected
+PASS            UC-23 D5                     requests      4 request(s) as expected
+PASS            UC-23 D5                     selection     2 opportunit(y/ies) as expected
+PASS            UC-23 D5                     presentation  4 segment(s) as expected; startup 281 before the first frame
+PASS            UC-23 D5                     beacons       4 beacon(s) as expected
+PASS            UC-23 legacy                 requests      3 request(s) as expected
+PASS            UC-23 legacy                 selection     2 opportunit(y/ies) as expected
+PASS            UC-23 legacy                 presentation  4 segment(s) as expected; startup 284 before the first frame
+PASS            UC-23 legacy                 beacons       4 beacon(s) as expected
+exit 0: PASS 24  FAIL 0  NOT_VERIFIABLE 0; wall 415.4 s; content 0.0 s (0 ffmpeg runs, 5 cuts from the cache), players 414.4 s

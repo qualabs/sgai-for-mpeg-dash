@@ -1,0 +1,9 @@
+B-HASH	R13.3-4.yaml	criterion_sha256 e4f44c899c67… is not R13.3's 053894d19cbd…: the criterion changed
+B-HASH	R36.1-1.yaml	criterion_sha256 79148b5e0f6f… is not R36.1's e0f52dd77774…: the criterion changed
+B-HASH	R36.1-2.yaml	criterion_sha256 79148b5e0f6f… is not R36.1's e0f52dd77774…: the criterion changed
+B-HASH	R36.1-3.yaml	criterion_sha256 79148b5e0f6f… is not R36.1's e0f52dd77774…: the criterion changed
+B-HASH	R6.5-1.yaml	criterion_sha256 3e3278cc0bd3… is not R6.5's cd1bb1389da3…: the criterion changed
+B-HASH	R6.5-3.yaml	criterion_sha256 3e3278cc0bd3… is not R6.5's cd1bb1389da3…: the criterion changed
+B-COVER	R16.3	no test and no entry in index.yaml
+B-COVER	R36.8	no test and no entry in index.yaml
+population 82 (from the level-2 catalogue): 64 with a test, 16 NOT_VERIFIABLE in index.yaml, 2 uncovered; 8 findings

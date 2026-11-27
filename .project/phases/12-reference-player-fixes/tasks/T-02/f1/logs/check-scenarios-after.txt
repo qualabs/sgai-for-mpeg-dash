@@ -1,0 +1,8 @@
+S-HASH	UC-05	uc_sha256 f27ddb38b4d6… is not the section's 212a14dcaf6d…: the UC changed
+S-HASH	UC-06	uc_sha256 f0d573d224ba… is not the section's c66a661f3cb3…: the UC changed
+S-CARRIER	UC-06	R13.7 is not a requirement or criterion of context/03
+S-HASH	UC-21	uc_sha256 72480a0c439e… is not the section's 35f411e208af…: the UC changed
+S-CARRIER	UC-21	R13.7 is not a requirement or criterion of context/03
+S-HASH	UC-22	uc_sha256 35792775a2b7… is not the section's e8b5c34348bb…: the UC changed
+S-CARRIER	UC-22	R13.7 is not a requirement or criterion of context/03
+23 vectors of 23 use cases; 7 findings; without a vector: none

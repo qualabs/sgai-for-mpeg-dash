@@ -1,0 +1,7 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/R1.9-mutant-alt --reference /run/user/1000/cto/t02-f1-1795814998-B9W9/mut/alt --only R1.9
+ 19:42:13 up 15 days,  1:37,  0 users,  load average: 8.69, 6.09, 5.07
+2 PASS, 2 SHOULD_NOT_MET
+SHOULD_NOT_MET R1.9-1 D1 presentation | expected: observed a change at 73913 from linear [alternative behaviour/fixtures/R1.9/alt.mpd] to overlay-lower-third [alternative behaviour/fixtures/R1.9/alt.mpd, ad behaviour/fixtures/R1.9/overlay.xml:#1 o... | observed: observed a change at 83890 from overlay-lower-third [alternative behaviour/fixtures/R1.9/alt.mpd, ad behaviour/fixtures/R1.9/overlay.xml:#1 option #1] to linear [alternative behaviour/fixtures/R1.9... | log: .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/R1.9-mutant-alt/behaviour.log:3
+SHOULD_NOT_MET R1.9-1 D1 beacons | expected: beacons[0] https://t.example.com/r1-9/imp (@id 1) expected at 80000 | observed: observed at 73905; beacons[1] https://t.example.com/r1-9/complete (@id 2) expected at 90000; observed at 83880; unexpected beacon https://t.example.com/r1-9/imp at 73905; unexpected beacon https://... | log: .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/R1.9-mutant-alt/behaviour.log:4
+exit 0; wall 98.6 s; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/R1.9-mutant-alt/behaviour.log
+exit 0

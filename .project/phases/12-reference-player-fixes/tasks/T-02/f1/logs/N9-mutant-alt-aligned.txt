@@ -1,0 +1,8 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/N9-mutant-alt-aligned --reference /run/user/1000/cto/t02-f1-1795814998-B9W9/mut/alt-aligned --only UC-14,R1.9
+ 19:29:09 up 15 days,  1:24,  0 users,  load average: 4.01, 5.33, 5.07
+25 PASS, 3 SHOULD_NOT_MET
+SHOULD_NOT_MET UC-14 D1 beacons | expected: beacons[1] https://t.example.com/complete?cr=1401 (@id 2) expected at 80000 | observed: observed at never | log: .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/N9-mutant-alt-aligned/behaviour.log:4
+SHOULD_NOT_MET UC-14 D3 beacons | expected: beacons[1] https://t.example.com/complete?cr=1401 (@id 2) expected at 80000 | observed: observed at never | log: .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/N9-mutant-alt-aligned/behaviour.log:12
+SHOULD_NOT_MET UC-14 D4 beacons | expected: beacons[1] https://t.example.com/complete?cr=1401 (@id 2) expected at 80000 | observed: observed at never | log: .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/N9-mutant-alt-aligned/behaviour.log:16
+exit 0; wall 636.7 s; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/N9-mutant-alt-aligned/behaviour.log
+exit 0

@@ -1,0 +1,5 @@
+PASS            R1.9-1 D1                    requests      2 request(s) as expected
+PASS            R1.9-1 D1                    selection     2 opportunit(y/ies) as expected
+PASS            R1.9-1 D1                    presentation  4 segment(s) as expected; startup 276 before the first frame
+PASS            R1.9-1 D1                    beacons       2 beacon(s) as expected
+exit 0: PASS 4  FAIL 0  NOT_VERIFIABLE 0; wall 98.4 s; content 0.0 s (0 ffmpeg runs, 3 cuts from the cache), players 97.3 s

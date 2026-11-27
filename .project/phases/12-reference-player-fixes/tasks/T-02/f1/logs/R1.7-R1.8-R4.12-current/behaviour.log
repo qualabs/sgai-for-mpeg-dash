@@ -1,0 +1,14 @@
+PASS            R1.7-1 D1                    requests      4 request(s) as expected
+PASS            R1.7-1 D1                    selection     2 opportunit(y/ies) as expected
+PASS            R1.7-1 D1                    presentation  6 segment(s) as expected; startup 273 before the first frame
+PASS            R1.7-1 D1                    beacons       4 beacon(s) as expected
+PASS            R1.8-1 D1                    requests      2 request(s) as expected
+PASS            R1.8-1 D1                    selection     1 opportunit(y/ies) as expected
+PASS            R1.8-1 D1                    presentation  3 segment(s) as expected; startup 119 before the first frame
+PASS            R1.8-1 D1                    beacons       2 beacon(s) as expected
+PASS            R4.12-1 D1                   requests      2 request(s) as expected
+PASS            R4.12-1 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R4.12-1 D1                   presentation  3 segment(s) as expected; startup 204 before the first frame
+PASS            R4.12-1 D1                   beacons       2 beacon(s) as expected
+note: R1.7-1 D1: longest transition hold: 45 ms with nothing on screen at session 25006 ms, 45 ms held (1 transition(s))
+exit 0: PASS 12  FAIL 0  NOT_VERIFIABLE 0; wall 90.6 s; content 0.0 s (0 ffmpeg runs, 3 cuts from the cache), players 89.5 s

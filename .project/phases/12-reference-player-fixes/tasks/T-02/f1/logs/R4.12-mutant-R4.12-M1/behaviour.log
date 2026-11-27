@@ -1,0 +1,5 @@
+PASS            R4.12-1 D1                   requests      2 request(s) as expected
+PASS            R4.12-1 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R4.12-1 D1                   presentation  3 segment(s) as expected; startup 222 before the first frame
+FAIL            R4.12-1 D1                   beacons       beacons[1] https://t.example.com/r4-12-1/complete (@id 2) expected at 10000; observed at never
+exit 1: PASS 3  FAIL 1  NOT_VERIFIABLE 0; wall 14.5 s; content 0.0 s (0 ffmpeg runs, 3 cuts from the cache), players 13.4 s

@@ -1,0 +1,37 @@
+PASS            UC-14 D1                     requests      2 request(s) as expected
+PASS            UC-14 D1                     selection     2 opportunit(y/ies) as expected
+SHOULD_NOT_MET  UC-14 D1                     presentation  observed a change at 73855 from overlay-lower-third [alternative examples/annex-n/N.4-1.mpd, ad examples/annex-n/N.3-2.xml:#1 option #1] to linear [alternative examples/annex-n/N.4-1.mpd], which the vector does not have; presentation[2] expected a change at 80000 to linear [alternative examples/annex-n/N.4-1.mpd]; none observed within 2000 (on screen: linear [alternative examples/annex-n/N.4-1.mpd] from 73855) [startup 326; observed: 0..60031 none [primary] from 2640010; 60031..73855 overlay-lower-third [alternative examples/annex-n/N.4-1.mpd, ad examples/annex-n/N.3-2.xml:#1 option #1]; 73855..90000 linear [alternative examples/annex-n/N.4-1.mpd]]
+SHOULD_NOT_MET  UC-14 D1                     beacons       beacons[1] https://t.example.com/complete?cr=1401 (@id 2) expected at 80000; observed at never
+PASS            UC-14 D2                     requests      2 request(s) as expected
+PASS            UC-14 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-14 D2                     presentation  2 segment(s) as expected; startup 449 before the first frame
+PASS            UC-14 D2                     beacons       no beacon, as expected
+PASS            UC-14 D3                     requests      2 request(s) as expected
+PASS            UC-14 D3                     selection     2 opportunit(y/ies) as expected
+SHOULD_NOT_MET  UC-14 D3                     presentation  observed a change at 73969 from overlay-lower-third [alternative examples/annex-n/N.4-1.mpd, ad examples/annex-n/N.3-2.xml:#1 option #1] to linear [alternative examples/annex-n/N.4-1.mpd], which the vector does not have; presentation[2] expected a change at 80000 to linear [alternative examples/annex-n/N.4-1.mpd]; none observed within 2000 (on screen: linear [alternative examples/annex-n/N.4-1.mpd] from 73969) [startup 210; observed: 0..60015 none [primary] from 2640010; 60015..73969 overlay-lower-third [alternative examples/annex-n/N.4-1.mpd, ad examples/annex-n/N.3-2.xml:#1 option #1]; 73969..90000 linear [alternative examples/annex-n/N.4-1.mpd]]
+SHOULD_NOT_MET  UC-14 D3                     beacons       beacons[1] https://t.example.com/complete?cr=1401 (@id 2) expected at 80000; observed at never
+PASS            UC-14 D4                     requests      2 request(s) as expected
+PASS            UC-14 D4                     selection     2 opportunit(y/ies) as expected
+SHOULD_NOT_MET  UC-14 D4                     presentation  observed a change at 73908 from overlay-lower-third [alternative examples/annex-n/N.4-1.mpd, ad examples/annex-n/N.3-2.xml:#1 option #2] to linear [alternative examples/annex-n/N.4-1.mpd], which the vector does not have; presentation[2] expected a change at 80000 to linear [alternative examples/annex-n/N.4-1.mpd]; none observed within 2000 (on screen: linear [alternative examples/annex-n/N.4-1.mpd] from 73908) [startup 217; observed: 0..60030 none [primary] from 2640010; 60030..73908 overlay-lower-third [alternative examples/annex-n/N.4-1.mpd, ad examples/annex-n/N.3-2.xml:#1 option #2]; 73908..90000 linear [alternative examples/annex-n/N.4-1.mpd]]
+SHOULD_NOT_MET  UC-14 D4                     beacons       beacons[1] https://t.example.com/complete?cr=1401 (@id 2) expected at 80000; observed at never
+PASS            UC-14 D5                     requests      2 request(s) as expected
+PASS            UC-14 D5                     selection     2 opportunit(y/ies) as expected
+PASS            UC-14 D5                     presentation  2 segment(s) as expected; startup 219 before the first frame
+PASS            UC-14 D5                     beacons       no beacon, as expected
+PASS            UC-14 legacy                 requests      1 request(s) as expected
+PASS            UC-14 legacy                 selection     2 opportunit(y/ies) as expected
+PASS            UC-14 legacy                 presentation  2 segment(s) as expected; startup 193 before the first frame
+PASS            UC-14 legacy                 beacons       no beacon, as expected
+PASS            R40.6 D1                     requests      2 request(s) as expected
+PASS            R40.6 D1                     selection     2 opportunit(y/ies) as expected
+PASS            R40.6 D1                     presentation  5 segment(s) as expected; startup 304 before the first frame
+PASS            R40.6 D1                     beacons       2 beacon(s) as expected
+PASS            R40.6 D4                     requests      2 request(s) as expected
+PASS            R40.6 D4                     selection     2 opportunit(y/ies) as expected
+PASS            R40.6 D4                     presentation  5 segment(s) as expected; startup 294 before the first frame
+PASS            R40.6 D4                     beacons       2 beacon(s) as expected
+PASS            R1.9-1 D1                    requests      2 request(s) as expected
+PASS            R1.9-1 D1                    selection     2 opportunit(y/ies) as expected
+FAIL            R1.9-1 D1                    presentation  observed a change at 63779 from linear [alternative behaviour/fixtures/R1.9/alt.mpd] to overlay-lower-third [alternative behaviour/fixtures/R1.9/alt.mpd, ad behaviour/fixtures/R1.9/overlay.xml:#1 option #1], which the vector does not have; [should] observed a change at 73743 from overlay-lower-third [alternative behaviour/fixtures/R1.9/alt.mpd, ad behaviour/fixtures/R1.9/overlay.xml:#1 option #1] to linear [alternative behaviour/fixtures/R1.9/alt.mpd], which the vector does not have; [should] presentation[2] expected a change at 70000 to overlay-lower-third [alternative behaviour/fixtures/R1.9/alt.mpd, ad behaviour/fixtures/R1.9/overlay.xml:#1 option #1]; none observed within 2000 (on screen: overlay-lower-third [alternative behaviour/fixtures/R1.9/alt.mpd, ad behaviour/fixtures/R1.9/overlay.xml:#1 option #1] from 63779); [should] presentation[3] expected a change at 80000 to linear [alternative behaviour/fixtures/R1.9/alt.mpd]; none observed within 2000 (on screen: linear [alternative behaviour/fixtures/R1.9/alt.mpd] from 73743) [startup 244; observed: 0..60005 none [primary] from 2640013; 60005..63779 linear [alternative behaviour/fixtures/R1.9/alt.mpd]; 63779..73743 overlay-lower-third [alternative behaviour/fixtures/R1.9/alt.mpd, ad behaviour/fixtures/R1.9/overlay.xml:#1 option #1]; 73743..85000 linear [alternative behaviour/fixtures/R1.9/alt.mpd]]
+SHOULD_NOT_MET  R1.9-1 D1                    beacons       beacons[0] https://t.example.com/r1-9/imp (@id 1) expected at 70000; observed at 63766; beacons[1] https://t.example.com/r1-9/complete (@id 2) expected at 80000; observed at 73741; unexpected beacon https://t.example.com/r1-9/imp at 63766; unexpected beacon https://t.example.com/r1-9/complete at 73741
+exit 1: PASS 28  FAIL 1  SHOULD_NOT_MET 7  NOT_VERIFIABLE 0; wall 674.1 s; content 0.0 s (0 ffmpeg runs, 3 cuts from the cache), players 672.5 s

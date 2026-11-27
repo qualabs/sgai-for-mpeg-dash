@@ -1,0 +1,5 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/R4.5-current --only R4.5
+ 18:36:44 up 15 days, 32 min,  0 users,  load average: 3.14, 1.75, 2.40
+8 PASS
+exit 0; wall 40.8 s; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f1/logs/R4.5-current/behaviour.log
+exit 0
