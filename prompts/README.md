@@ -78,7 +78,7 @@ flows and the D-decisions that shape each.
    │  (skip by input hashes: bin/step-inputs.py)              │
    │  analyze-dash-gap → context-analysis/dash-gap-analysis  │
    │  build-error-semantics → error-semantics                │
-   │  analyze-iab-ad-templates → iab-ad-templates (always)   │
+   │  analyze-iab-ad-templates → iab-ad-templates            │
    └────────────────────────────┬─────────────────────────────┘
                                 ▼
    ┌──────────────────────────────────────────────────────────┐
@@ -234,7 +234,7 @@ itself.
 | `build-incremental`                 | `context/` changed by a bounded delta; absorb it into the latest candidate | root |
 | `analyze-dash-gap`                  | `context/` changed; pre-spec gap analysis is stale                      | `1-pre-spec/`       |
 | `build-error-semantics`             | `context/03-requirements.md` or `context/05-dash-linear-interfaces.md` changed | `1-pre-spec/` |
-| `analyze-iab-ad-templates`          | Always (live external source; runs every build)                         | `1-pre-spec/`       |
+| `analyze-iab-ad-templates`          | The pinned IAB v2.0 commit in the prompt, or `context/03`, changed     | `1-pre-spec/`       |
 | `apply-context-delta`               | Called by both orchestrators (`MODE=major` / `incremental`): applies `git diff <anchor>..HEAD -- context/` to `spec-source/` by patches, assembles the next candidate, writes its patches and `context-delta` trace | `2-build/` |
 | `validate-spec`                     | After the conformance tests of a new candidate: per criterion, with the trace (`v<N>-trace.json`) and summary; scoped to changed units in a refine | `3-post-spec/` |
 | `review-spec-details`               | New candidate: judges only the names `bin/name-candidates.py` lists; edits nothing, returns a patch | `3-post-spec/` |
