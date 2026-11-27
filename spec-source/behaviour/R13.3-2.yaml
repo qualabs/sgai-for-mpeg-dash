@@ -4,7 +4,7 @@
 # the schedule after the dismissal fires the last two.
 format: sgai-scenario/1
 criterion: R13.3
-criterion_sha256: e4f44c899c676e4a7e6628bbf67f86dabe69832b3ac5d0de182625b9c029e4a6
+criterion_sha256: 053894d19cbd3f416212b3319f441d630aa189ccfd24e717d836b72501283822
 timescale: 1000
 tolerance: 250
 play_from: 0

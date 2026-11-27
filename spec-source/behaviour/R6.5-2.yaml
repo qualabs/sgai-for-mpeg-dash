@@ -5,7 +5,7 @@
 # per-candidate scope of the non-linear document here fires ad 2's @id 1 too.
 format: sgai-scenario/1
 criterion: R6.5
-criterion_sha256: 3e3278cc0bd34e55ea410212200efba949f33f99e1d79c726bb84965a6211ece
+criterion_sha256: cd1bb1389da3ff96d355284ef6e6984f0ac1b955794a630ce6973e4e1563d25b
 timescale: 1000
 tolerance: 250
 play_from: 0

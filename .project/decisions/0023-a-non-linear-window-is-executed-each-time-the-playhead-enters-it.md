@@ -55,3 +55,5 @@ answer ours.
 - ADR 0006 (adopt the base execution model where it answers), ADR 0024, ADR
   0025, ADR 0028.
 - `context/03-requirements.md` — R13.7, R34.6, R34.7, R36.4.
+
+> **Nota 2026-11-27** (fase 12, T-01, N-3): R13.7 (los beacons de inicio y fin de slot) se retiró de `context/03` y pasó a "Retired identifiers" (contenido en R13.9: el anexo informativo muestra cómo reconstruir el inicio y el fin de la ventana con los beacons de los avisos). Ver ADR 0090. Lo que esta ADR dice de R13.7 queda como registro; la decisión sobre cada entrada de la ventana como ejecución nueva sigue valiendo.

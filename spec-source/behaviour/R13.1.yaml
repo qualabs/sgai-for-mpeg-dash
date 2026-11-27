@@ -5,7 +5,7 @@
 # times them against the window or the Period fires them at 4/6/8 s or 0/2/4 s.
 format: sgai-scenario/1
 criterion: R13.1
-criterion_sha256: 5c600cc35c6ab8b4535d0e29374f38ca406d3b4cd22dd31fade016398d3e37c6
+criterion_sha256: c4d4fa241a92847f5fd43dc155012a890c24b4375aa426313d3e1f95c04ab8dd
 timescale: 1000
 tolerance: 250
 play_from: 0

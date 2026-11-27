@@ -120,7 +120,6 @@ defines its meaning. The meaning is in the criterion and nowhere here.
 | Time anchor and firing of time-bound beacons | R13.1 |
 | Scope of a beacon's `@id` | R6.5 |
 | Beacons attached to an option or to the candidate | R13.6 |
-| Slot-start and slot-end beacons | R13.7 |
 | Occurrence beacons | R42.1 |
 | Viewability beacons | R47.1 |
 | ClickThrough carrier and its click-tracking | R28.1 |
@@ -1149,8 +1148,7 @@ squeezeback layouts (side-by-side and L-shape).
   A pause-ad form, by definition, is admissible only while the
   primary content is paused. When the viewer resumes primary
   playback, the Player dismisses any active pause-ad form
-  immediately and ceases firing further tracking beacons
-  associated with that pause-ad. The pause-ad's lifecycle is
+  immediately; its beacons are R13.3's. The pause-ad's lifecycle is
   bounded by the pause-state interval.
 
   The presentation surface of a pause-ad form — fullscreen or partial
@@ -1293,11 +1291,14 @@ squeezeback layouts (side-by-side and L-shape).
   - **R34.6** (spec document): On an overlay or squeezeback window not
     declared once-per-session, every entry of the playhead into the
     window's range — playback reaching it, a join or a seek landing
-    inside it, a seek back to a point before its end — is a new
-    **execution** of the window. Each execution resolves the opportunity
+    inside it, a seek back from beyond its end — is a new
+    **execution** of the window. A seek whose origin and destination
+    both lie inside the window's range is not an entry: the execution
+    continues with the ad being presented, and no new resolution is
+    requested. Each execution resolves the opportunity
     anew, as R36 defines, so its candidates may differ from those of an
     earlier execution, and MUST be presented as the first, with its own
-    cap (R4) and its own beacons (R13, R13.7, R42). A resolution obtained
+    cap (R4) and its own beacons (R13, R42). A resolution obtained
     for an earlier execution is presented again only if it is still
     usable (R36.4).
   - **R34.9** (Publisher): The Publisher MAY declare, on an overlay or
@@ -2216,8 +2217,8 @@ screen to a single active non-linear form at any instant.
       playhead is still inside the window's range, the window MUST be
       resumed in the same execution (R34.6): it is not a new entry, it
       does not resolve again, and it does not consume a once-per-session
-      window a second time or fire the slot-start beacon again. ADR 0025
-      records the decision;
+      window a second time; the beacons of the suspended form are
+      R13.3's. ADR 0025 records the decision;
     - **supersede**: the window MUST be presented, and the inherited
       linear events whose presentation time falls within its span MUST
       NOT be executed. When the window presents no ad — every attempt
@@ -2302,8 +2303,7 @@ carriers for creative metadata and non-AV assets.
     per R9.
   - **R6.5** (spec document): In a non-linear resolution document, the
     scope of a beacon's `@id` is **the candidate** that carries it.
-    Within a candidate, beacons sharing an `@id`, or the same URL at the
-    same presentation time, are one beacon and fire once. Two beacons
+    Two beacons
     carrying the same `@id` in two different candidates of one
     resolution document are two distinct beacons, and both MUST fire. On a `ListMPD` the
     base scope applies unchanged (R1.5): `Event@id` is scoped to its
@@ -2317,6 +2317,8 @@ carriers for creative metadata and non-AV assets.
     valid while skipping the foreign-namespace subtree has not checked
     the tracking carrier at all, which is the outcome a reader is most
     likely to arrive at by default.
+  - **R6.8** (APS): Within a candidate, the APS MUST NOT emit two
+    beacons with the same URL at the same presentation time.
   - **R6.4** (Player): A Player MUST safely ignore unknown
     namespaces on tracking-related extension elements, per the DASH
     extension rules invoked by R1.
@@ -2348,8 +2350,8 @@ carriers for creative metadata and non-AV assets.
     hosts them**: an `<EventStream>` hosted as foreign-namespace open
     content inside a candidate is timed against that candidate's own
     presentation, not against a `<Period>` the element does not sit in.
-    Each beacon MUST fire when the presentation of its ad reaches its
-    time, which is how the ADS's schedule is executed. Conformance is
+    The Player dispatches them as the base specification dispatches
+    callback events (DASH §5.10, §5.10.4.5), seeks included. Conformance is
     checked against the resolution document alone: it fixes the form
     the instructions take and the timebase they use, and it does not
     reveal how many beacons the ADS declared.
@@ -2371,23 +2373,18 @@ carriers for creative metadata and non-AV assets.
     presented, and MUST NOT fire for an option that was not. A beacon
     attached to the candidate fires whichever option is presented. This is what lets the ADS learn
     which of the formats the advertiser allowed (R5.8) was shown.
-  - **R13.7** (APS): The resolution document MAY carry beacons scoped
-    to the slot rather than to one ad: one for the slot's start and one
-    for its end. The slot-start beacon belongs to the first ad presented
-    in each execution of the window (R34.6), including an execution that
-    begins after the window's start, and MUST fire once per execution,
-    when that ad begins. The slot-end beacon belongs to the end of the
-    execution, whatever ends it (last ad completed, cap reached,
-    dismissal), and MUST fire once, then. An execution in which no ad was
-    presented has neither.
   - **R13.8** (spec document): The specification defines which beacons
-    the Player fires and when, and MUST NOT define how the beacons
+    the Player fires, and MUST NOT define how the beacons
     received are interpreted. Whether an ad aborted after it began
     rendering counts as viewed is for whoever reads the beacons.
-  - **R13.3** (Player): A beacon whose time falls after the
-    presentation of its ad has ended — trimmed by the cap (R4),
-    dismissed by the viewer (R35), or removed on resume from a pause
-    (R16.1) — MUST NOT be fired.
+  - **R13.9** (spec document): The specification MUST include an
+    informative annex on reading the beacons received: worked examples
+    of what the Player dispatches on a seek back, a seek forward, a
+    trimmed ad and a re-execution, for whoever computes what was viewed.
+    The annex adds no rule.
+  - **R13.3** (Player): A trim, a dismissal or a resume ends the ad's
+    presentation timeline at that instant; its events are dispatched
+    under R13.1 up to and including that instant.
 
 - **R23. Application-level ad metadata carrier.**
   *Gist: The specification defines an SVTA-namespaced place for creative metadata with no native DASH carrier; emitting it and reading it are both optional.*
@@ -2961,6 +2958,7 @@ not reused. Each row says where its content is now.
 | R7.4 | R7.1 |
 | R7.5 | R4.5 |
 | R13.2 | R13.1 |
+| R13.7 | R13.9 |
 | R14.1 | R7.1 |
 | R14.2 | R4.2 |
 | R16.2 | R13.3 |

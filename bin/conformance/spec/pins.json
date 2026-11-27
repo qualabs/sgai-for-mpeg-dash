@@ -96,13 +96,13 @@
  },
  "R13.1": {
   "holder": "APS",
-  "sha256": "5c600cc35c6ab8b4535d0e29374f38ca406d3b4cd22dd31fade016398d3e37c6",
-  "text": "- **R13.1** (APS): When the resolution document carries tracking instructions bound to a time, the APS MUST express them as DASH callback events — `<Event>` entries inside an `<EventStream>` of scheme `urn:mpeg:dash:event:callback:2015` in the ad `MPD` or sub-`MPD` (or an equivalent baseline DASH construct) — translating the tracking events the ADS declared in its decision document. Their times are relative to **the presentation of the candidate that hosts them**: an `<EventStream>` hosted as foreign-namespace open content inside a candidate is timed against that candidate's own presentation, not against a `<Period>` the element does not sit in. Each beacon MUST fire when the presentation of its ad reaches its time, which is how the ADS's schedule is executed. Conformance is checked against the resolution document alone: it fixes the form the instructions take and the timebase they use, and it does not reveal how many beacons the ADS declared."
+  "sha256": "c4d4fa241a92847f5fd43dc155012a890c24b4375aa426313d3e1f95c04ab8dd",
+  "text": "- **R13.1** (APS): When the resolution document carries tracking instructions bound to a time, the APS MUST express them as DASH callback events — `<Event>` entries inside an `<EventStream>` of scheme `urn:mpeg:dash:event:callback:2015` in the ad `MPD` or sub-`MPD` (or an equivalent baseline DASH construct) — translating the tracking events the ADS declared in its decision document. Their times are relative to **the presentation of the candidate that hosts them**: an `<EventStream>` hosted as foreign-namespace open content inside a candidate is timed against that candidate's own presentation, not against a `<Period>` the element does not sit in. The Player dispatches them as the base specification dispatches callback events (DASH §5.10, §5.10.4.5), seeks included. Conformance is checked against the resolution document alone: it fixes the form the instructions take and the timebase they use, and it does not reveal how many beacons the ADS declared."
  },
  "R13.3": {
   "holder": "Player",
-  "sha256": "e4f44c899c676e4a7e6628bbf67f86dabe69832b3ac5d0de182625b9c029e4a6",
-  "text": "- **R13.3** (Player): A beacon whose time falls after the presentation of its ad has ended — trimmed by the cap (R4), dismissed by the viewer (R35), or removed on resume from a pause (R16.1) — MUST NOT be fired."
+  "sha256": "053894d19cbd3f416212b3319f441d630aa189ccfd24e717d836b72501283822",
+  "text": "- **R13.3** (Player): A trim, a dismissal or a resume ends the ad's presentation timeline at that instant; its events are dispatched under R13.1 up to and including that instant."
  },
  "R13.4": {
   "holder": "spec document",
@@ -119,15 +119,10 @@
   "sha256": "f961ccdb5c39aa140dade8c0bb8040e3b8fb88f61e098513c0ae90b947df7eb1",
   "text": "- **R13.6** (APS): Beacons MAY be attached to a single presentation option instead of to the candidate. A beacon attached to an option reports that option: it MUST fire only when that option is presented, and MUST NOT fire for an option that was not. A beacon attached to the candidate fires whichever option is presented. This is what lets the ADS learn which of the formats the advertiser allowed (R5.8) was shown."
  },
- "R13.7": {
-  "holder": "APS",
-  "sha256": "4c9b7d71e32dbe64a8860af851bbe6beb5d8855a06be8700ebf351434c5dd21a",
-  "text": "- **R13.7** (APS): The resolution document MAY carry beacons scoped to the slot rather than to one ad: one for the slot's start and one for its end. The slot-start beacon belongs to the first ad presented in each execution of the window (R34.6), including an execution that begins after the window's start, and MUST fire once per execution, when that ad begins. The slot-end beacon belongs to the end of the execution, whatever ends it (last ad completed, cap reached, dismissal), and MUST fire once, then. An execution in which no ad was presented has neither."
- },
  "R13.8": {
   "holder": "spec document",
-  "sha256": "f51c9523a30d8308187e639faa6a969afa62c70f10b8ea85eea5e73cfea9e32e",
-  "text": "- **R13.8** (spec document): The specification defines which beacons the Player fires and when, and MUST NOT define how the beacons received are interpreted. Whether an ad aborted after it began rendering counts as viewed is for whoever reads the beacons."
+  "sha256": "86bcee6d3aa6ea67a3a3415f8b9c350ac03070b792b26a0f27e5a2263d1ac6b2",
+  "text": "- **R13.8** (spec document): The specification defines which beacons the Player fires, and MUST NOT define how the beacons received are interpreted. Whether an ad aborted after it began rendering counts as viewed is for whoever reads the beacons."
  },
  "R14.3": {
   "holder": "spec document",
@@ -431,8 +426,8 @@
  },
  "R34.6": {
   "holder": "spec document",
-  "sha256": "1fd029562252b6590cf8126a7fcb757e243dffba2e482968ef917c8496faad11",
-  "text": "- **R34.6** (spec document): On an overlay or squeezeback window not declared once-per-session, every entry of the playhead into the window's range — playback reaching it, a join or a seek landing inside it, a seek back to a point before its end — is a new **execution** of the window. Each execution resolves the opportunity anew, as R36 defines, so its candidates may differ from those of an earlier execution, and MUST be presented as the first, with its own cap (R4) and its own beacons (R13, R13.7, R42). A resolution obtained for an earlier execution is presented again only if it is still usable (R36.4)."
+  "sha256": "2433a5739313763b60ea74ee1a99d816e78aea948bc23d96469026c3dc1732bf",
+  "text": "- **R34.6** (spec document): On an overlay or squeezeback window not declared once-per-session, every entry of the playhead into the window's range — playback reaching it, a join or a seek landing inside it, a seek back from beyond its end — is a new **execution** of the window. A seek whose origin and destination both lie inside the window's range is not an entry: the execution continues with the ad being presented, and no new resolution is requested. Each execution resolves the opportunity anew, as R36 defines, so its candidates may differ from those of an earlier execution, and MUST be presented as the first, with its own cap (R4) and its own beacons (R13, R42). A resolution obtained for an earlier execution is presented again only if it is still usable (R36.4)."
  },
  "R34.9": {
   "holder": "Publisher",
@@ -641,8 +636,8 @@
  },
  "R40.9": {
   "holder": "spec document",
-  "sha256": "5719078dc00fc9a2bd5b425b7a4bbc84c49fc6a42827348ba3a7b6f6d46d0a7c",
-  "text": "- **R40.9** (spec document): A non-linear window is anchored as follows. An overlay or squeezeback window is anchored to the media-time range it declares: its ad is shown while the presentation that declares it plays through that range, and MUST NOT be shown outside it. A pause window is anchored to the viewer's pause inside its range (R31), and its ad lasts as long as the pause does (R16). The relation a window declares to the inherited linear events it overlaps (R40.1) means: - **default** (nothing declared): the window's forms MUST be presented only while the content of the presentation whose `MPD` declares the window is being output, and every inherited linear event it overlaps MUST be executed with its base semantics. While such an event is being executed, the window MUST NOT be presented and none of its beacons fired; a form on screen when the alternative presentation begins is suspended. When the presentation that declares the window is output again and the playhead is still inside the window's range, the window MUST be resumed in the same execution (R34.6): it is not a new entry, it does not resolve again, and it does not consume a once-per-session window a second time or fire the slot-start beacon again. ADR 0025 records the decision; - **supersede**: the window MUST be presented, and the inherited linear events whose presentation time falls within its span MUST NOT be executed. When the window presents no ad — every attempt to resolve it is a failed execution under R20.1, or the device can render none of its candidates (R5) — those events MUST be executed as the base specification defines; - **on top**: the window MUST be presented also while an alternative presentation that starts within its span is active, composited over that presentation; the inherited linear event executes with its base semantics."
+  "sha256": "07b3d8a643b6e26565052a33e226e2fc8b49c2feaa3d0e12f22c6a579dfc1d22",
+  "text": "- **R40.9** (spec document): A non-linear window is anchored as follows. An overlay or squeezeback window is anchored to the media-time range it declares: its ad is shown while the presentation that declares it plays through that range, and MUST NOT be shown outside it. A pause window is anchored to the viewer's pause inside its range (R31), and its ad lasts as long as the pause does (R16). The relation a window declares to the inherited linear events it overlaps (R40.1) means: - **default** (nothing declared): the window's forms MUST be presented only while the content of the presentation whose `MPD` declares the window is being output, and every inherited linear event it overlaps MUST be executed with its base semantics. While such an event is being executed, the window MUST NOT be presented and none of its beacons fired; a form on screen when the alternative presentation begins is suspended. When the presentation that declares the window is output again and the playhead is still inside the window's range, the window MUST be resumed in the same execution (R34.6): it is not a new entry, it does not resolve again, and it does not consume a once-per-session window a second time; the beacons of the suspended form are R13.3's. ADR 0025 records the decision; - **supersede**: the window MUST be presented, and the inherited linear events whose presentation time falls within its span MUST NOT be executed. When the window presents no ad — every attempt to resolve it is a failed execution under R20.1, or the device can render none of its candidates (R5) — those events MUST be executed as the base specification defines; - **on top**: the window MUST be presented also while an alternative presentation that starts within its span is active, composited over that presentation; the inherited linear event executes with its base semantics."
  },
  "R41.2": {
   "holder": "Publisher",
@@ -786,8 +781,8 @@
  },
  "R6.5": {
   "holder": "spec document",
-  "sha256": "3e3278cc0bd34e55ea410212200efba949f33f99e1d79c726bb84965a6211ece",
-  "text": "- **R6.5** (spec document): In a non-linear resolution document, the scope of a beacon's `@id` is **the candidate** that carries it. Within a candidate, beacons sharing an `@id`, or the same URL at the same presentation time, are one beacon and fire once. Two beacons carrying the same `@id` in two different candidates of one resolution document are two distinct beacons, and both MUST fire. On a `ListMPD` the base scope applies unchanged (R1.5): `Event@id` is scoped to its `@schemeIdUri` / `@value` pair over the whole media presentation (DASH Table 44), so the ads of one `ListMPD`, streams merged from their sub-MPDs included, share one scope. The per-candidate scope above governs the candidates of a non-linear resolution document."
+  "sha256": "cd1bb1389da3ff96d355284ef6e6984f0ac1b955794a630ce6973e4e1563d25b",
+  "text": "- **R6.5** (spec document): In a non-linear resolution document, the scope of a beacon's `@id` is **the candidate** that carries it. Two beacons carrying the same `@id` in two different candidates of one resolution document are two distinct beacons, and both MUST fire. On a `ListMPD` the base scope applies unchanged (R1.5): `Event@id` is scoped to its `@schemeIdUri` / `@value` pair over the whole media presentation (DASH Table 44), so the ads of one `ListMPD`, streams merged from their sub-MPDs included, share one scope. The per-candidate scope above governs the candidates of a non-linear resolution document."
  },
  "R6.7": {
   "holder": "spec document",
@@ -828,5 +823,15 @@
   "holder": "Player",
   "sha256": "0147b4b4ee021b87f9dc135a303d7321d686c6e81be9d495311db66448fd8181",
   "text": "- **R36.8** (Player): When a pause opportunity is resolved after the pause, the Player MUST keep the paused primary frame on screen until an ad begins rendering, and MUST NOT cover it with a blank or loading surface. If no usable resolution arrives within a time the Player chooses, the pause continues with no ad, as for an empty resolution (R30)."
+ },
+ "R13.9": {
+  "holder": "spec document",
+  "sha256": "176b59b573cca4d9505b6714bed49600930b173e2cb163b4a493d73fdfaa147d",
+  "text": "- **R13.9** (spec document): The specification MUST include an informative annex on reading the beacons received: worked examples of what the Player dispatches on a seek back, a seek forward, a trimmed ad and a re-execution, for whoever computes what was viewed. The annex adds no rule."
+ },
+ "R6.8": {
+  "holder": "APS",
+  "sha256": "931f223849d0c53215301bb6c8cdd6f5e91d8e50c0640b8bfcd6ae11a7dcc639",
+  "text": "- **R6.8** (APS): Within a candidate, the APS MUST NOT emit two beacons with the same URL at the same presentation time."
  }
 }

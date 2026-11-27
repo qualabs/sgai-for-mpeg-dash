@@ -27,7 +27,7 @@
 # (scenarios/README.md), as the content it stands for would have.
 format: sgai-scenario/1
 criterion: R40.9
-criterion_sha256: 5719078dc00fc9a2bd5b425b7a4bbc84c49fc6a42827348ba3a7b6f6d46d0a7c
+criterion_sha256: 07b3d8a643b6e26565052a33e226e2fc8b49c2feaa3d0e12f22c6a579dfc1d22
 timescale: 1000
 tolerance: 250
 play_from: 0

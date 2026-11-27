@@ -780,13 +780,6 @@ primary content resumes.
 - **Player decision:** same as D3.
 - **What the user sees:** same as D3.
 
-**Slot beacons:** the resolution document carries a slot-start and a
-slot-end beacon. On every class the slot-start beacon fires once, when
-the first ad the Player renders begins, and the slot-end beacon once,
-when the break ends — after the last ad, or at the cap. In live, a
-viewer who joins after the break started fires the slot-start beacon
-with the first ad rendered for them (per R13.7).
-
 **Notes:**
 - The Player's behaviour when the sequence's total duration exceeds
   the Publisher's declared cap is governed by **R4** in
@@ -1970,8 +1963,7 @@ obligation the icon exists for.
 **Scenario:** A VOD programme carries an overlay opportunity window from
 10:00 to 10:30, maximum duration 30 s (R4). The window resolves to three
 image candidates of 10 s each, A, B and C, presented in sequence (R14);
-the resolution document carries a slot-start and a slot-end beacon
-(R13.7) and declares no validity of its own (R36.4). The viewer watches
+the resolution document declares no validity of its own (R36.4). The viewer watches
 the window, rewinds to 09:50 and watches it again. Another viewer seeks
 straight to 10:15.
 
@@ -1987,8 +1979,8 @@ image overlay (D1, D3, D4); D2 and D5 skip the window, as in UC-03.
 - **Declaring nothing — the rewind.** Playback reaching 10:00 again is a
   new execution (R34.6). The Player resolves again, because the earlier
   resolution was usable only for its own execution (R34.6, R36.4), and
-  the APS may return other ads. The new execution has its own cap, fires
-  the slot-start beacon again and every beacon of what it presents. A
+  the APS may return other ads. The new execution has its own cap, and
+  fires every beacon of what it presents. A
   dismissal the viewer made the first time (R35) does not carry over: it
   belonged to the earlier execution.
 - **Once-per-session — the rewind.** The first execution consumed the
@@ -2000,13 +1992,11 @@ image overlay (D1, D3, D4); D2 and D5 skip the window, as in UC-03.
   (R34.1).
 - **Declaring nothing — the seek to 10:15.** A late execution (R34.9).
   The Player presents the sequence from A; the window ends at 10:30, so
-  B is cut there, 5 s in, and C is not presented (R40). The slot-start
-  beacon fires when A begins (R13.7).
+  B is cut there, 5 s in, and C is not presented (R40).
 - **Declaring the offset — the seek to 10:15.** The point of the sequence
   15 s from its start is 5 s into B. A is not presented; B is presented
   from its 5th second, and its beacons timed before that second do not
-  fire (R34.9); C follows and ends with the window. The slot-start beacon
-  fires when B begins rendering.
+  fire (R34.9); C follows and ends with the window.
 
 **What this demonstrates:** returning to a window is what the base
 specification makes it for its own events — a new execution, resolved
@@ -2018,7 +2008,7 @@ from that.
 
 **Scenario:** A VOD programme carries an overlay opportunity window from
 20:00 to 21:00, maximum duration 60 s (R4), resolved to two image
-candidates of 30 s each, A and B, with a slot-start beacon (R13.7). At
+candidates of 30 s each, A and B. At
 20:20 the programme carries an inherited linear insertion
 (`InsertPresentation`, UC-02) of 30 s. The window declares no relation
 to it (R40.1).
@@ -2029,8 +2019,7 @@ inside its span, each presented on its own.
 **Expected behavior:** on every device class that renders the overlay
 (D1, D3, D4; D2 and D5 skip it, as in UC-03):
 
-- **20:00–20:20.** The window's execution begins: the slot-start beacon
-  fires and A is presented.
+- **20:00–20:20.** The window's execution begins: A is presented.
 - **20:20, the break.** The Player executes the insertion with its base
   semantics (R40.4). A is suspended 20 s in; nothing of the window is
   presented over the break and none of its beacons fire. The 30 s of
@@ -2039,9 +2028,8 @@ inside its span, each presented on its own.
   insertion resumes the programme where it stopped (`RT = PRTA`,
   §5.16.2.2, Table 57). The Player resumes the same execution: A from
   its 20th second, then B, until the window ends or the cap is reached.
-  It does not resolve again, does not fire the slot-start beacon again,
-  and, had the window been declared once-per-session, would not count
-  it a second time (R40.4).
+  It does not resolve again and, had the window been declared
+  once-per-session, would not count it a second time (R40.4).
 - **A replacement instead of an insertion.** With a 30 s
   `ReplacePresentation` at 20:20, the programme returns at 20:50, still
   inside the window: A resumes from its 20th second, and the window ends

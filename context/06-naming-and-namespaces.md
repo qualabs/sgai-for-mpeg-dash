@@ -323,8 +323,8 @@ a single value. The build chooses, and records why under R8.
 
 ## Carriers for audio, identifiers, verification and occurrence beacons
 
-The requirements added for these (R13.6, R13.7, R23.2, R41, R42, R44,
-R47) state what travels, not where. What the build weighs:
+The requirements added for these (R13.6, R23.2, R41, R42, R44, R47)
+state what travels, not where. What the build weighs:
 
 - **The creative identifier (R23.2).** The base specification has one:
   *"The AssetIdentifier is used to identify the asset on Period level"*
@@ -351,12 +351,6 @@ R47) state what travels, not where. What the build weighs:
   outcomes of R47.
 - **Beacons of one option (R13.6).** The candidate's tracking carrier,
   placed on the option instead of on the candidate. No new construct.
-- **Slot beacons (R13.7).** On a List MPD, an `EventStream` of the
-  Imported Period replaces the Linked Period's one when both carry the
-  same `@schemeIdUri` and `@value` (§5.3.2.6.3, step 3 c iv), so a
-  slot-level callback stream placed on a Linked Period is lost in the
-  merge whenever the sub-MPD carries its own; where it lives follows
-  from that.
 - **Verification resources (R44).** An element of the extension
   namespace per resource, on the candidate. The base has nothing for
   it.

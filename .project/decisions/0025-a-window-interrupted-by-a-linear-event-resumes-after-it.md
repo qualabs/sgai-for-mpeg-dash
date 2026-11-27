@@ -55,3 +55,5 @@ and if the window is still open when the programme returns, it resumes.
 - ADR 0020 (still accepted), ADR 0023.
 - `context/03-requirements.md` — R4.11, R17.2, R40.4.
 - `context/04-use-cases.md` — UC-14, UC-22.
+
+> **Nota 2026-11-27** (fase 12, T-01, N-3): R13.7 (los beacons de inicio y fin de slot) se retiró de `context/03` y pasó a "Retired identifiers" (contenido en R13.9: el anexo informativo muestra cómo reconstruir el inicio y el fin de la ventana con los beacons de los avisos). Ver ADR 0090. Lo que esta ADR dice de R13.7 queda como registro; la decisión sobre retomar la ventana después del evento lineal sigue valiendo.
