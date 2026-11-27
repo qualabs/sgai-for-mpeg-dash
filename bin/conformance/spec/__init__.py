@@ -15,6 +15,7 @@ def stale(context_dir, rules=None) -> list:
     """Reasons the catalogue no longer matches context/03. Non-empty means the
     run cannot tell (exit 2). Reported:
 
+      * a rule whose criterion pins.json does not pin;
       * a rule whose criterion is in the "Retired identifiers" table;
       * a rule whose criterion is no longer in 03;
       * a rule whose criterion's text (criteria.py defines it) hashes to
@@ -33,7 +34,10 @@ def stale(context_dir, rules=None) -> list:
     out = []
     for r in rules:
         c = r.criterion
-        if c in gone:
+        if not r.criterion_sha256:
+            out.append(f"level 2: rule {r.id} cites {c}, which bin/conformance/spec/pins.json does not pin; "
+                       "re-read the rule and pin it (criteria.pin_entry)")
+        elif c in gone:
             out.append(f"level 2: rule {r.id} cites {c}, retired in context/03 (content now in {gone[c]})")
         elif c not in now:
             out.append(f"level 2: rule {r.id} cites {c}, which context/03 no longer defines")

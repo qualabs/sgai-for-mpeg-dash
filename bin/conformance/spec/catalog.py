@@ -38,7 +38,9 @@ NO_CARRIER = ("no carrier is bound for it: context/06 leaves the name to the bui
 
 def rule(rid, applies=SPEC, check=None, nv="", notes=""):
     cid = re.match(r"R\d+\.\d+", rid).group(0)
-    pin = PINS[cid]
+    # A criterion pins.json does not pin is not a crash: the rule carries no
+    # quote and no hash, and stale() reports it, so the run cannot tell (exit 2).
+    pin = PINS.get(cid) or {"text": "", "sha256": ""}
     r = Rule(id=rid, level=2, source=f"context/03 {cid}", quote=pin["text"], applies_to=tuple(applies),
              not_verifiable=nv, criterion=cid, criterion_sha256=pin["sha256"], notes=notes)
     if check is not None:

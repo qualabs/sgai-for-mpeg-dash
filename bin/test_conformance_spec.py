@@ -197,5 +197,50 @@ class Stale(unittest.TestCase):
         self.assertTrue(any("R12.2" in x for x in report.cannot), report.cannot)
 
 
+class MissingPin(unittest.TestCase):
+    """A criterion catalog.py cites and pins.json does not pin is a
+    cannot-tell (exit 2, named), not a KeyError (phase 12, from T-01)."""
+
+    def run_without(self, cid):
+        import subprocess
+        base = Path(os.environ.get("XDG_RUNTIME_DIR") or tempfile.gettempdir()) / "cto"
+        base.mkdir(parents=True, exist_ok=True)
+        tmp = Path(tempfile.mkdtemp(prefix="t06-pins-", dir=base))
+        try:
+            pins = json.loads(criteria.PINS_FILE.read_text(encoding="utf-8"))
+            if cid is not None:
+                del pins[cid]
+            (tmp / "pins.json").write_text(json.dumps(pins), encoding="utf-8")
+            # pins.json is read when the catalogue is imported: point it at
+            # the copy, then import the catalogue again before the run
+            code = ("import sys, runpy, importlib; from pathlib import Path; sys.path.insert(0, sys.argv[1]);"
+                    "from conformance.spec import criteria, catalog; import conformance.spec as sp;"
+                    "criteria.PINS_FILE = Path(sys.argv[2]); importlib.reload(catalog); importlib.reload(sp);"
+                    "out = sys.argv[3];"
+                    "sys.argv = ['bin/check-dash-conformance.py', '--source', 'spec-source', '--out-md', out];"
+                    "runpy.run_path('bin/check-dash-conformance.py', run_name='__main__')")
+            return subprocess.run([sys.executable, "-c", code, str(BIN), str(tmp / "pins.json"), str(tmp / "out.md")],
+                                  cwd=ROOT, capture_output=True, text=True, timeout=300)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_a_missing_pin_exits_2_and_names_it(self):
+        p = self.run_without("R4.5")
+        self.assertEqual(p.returncode, 2, p.stdout[-2000:] + p.stderr[-2000:])
+        self.assertNotIn("KeyError", p.stderr)
+        self.assertIn("rule R4.5 cites R4.5, which bin/conformance/spec/pins.json does not pin", p.stdout)
+
+    def test_with_every_pin_the_message_is_absent(self):
+        p = self.run_without(None)
+        self.assertNotIn("does not pin", p.stdout)
+        self.assertNotIn("KeyError", p.stderr)
+
+    def test_stale_names_it(self):
+        rule = spec.catalog.Rule(id="R4.5", level=2, source="", quote="", applies_to=("spec",),
+                                 not_verifiable="x", criterion="R4.5", criterion_sha256="")
+        got = spec.stale(ROOT / "context", [rule])
+        self.assertTrue(any("R4.5, which bin/conformance/spec/pins.json does not pin" in x for x in got), got)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
