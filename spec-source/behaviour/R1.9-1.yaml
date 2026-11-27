@@ -1,0 +1,72 @@
+# R1.9 — a live alternative is started at its live edge minus the delay at
+# which the primary content was playing (SHOULD). Loaded: a live channel
+# (AST 19:00:00Z) replaced at 45:00 by a live alternative MPD (AST 19:44:00Z,
+# no @maxDuration) whose overlay window covers its own 80 s to 90 s, with
+# one 10 s image candidate. Playback starts at the channel's live edge at
+# 44:00. Where the alternative starts on its own timeline is observable only
+# through that window: at 19:45:00Z of the channel the alternative's
+# timeline stands at 60 s, so a Player that enters it with the channel's
+# delay is at its 60 s when the replacement executes, and the image shows
+# 20 s later for its whole 10 s. A Player that enters it nearer its live
+# edge is ahead by the difference: the image shows earlier and is cut by the
+# window's end, and its complete never fires.
+#
+# The image's timing and its beacons are what R1.9 decides: they are marked
+# `strength: should` and a deviation there is SHOULD_NOT_MET, not FAIL. The
+# replacement's execution at 45:00, the alternative on screen, the image over
+# it once it is shown, and the requests stay MUST. The alternative is an
+# MPD that is not a List MPD: `element: alternative` (ADR 0097).
+# The vector's tolerance is one segment (2 s), as UC-14's. The window opens
+# 20 s into the alternative, not at its start, so that an image shown early
+# (6 s early on the reference of 2026-11-27) is nearer the image's own
+# boundary than the replacement's, and the comparator gives its deviation to
+# the SHOULD segment.
+format: sgai-scenario/1
+criterion: R1.9
+criterion_sha256: 034bfb74eed9258ed900de316921536ba36d938df798893d81613b026c20e595
+timescale: 1000
+tolerance: 2000
+play_from: 2640000
+observe_until: 95000
+entry: behaviour/fixtures/R1.9/main.mpd
+fixtures:
+  - {path: behaviour/fixtures/R1.9/main.mpd, class: publisher-mpd}
+  - {path: behaviour/fixtures/R1.9/alt.mpd, url: 'https://alt.example.com/beh/r1-9/alt.mpd', class: publisher-mpd}
+  - {path: behaviour/fixtures/R1.9/overlay.xml, url: 'https://aps.example.com/beh/r1-9/overlay', class: overlay-list}
+player_capabilities:
+  D1: {sgai-video-decoders: 2, sgai-image-over-video: 1, sgai-html-over-video: 1, sgai-custom-layout: 0, sgai-ad-audio: 0}
+sends_capabilities: []
+actions: []
+outcomes:
+  D1:
+    summary: >-
+      Decides R1.9 "the Player SHOULD start it at its live edge minus the same
+      delay at which it was playing the primary content": the alternative
+      from 45:00 (session 60 s) entered at its 60 s, so the image over it
+      from its 80 s to its 90 s (session 80-90 s) with both beacons.
+    requests:
+      # @earliestResolutionTimeOffset 30 s before 45:00.
+      - at: {from: 30000, to: 60000}
+        url: https://alt.example.com/beh/r1-9/alt.mpd
+        answered_by: behaviour/fixtures/R1.9/alt.mpd
+      # The alternative's window, once its MPD is known and before the window opens.
+      - at: {from: 30000, to: 80000}
+        url: https://aps.example.com/beh/r1-9/overlay
+        answered_by: behaviour/fixtures/R1.9/overlay.xml
+    selection:
+      - opportunity: {fixture: behaviour/fixtures/R1.9/main.mpd, event_id: "1"}
+        result: presented
+        presented:
+          - {document: behaviour/fixtures/R1.9/alt.mpd, layout: linear}
+      - opportunity: {fixture: behaviour/fixtures/R1.9/alt.mpd, event_id: "1"}
+        result: presented
+        presented:
+          - {candidate: &c {fixture: behaviour/fixtures/R1.9/overlay.xml, index: 1}, option: {index: 1}, layout: overlay-lower-third}
+    presentation:
+      - {start: 0, end: 60000, layout: none, shows: [{element: primary, from: 2640000}]}
+      - {start: 60000, end: 80000, layout: linear, shows: [&alt {element: alternative, document: behaviour/fixtures/R1.9/alt.mpd}], note: "the alternative from its 60 s"}
+      - {start: 80000, end: 90000, layout: overlay-lower-third, shows: [*alt, {element: ad, candidate: *c, option: {index: 1}}], strength: should, note: "the image over the alternative, its 80 s to 90 s"}
+      - {start: 90000, end: 95000, layout: linear, shows: [*alt]}
+    beacons:
+      - {at: 80000, fixture: behaviour/fixtures/R1.9/overlay.xml, candidate: *c, id: "1", url: "https://t.example.com/r1-9/imp", strength: should}
+      - {at: 90000, fixture: behaviour/fixtures/R1.9/overlay.xml, candidate: *c, id: "2", url: "https://t.example.com/r1-9/complete", strength: should}
