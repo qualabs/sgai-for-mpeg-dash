@@ -1,0 +1,50 @@
+# R4.12 — in normal playback an event counts as executed at its scheduled
+# time (PRTA = PRT); the latency of the loop that detects it is not a late
+# start and MUST NOT shorten the ad. Loaded: a ReplacePresentation at 2 s,
+# @maxDuration 8000, @clip absent (true), a List MPD of one 8 s ad whose
+# complete callback is at 8000. A Player executes at the first instant it
+# sees PHP >= PRT, d after PRT; read as a late start, Table 57 would give
+# APDadj = 8 - d and cut the ad d before its complete. Seen failing on the
+# reference with its end-of-ad tolerance removed (phase 11 T-08 mutant M1,
+# which the edge vector E12 catches;
+# .project/phases/12-reference-player-fixes/tasks/T-02/f1/).
+format: sgai-scenario/1
+criterion: R4.12
+criterion_sha256: d8e0764f0ab3333b48cfe6f334e69f58f19d5d37aafa23c5b9d5111c54797043
+timescale: 1000
+tolerance: 250
+play_from: 0
+observe_until: 12000
+entry: behaviour/fixtures/R4.12/main.mpd
+fixtures:
+- {path: behaviour/fixtures/R4.12/main.mpd, class: publisher-mpd}
+- {path: behaviour/fixtures/R4.12/list.mpd, url: 'https://aps.example.com/b/r4-12-1/break', class: list-mpd}
+- {path: behaviour/fixtures/R4.12/ad.mpd, url: 'https://ads-cdn.example.com/b/r4-12-1/ad.mpd', class: sps-mpd}
+player_capabilities:
+  D1: {sgai-video-decoders: 2, sgai-image-over-video: 1, sgai-html-over-video: 1, sgai-custom-layout: 0, sgai-ad-audio: 0}
+sends_capabilities: []
+actions: []
+outcomes:
+  D1:
+    summary: 'R4.12: "That latency is an implementation tolerance, not a late start: it MUST NOT shorten the ad. Otherwise an 8 s ad
+      started 1 ms late is cut at 7.999 s and its complete beacon never fires." The 8 s ad 2-10 s with its complete at 10 s, then
+      the primary content from RT = PRT + APDA = 10 s.'
+    requests:
+    - at: {from: 0, to: 2000}
+      url: https://aps.example.com/b/r4-12-1/break
+      answered_by: behaviour/fixtures/R4.12/list.mpd
+    - at: {from: 0, to: 2000}
+      url: https://ads-cdn.example.com/b/r4-12-1/ad.mpd
+      answered_by: behaviour/fixtures/R4.12/ad.mpd
+    selection:
+    - opportunity: {fixture: behaviour/fixtures/R4.12/main.mpd, event_id: '1'}
+      result: presented
+      presented:
+      - {candidate: &ad {fixture: behaviour/fixtures/R4.12/list.mpd, id: ad-1}, option: null, layout: linear}
+    presentation:
+    - {start: 0, end: 2000, layout: none, shows: [{element: primary, from: 0}]}
+    - {start: 2000, end: 10000, layout: linear, shows: [{element: ad, candidate: *ad, option: null}]}
+    - {start: 10000, end: 12000, layout: none, shows: [{element: primary, from: 10000}]}
+    beacons:
+    - {at: 2000, fixture: behaviour/fixtures/R4.12/ad.mpd, id: '1', url: 'https://t.example.com/r4-12-1/imp'}
+    - {at: 10000, fixture: behaviour/fixtures/R4.12/ad.mpd, id: '2', url: 'https://t.example.com/r4-12-1/complete'}
