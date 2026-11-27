@@ -41,8 +41,10 @@ Checks, each a finding `<check>  <UC>  <detail>`:
              SegmentTemplate@duration differs from that real duration (else
              nothing is defective); the document is still green
   S-REF      every candidate, option, opportunity and beacon reference is in
-             its fixture (by @id or document order), and a beacon's `url`
-             is the text of that event; a click's candidate has one
+             its fixture (by @id or document order), an opportunity's
+             `scheme` and `value` are the @schemeIdUri and @value of an
+             EventStream holding that Event, and a beacon's `url` is the
+             text of that event; a click's candidate has one
              ClickThrough and its `url` is one of that ClickThrough's
              @trackingUris; a destination's candidate has one ClickThrough;
              an `alternative` (a shown element or a `presented` entry) names
@@ -312,6 +314,24 @@ class Doc:
             return None
         return next((e for e in scope.iter() if _local(e) == "Event" and e.get("id") == event_id), None)
 
+    def event_in_stream(self, event_id: str, scheme=None, value=None) -> bool:
+        """Whether an Event of that @id sits in an EventStream with that
+        @schemeIdUri and that @value (each compared only when given)."""
+        if self.root is None:
+            return False
+        for e in self.root.iter():
+            if _local(e) != "Event" or e.get("id") != event_id:
+                continue
+            st = e.getparent()
+            if st is None or _local(st) != "EventStream":
+                continue
+            if scheme is not None and st.get("schemeIdUri") != scheme:
+                continue
+            if value is not None and st.get("value") != value:
+                continue
+            return True
+        return False
+
 
 # ---------------------------------------------------------------- the vector
 
@@ -449,10 +469,17 @@ def check_refs(v: dict, where: str, o: dict, docs: dict, find, cls: str = "") ->
                     if (u.netloc, u.path, want_q) != (host, t.path, sorted(parse_qsl(t.query))):
                         find("S-FIXTURE", f"{where}.requests[{i}]: url + query differ from the request in {r['matches']}")
     for i, s in enumerate(o["selection"]):
-        d = doc(s["opportunity"]["fixture"], f"selection[{i}].opportunity")
-        if d is not None and d.event(None, s["opportunity"]["event_id"]) is None:
-            find("S-REF", f"{where}.selection[{i}].opportunity: no Event @id={s['opportunity']['event_id']} "
-                          f"in {s['opportunity']['fixture']}")
+        op = s["opportunity"]
+        d = doc(op["fixture"], f"selection[{i}].opportunity")
+        if d is not None and d.event(None, op["event_id"]) is None:
+            find("S-REF", f"{where}.selection[{i}].opportunity: no Event @id={op['event_id']} "
+                          f"in {op['fixture']}")
+        elif d is not None and ("scheme" in op or "value" in op) and not d.event_in_stream(
+                op["event_id"], op.get("scheme"), op.get("value")):
+            find("S-REF", f"{where}.selection[{i}].opportunity: no Event @id={op['event_id']} in an EventStream of "
+                          + " and ".join(f"@{k} {op[n]!r}" for n, k in (("scheme", "schemeIdUri"), ("value", "value"))
+                                         if n in op)
+                          + f" in {op['fixture']}")
         if s["result"] != "presented" and s["presented"]:
             find("S-SCHEMA", f"{where}.selection[{i}]: result {s['result']} with candidates presented")
         for j, p in enumerate(s["presented"]):

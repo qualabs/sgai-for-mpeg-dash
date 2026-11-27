@@ -12,7 +12,8 @@ copy of spec-source/ and context/:
   * S-FIXTURE: a fixture missing, one broken (a level-2 FAIL), a scenario
     fixture green / broken / with a contradicted class, a reference to a
     file that is not a fixture of the vector, a request that is not its .http;
-  * S-REF: a candidate, an option, a beacon id, a beacon scope, a beacon url;
+  * S-REF: a candidate, an option, a beacon id, a beacon scope, a beacon url,
+    an opportunity's id, scheme and value;
   * S-DOC: each document pointer unanswered / answered by a fixture / by an
     `aps` entry with no document; query subset both ways; another path, host
     or scheme; a relative URL; what is not a document (media, creatives,
@@ -333,6 +334,28 @@ class TestRef(Base):
         v["outcomes"]["D5"]["selection"][0]["opportunity"]["event_id"] = "2"
         self.t.put("UC-03", v)
         self.only(self.t.run(), "S-REF", "UC-03", "no Event @id=2")
+
+    def test_opportunity_scheme(self):
+        # UC-08's two opportunities share Event@id 1 and are told apart by
+        # `scheme`: a scheme no EventStream of H.2-1 has is a finding; the
+        # other stream's scheme is not (an Event @id 1 is there too)
+        v = self.t.vec("UC-08")
+        opp = v["outcomes"]["D1"]["selection"][1]["opportunity"]
+        self.assertEqual(opp["scheme"], "urn:svta:dash:sgai-pause-trigger:2026")
+        self.assertEqual(found(self.t.run(), "S-REF", "UC-08"), [])
+        opp["scheme"] = "urn:example:bogus"
+        self.t.put("UC-08", v)
+        self.only(self.t.run(), "S-REF", "UC-08", "no Event @id=1 in an EventStream of @schemeIdUri 'urn:example:bogus'")
+        opp["scheme"] = "urn:svta:dash:sgai-overlay:2026"
+        self.t.put("UC-08", v)
+        self.assertEqual(found(self.t.run(), "S-REF", "UC-08"), [])
+
+    def test_opportunity_value(self):
+        # H.2-1's EventStreams carry no @value: one written is a finding
+        v = self.t.vec("UC-08")
+        v["outcomes"]["D1"]["selection"][1]["opportunity"]["value"] = "1"
+        self.t.put("UC-08", v)
+        self.only(self.t.run(), "S-REF", "UC-08", "and @value '1'")
 
 
 class TestCaps(Base):
