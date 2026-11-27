@@ -1,0 +1,25 @@
+PASS            UC-07 legacy                 requests      2 request(s) as expected
+NOT_VERIFIABLE  UC-07 legacy                 selection     selection[0]: event 1 (<ambiguous>) of examples/annex-g/G.2-1.mpd is in EventStreams of several schemes and the vector names none
+PASS            UC-07 legacy                 presentation  3 segment(s) as expected; startup 1155 before the first frame
+PASS            UC-07 legacy                 beacons       2 beacon(s) as expected
+PASS            UC-07 legacy [pause-requests-nothing] requests      2 request(s) as expected
+NOT_VERIFIABLE  UC-07 legacy [pause-requests-nothing] selection     selection[0]: event 1 (<ambiguous>) of examples/annex-g/G.2-1.mpd is in EventStreams of several schemes and the vector names none
+PASS            UC-07 legacy [pause-requests-nothing] presentation  5 segment(s) as expected; startup 1026 before the first frame
+PASS            UC-07 legacy [pause-requests-nothing] beacons       2 beacon(s) as expected
+PASS            UC-11 legacy                 requests      2 request(s) as expected
+NOT_VERIFIABLE  UC-11 legacy                 selection     selection[0]: event 1 (<ambiguous>) of examples/annex-k/K.2-1.mpd is in EventStreams of several schemes and the vector names none; selection[1]: event 1 (<ambiguous>) of examples/annex-k/K.2-1.mpd is in EventStreams of several schemes and the vector names none
+PASS            UC-11 legacy                 presentation  3 segment(s) as expected; startup 909 before the first frame
+PASS            UC-11 legacy                 beacons       2 beacon(s) as expected
+PASS            UC-14 legacy                 requests      1 request(s) as expected
+FAIL            UC-14 legacy                 selection     ad presented for an opportunity the vector does not list: event 31 (urn:mpeg:dash:event:alternativeMPD:replace:2025) of examples/annex-n/N.2-1.mpd (linear [ad examples/annex-n/N.4-1.mpd:slate option null])
+FAIL            UC-14 legacy                 presentation  presentation[1] 60000..90000 expected none [nothing]; observed linear [ad examples/annex-n/N.4-1.mpd:slate option null] from 60013 to 90000 [startup 1746; observed: 0..60013 none [primary] from 2640005; 60013..90000 linear [ad examples/annex-n/N.4-1.mpd:slate option null]]
+PASS            UC-14 legacy                 beacons       no beacon, as expected
+PASS            UC-17 legacy                 requests      3 request(s) as expected
+NOT_VERIFIABLE  UC-17 legacy                 selection     selection[0]: event 1 (<ambiguous>) of examples/annex-q/Q.2-1.mpd is in EventStreams of several schemes and the vector names none; selection[1]: event 1 (<ambiguous>) of examples/annex-q/Q.2-1.mpd is in EventStreams of several schemes and the vector names none
+PASS            UC-17 legacy                 presentation  4 segment(s) as expected; startup 202 before the first frame
+PASS            UC-17 legacy                 beacons       4 beacon(s) as expected
+PASS            UC-22 legacy                 requests      2 request(s) as expected
+PASS            UC-22 legacy                 selection     2 opportunit(y/ies) as expected
+PASS            UC-22 legacy                 presentation  3 segment(s) as expected; startup 218 before the first frame
+PASS            UC-22 legacy                 beacons       5 beacon(s) as expected
+exit 1: PASS 18  FAIL 2  NOT_VERIFIABLE 4; wall 1140.5 s; content 0.0 s (0 ffmpeg runs, 7 cuts from the cache), players 1139.3 s

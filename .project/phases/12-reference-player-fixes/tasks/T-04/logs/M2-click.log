@@ -1,0 +1,5 @@
+PASS            UC-11 legacy                 requests      2 request(s) as expected
+NOT_VERIFIABLE  UC-11 legacy                 selection     selection[0]: event 1 (<ambiguous>) of examples/annex-k/K.2-1.mpd is in EventStreams of several schemes and the vector names none; selection[1]: event 1 (<ambiguous>) of examples/annex-k/K.2-1.mpd is in EventStreams of several schemes and the vector names none
+PASS            UC-11 legacy                 presentation  3 segment(s) as expected; startup 2322 before the first frame
+FAIL            UC-11 legacy                 beacons       unexpected beacon https://t.example.com/click?cr=1101 at 68033; unexpected beacon https://verify.example.net/c?id=1101 at 68033
+exit 1: PASS 2  FAIL 1  NOT_VERIFIABLE 1; wall 1047.5 s; content 0.0 s (0 ffmpeg runs, 4 cuts from the cache), players 1046.6 s

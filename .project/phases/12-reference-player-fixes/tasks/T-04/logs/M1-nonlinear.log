@@ -1,0 +1,5 @@
+FAIL            UC-11 legacy                 requests      unexpected request https://aps.example.com/nl/overlay?s=15&e=3&sgai-allowed-layouts=overlay-corner at 919984 (answered_by examples/annex-k/K.4-1.xml)
+NOT_VERIFIABLE  UC-11 legacy                 selection     selection[0]: event 1 (<ambiguous>) of examples/annex-k/K.2-1.mpd is in EventStreams of several schemes and the vector names none; selection[1]: event 1 (<ambiguous>) of examples/annex-k/K.2-1.mpd is in EventStreams of several schemes and the vector names none
+PASS            UC-11 legacy                 presentation  3 segment(s) as expected; startup 2306 before the first frame
+PASS            UC-11 legacy                 beacons       2 beacon(s) as expected
+exit 1: PASS 2  FAIL 1  NOT_VERIFIABLE 1; wall 1047.3 s; content 0.0 s (0 ffmpeg runs, 4 cuts from the cache), players 1046.0 s
