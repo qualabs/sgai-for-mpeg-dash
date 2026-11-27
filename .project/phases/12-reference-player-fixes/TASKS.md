@@ -201,7 +201,9 @@ repo: se citan oraciones.
   `bin/conformance/behaviour*.py`. N-10: `element: alternative` en esquema,
   adaptador, comparador. N-11: que `check-scenarios.py` pida sólo las clases
   que declara la fila de cobertura (con "—" en D1–D5, sólo `legacy`).
-  Compatibilidad con los vectores que no usan nada de esto. Sin dependencias.
+  Compatibilidad con los vectores que no usan nada de esto. De T-01: un pin
+  que falta en `pins.json` para un criterio que `catalog.py` cita tumba los
+  checks con KeyError y exit 1; tiene que ser exit 2. Sin dependencias.
 - **Definition of done:** un fixture con segmentos reales de 2,2 s
   declarados de 2 s, medido (`ffprobe` de cada segmento); los 3 jobs de D-2
   sin esos FAIL; cada marca nueva con su test en `bin/` y su negativo; la
