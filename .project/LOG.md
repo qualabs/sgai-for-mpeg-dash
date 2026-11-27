@@ -2499,3 +2499,7 @@ Un commit por decisión (N-1 a N-12 menos N-10, que no cambia la spec, más lo q
 ## 2026-11-27 — 12 T-04: legacy es un Player de la 6ta
 
 La clase `legacy` es ahora el dash.js fijado con el esqueleto de la referencia y sólo su familia lineal, con lo `svta` ignorado (ADR 0100). De los 18 FAIL legacy de la fase 11 quedan 2, de UC-14, que son del vector (el slate escrito como nada) y los cierra N-10. Tres mutaciones de batería y ocho unitarias, todas en rojo; el modo `sgai` da el mismo veredicto que en la fase 11 en la muestra.
+
+## 2026-11-27 — 12 T-06: el formato de vectores
+
+Campos y veredictos nuevos, con 35 mutaciones en rojo: `strength: should` y el veredicto `SHOULD_NOT_MET` (contado aparte, no cambia el exit), `element: alternative`, `sends_capabilities` y capacidad de sesión por clase (UC-13 y UC-19 pasan: 24 PASS), media con segmentos reales más largos que los declarados (medida con ffprobe: 2,200 s por segmento declarado de 2 s) y su marca `defective_media`, y un pin faltante sale exit 2. N-10 quedó en su lectura angosta (sólo el alternativo que no es List MPD); la amplia se consulta al líder.

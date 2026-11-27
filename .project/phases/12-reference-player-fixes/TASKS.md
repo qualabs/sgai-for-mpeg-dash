@@ -214,6 +214,12 @@ repo: se citan oraciones.
   sin esos FAIL; cada marca nueva con su test en `bin/` y su negativo; la
   suite de `bin/` en 0.
 - **nivel de verificación:** alto. Es el instrumento con que se juzga todo.
+- **post-ejecución:** 2026-11-27, N-10 se aplicó en la lectura angosta: un
+  alternativo que no es List MPD es `alternative`; las Linked Periods de una
+  List MPD siguen siendo candidatos (`ad`), porque el vector las identifica
+  por candidato (tope, R4.5, tracking). La lectura amplia de ADR 0097 (todo
+  lo que ejecuta un evento lineal heredado) pide reescribir todos los
+  vectores lineales; queda consultada al líder.
 
 ## T-07 — Sin inestables
 
