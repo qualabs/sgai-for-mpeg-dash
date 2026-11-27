@@ -836,8 +836,8 @@
  },
  "R1.7": {
   "holder": "Player",
-  "sha256": "2178d8347bceaca297e7915f91d87006a1906617eda1422df0a3760de7ba2ad0",
-  "text": "- **R1.7** (Player): An insertion does not trigger itself again: resuming inside the same event's active interval is not entering it (MPEG-DASH 6th edition §5.16.2.2.1). Note: this looks obvious, and it is the intent of MPEG-DASH 6th edition. It is stated because the letter of that edition says otherwise: when an insertion ends, §5.16.2.2.5 step 1a resets the event queue, and the reset re-adds every event still active at the return point, so read literally an insertion with @executeOnce=\"false\" would run again in a loop. Its informative Annex A.14.5 does not do this."
+  "sha256": "a62e448fb402c8b6e1a6001f2968719edd58786993568508f31cabd1ee610bf6",
+  "text": "- **R1.7** (Player): An insertion does not trigger itself again: resuming inside the same event's active interval is not entering it (MPEG-DASH 6th edition §5.16.2.2.1). Note: this looks obvious, and it is the intent of MPEG-DASH 6th edition. It is stated because the letter of that edition says otherwise: when an insertion ends, §5.16.2.2.5 step 1a resets the event queue, and the reset re-adds every event still active at the return point, so read literally an insertion with @executeOnce=\"false\" would run again in a loop. Its informative Annex A.14.5 does not do this. Implementation note: every transition, into an ad and back to the primary content, is expected to be imperceptible: no black frames, no frozen frame, no visible gap. A Player achieves it by preparing the next presentation ahead of time (for example, preloading its first segments before the transition). MPEG-DASH 6th edition does not quantify this, and neither does this specification."
  },
  "R1.8": {
   "holder": "Player",

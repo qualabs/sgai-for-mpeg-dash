@@ -335,6 +335,13 @@ and the boundaries of what this spec does and does not define.
     return point, so read literally an insertion with
     @executeOnce="false" would run again in a loop. Its informative
     Annex A.14.5 does not do this.
+
+    Implementation note: every transition, into an ad and back to the
+    primary content, is expected to be imperceptible: no black frames, no
+    frozen frame, no visible gap. A Player achieves it by preparing the
+    next presentation ahead of time (for example, preloading its first
+    segments before the transition). MPEG-DASH 6th edition does not
+    quantify this, and neither does this specification.
   - **R1.8** (Player): An event at the end of its Period still fires:
     an on-start event whose presentation time equals the end of its
     Period is dispatched when the presentation reaches that end.
