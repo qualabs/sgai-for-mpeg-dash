@@ -149,6 +149,10 @@ repo: se citan oraciones.
     (`sgai-nonlinear.js:717`); `repeat` abre una presentación nueva por
     pasada (`:1086`).
   - Sin cambio: N-1, N-4, N-5, N-6 (la referencia ya cumple).
+  - De T-02 f1: en UC-14, con el slate alineado, el overlay se muestra 60–80 s
+    pero el `complete` de la ventana no sale (ventana que abre en el primer
+    cuadro de la alternativa, candidato tan largo como la ventana); y E2 de
+    los vectores de borde quedó redundante con R1.7-1: sacarlo.
   - Entradas: `reference-player/src/`, sus vectores de borde E1–E18. Depende
     de T-02 (los tests se ven fallar antes, ADR 0085).
 - **Definition of done:** los tests de T-02 pasan; E1–E18 pasan; los jobs de

@@ -2507,3 +2507,7 @@ Campos y veredictos nuevos, con 35 mutaciones en rojo: `strength: should` y el v
 ## 2026-11-27 — 12 T-05: vectores mal escritos
 
 UC-08 `mid` del overlay restaurado en 75 000 (de H.4-1 y UC-08), los clicks del ClickThrough de UC-11 como `clicks`/`destinations` (de K.3-1 y K.5), y el `scheme` en las oportunidades de UC-07, 08, 11 y 17 (los 29 NOT_VERIFIABLE pasan a PASS). Cada fix visto fallar al deshacerlo. Encontró una fila de H.7 que contradice a H.4-1 (para el v13) y tres FAIL más por carga (para T-07).
+
+## 2026-11-27 — 12 T-02, familia lineal
+
+Tests nuevos R1.7-1, R1.8-1, R1.9-1, R4.5-1/-2, R4.12-1 y el vector de UC-23; UC-07 sólo legacy; UC-14 y R40.6 con `element: alternative` y los campos `should`. Cada uno visto fallar con un mutante (o contra la referencia actual donde todavía no cumple) y pasar donde cumple. Lo que T-03 tiene que hacer pasar: marcar `alternative` (R40.6, UC-14, R1.9-1), alinear el vivo, y el `complete` del overlay sobre el slate de UC-14.
