@@ -35,6 +35,8 @@ ejecución D-1 a D-7.
 - Y-1 a Y-5: ya decididos en `context/`; sus tests van después del v13.
 - Abrir issues con el WG, pushear.
 - Lo que el formato no expresa (color de región, audio).
+- Cuánto retiene el contenido un Player que resuelve en el PRT de un corte
+  lineal: es de implementación (el líder, 2026-11-27).
 
 ## Riesgos y mitigaciones
 

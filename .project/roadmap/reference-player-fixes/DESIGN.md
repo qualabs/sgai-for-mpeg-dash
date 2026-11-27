@@ -132,9 +132,10 @@ define.
     la cabecera de `sgai-nonlinear.js` (línea 70, que hoy atribuye la otra
     lectura a H.3) dice la nueva.
   - El v13: Annex H.3 muestra la precarga.
-- **Lo que esta decisión no cubre:** la cota a cuánto puede retener el
-  contenido un Player que sólo resuelve en el PRT de un corte lineal (R40.9-3,
-  R40.3-2). Queda abierto.
+- **Fuera de alcance, por implementación** (el líder, 2026-11-27: *"Es un
+  tema de implementación. No importa."*): cuánto puede retener el contenido un
+  Player que sólo resuelve en el PRT de un corte lineal (R40.9-3, R40.3-2).
+  No es una pregunta abierta ni lleva fila en "Deliberately open".
 
 ### N-3. R13: el despacho de los beacons es el de DASH
 
