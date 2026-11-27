@@ -160,5 +160,33 @@ class FullOutput(unittest.TestCase):
         self.assertNotEqual(a, b)
 
 
+class ShouldNotMet(unittest.TestCase):
+    """SHOULD_NOT_MET (ADR 0096) is counted apart and does not change the
+    exit: PASS + SHOULD_NOT_MET exits 0, a FAIL beside it still exits 1."""
+
+    def should(self, subject="UC-14 D1", field="beacons"):
+        from conformance.behaviour_compare import SHOULD_NOT_MET
+        return Result(field, SHOULD_NOT_MET, subject, detail=BEACON_FAIL)
+
+    def test_pass_and_should_exit_0(self):
+        rep = report(ok(), self.should())
+        self.assertEqual(rep.exit_code(), 0)
+        out = behaviour.summary_lines(rep, 1.0, LOG)
+        self.assertEqual(out[0], "1 PASS, 1 SHOULD_NOT_MET")
+        self.assertTrue(out[1].startswith("SHOULD_NOT_MET UC-14 D1 beacons | expected:"), out[1])
+        self.assertTrue(out[-1].startswith("exit 0;"), out[-1])
+        self.assertIn("SHOULD_NOT_MET 1", behaviour.full_lines(rep, 1.0, None)[-1])
+
+    def test_should_and_fail_exit_1(self):
+        rep = report(self.should(), fail())
+        self.assertEqual(rep.exit_code(), 1)
+        out = behaviour.summary_lines(rep, 1.0, LOG)
+        self.assertEqual(out[0], "0 PASS, 1 FAIL, 1 SHOULD_NOT_MET")
+        self.assertTrue(out[-1].startswith("exit 1;"), out[-1])
+
+    def test_only_should_exit_0(self):
+        self.assertEqual(report(self.should()).exit_code(), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

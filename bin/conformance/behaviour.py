@@ -16,7 +16,10 @@ How a run works:
    rate, the generating code of players.Content, the ffmpeg version), so a
    change to any of them generates it anew. `--clear-content-cache` deletes
    the cache before the run; SGAI_BEHAVIOUR_CONTENT_CACHE=0 generates the
-   content in the run's temporary directory, removed with it. Each fixture MPD with media is rewritten (only its
+   content in the run's temporary directory, removed with it. A fixture with
+   `real_segment_duration` (media defective on purpose) is served from its
+   own cut, that long, under a local base of its own (Media, players.plan).
+   Each fixture MPD with media is rewritten (only its
    BaseURLs, as players.rewrite proves) to compute where its segments sit on
    the local server; the page receives the fixture untouched, and the runner
    maps the external media URL onto the local one.
@@ -69,7 +72,7 @@ from urllib.parse import parse_qsl, urlsplit
 from xml.etree import ElementTree as ET
 
 from . import players
-from .behaviour_compare import Fixtures, compare, fields_of, same_url
+from .behaviour_compare import SHOULD_NOT_MET, Fixtures, compare, fields_of, same_url
 from .model import Outcome, Report, Result
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -224,20 +227,24 @@ def media_prefixes(text: str, url: str) -> list[str]:
 
 class Media:
     """External media prefix -> local base on the content server, shared by
-    every vector of the run."""
+    every vector of the run. A fixture whose media is defective on purpose
+    (`real_segment_duration`) has its own local base: the same prefix served
+    with its declared segments in another vector is other media."""
 
     def __init__(self, server, origin: str):
         self.server, self.origin = server, origin
-        self.prefix_key: dict[str, str] = {}
+        self.prefix_key: dict[tuple, str] = {}
 
-    def add(self, text: str, url: str) -> list[dict]:
+    def add(self, text: str, url: str, real_s: float | None = None) -> list[dict]:
+        """`real_s`: how long, in seconds, this document's segments really
+        are (the vector's `real_segment_duration`); None, as they are declared."""
         prefixes = media_prefixes(text, url)
-        key = next((self.prefix_key[p] for p in prefixes if p in self.prefix_key), None)
+        key = next((self.prefix_key[(p, real_s)] for p in prefixes if (p, real_s) in self.prefix_key), None)
         if key is None:
             key = f"k{len(set(self.prefix_key.values())) + 1}"
         local = f"{self.origin}/c/{key}/"
         new, _ = players.rewrite(text, local)
-        plan = players.plan(new, local)
+        plan = players.plan(new, local, real_s)
         for info in list(plan["inits"].values()) + [m[1] for m in plan["medias"]]:
             self.server.content.prepare(info[0], info[1])
         if key in self.server.mpds:
@@ -246,7 +253,7 @@ class Media:
                     "medias": old["medias"] + plan["medias"]}
         self.server.mpds[key] = (new, plan)
         for p in prefixes:
-            self.prefix_key[p] = key
+            self.prefix_key[(p, real_s)] = key
         return [{"prefix": p, "local": local, "key": key} for p in prefixes]
 
     def segments(self, key: str) -> list[str]:
@@ -358,6 +365,27 @@ def document_routes(outcome: dict | None, fx: Fixtures, source: Path, base: Path
     return routes
 
 
+def sends_of(v: dict, cls: str) -> list:
+    """The capability parameters class `cls` discloses (`sends_capabilities`:
+    one list for every class, or one per class); a legacy Player none."""
+    if cls == "legacy":
+        return []
+    sends = v.get("sends_capabilities") or []
+    if isinstance(sends, dict):
+        sends = sends.get(cls) or []
+    return list(sends)
+
+
+def capabilities_of(v: dict, cls: str) -> tuple[dict | None, dict | None]:
+    """(the class's capabilities as the vector writes them, without
+    `session`; what this session admits, the `session` overlay, or None)."""
+    caps = (v.get("player_capabilities") or {}).get(cls)
+    if cls == "legacy" or caps is None:
+        return None, None
+    caps = dict(caps)
+    return caps, caps.pop("session", None)
+
+
 def build_job(jid: str, v: dict, fx: Fixtures, media_map: list, cls: str, actions: list, source: Path,
               media: "Media | None" = None, clock: str = "presentation", base: Path | None = None,
               outcome: dict | None = None) -> dict:
@@ -370,7 +398,7 @@ def build_job(jid: str, v: dict, fx: Fixtures, media_map: list, cls: str, action
     first fixture declared at it."""
     ts = v["timescale"]
     ms = lambda t: t * 1000.0 / ts  # noqa: E731
-    caps = (v.get("player_capabilities") or {}).get(cls)
+    caps, session = capabilities_of(v, cls)
     creatives = creatives_of(fx)
     aps = []
     for a in v.get("aps") or []:
@@ -388,8 +416,8 @@ def build_job(jid: str, v: dict, fx: Fixtures, media_map: list, cls: str, action
     utc = live_utc_at_load(fx.texts[v["entry"]], v["play_from"] / ts, observe / 1000 * (rate - 1))
     return {
         "id": jid, "mode": "legacy" if cls == "legacy" else "sgai", "klass": cls,
-        "capabilities": caps if cls != "legacy" else None,
-        "sendsCapabilities": list(v.get("sends_capabilities") or []) if cls != "legacy" else [],
+        "capabilities": caps, "sessionCapabilities": session,
+        "sendsCapabilities": sends_of(v, cls),
         "startTime": v["play_from"] / ts if v["play_from"] else None,
         "clock": clock, "utcAtLoad": utc,
         "entryUrl": fx.urls[v["entry"]], "observeMs": observe,
@@ -415,7 +443,8 @@ def content_key() -> str:
     except (OSError, IndexError):
         v = "ffmpeg ?"
     parts = [str(players.CONTENT_S), str(players.FPS), v,
-             inspect.getsource(players.Content._master), inspect.getsource(players.Content.prepare)]
+             inspect.getsource(players.Content._master), inspect.getsource(players.Content.prepare),
+             inspect.getsource(players.Content.gop), inspect.getsource(players.cut_count)]
     return hashlib.sha256("\x00".join(parts).encode("utf-8")).hexdigest()[:16]
 
 
@@ -439,25 +468,26 @@ class CachedContent(players.Content):
             finally:
                 fcntl.flock(f, fcntl.LOCK_UN)
 
-    def _master(self, track) -> Path:
-        name = f"master-{track[1]}x{track[2]}.mp4" if track[0] == "video" else "master-audio.mp4"
+    def _master(self, track, gop: int = players.FPS) -> Path:
+        g = "" if gop == players.FPS else f"-g{gop}"
+        name = f"master-{track[1]}x{track[2]}{g}.mp4" if track[0] == "video" else "master-audio.mp4"
         f, ok = self.root / name, self.root / (name + ".ok")
         if f.exists() and ok.exists():
             return f
         f.unlink(missing_ok=True)
-        out = super()._master(track)
+        out = super()._master(track, gop)
         ok.touch()
         return out
 
-    def prepare(self, track, segdur: int):
+    def prepare(self, track, segdur):
         with self.lock, self._flock():
             key = (track, segdur)
             if key in self.cut:
                 return self.cut[key]
-            d = self.root / ("-".join(map(str, track)) + f"-{segdur}s")
+            d = self.root / ("-".join(map(str, track)) + f"-{segdur:g}s")
             ok = d.with_name(d.name + ".ok")
             if d.is_dir() and ok.exists():
-                k = players.CONTENT_S // segdur
+                k = players.cut_count(segdur)
                 self.cut[key] = (d, k, players._mdhd_timescale((d / "init.mp4").read_bytes()))
                 self.hits += 1
                 return self.cut[key]
@@ -528,6 +558,31 @@ def drive(origin: str, jobs: list, concurrency: int, cpu_throttle: float = 1) ->
     return json.loads(out)
 
 
+def real_durations(v: dict) -> dict:
+    """{fixture path: seconds} of every fixture whose media is defective on
+    purpose: segments `real_segment_duration` long, whatever its MPD declares."""
+    return {f["path"]: f["real_segment_duration"] / v["timescale"]
+            for f in v.get("fixtures") or [] if f.get("real_segment_duration")}
+
+
+def media_map_of(v: dict, fx: Fixtures, media: "Media") -> list:
+    """The media prefixes of every fixture MPD with media, each served at its
+    declared segment duration or at its `real_segment_duration`. One external
+    prefix served two ways in one vector cannot be told apart by URL:
+    Unservable."""
+    real = real_durations(v)
+    mm = []
+    for p, u in fx.urls.items():
+        if _is_media_mpd(fx.texts[p]):
+            mm += media.add(fx.texts[p], u, real.get(p))
+    keys: dict = {}
+    for m in mm:
+        if keys.setdefault(m["prefix"], m["key"]) != m["key"]:
+            raise players.Unservable(f"media prefix {m['prefix']} is served both as declared and with "
+                                     "real_segment_duration in this vector")
+    return mm
+
+
 def load_vectors(files: list, report: Report) -> list:
     import yaml
     out = []
@@ -592,11 +647,7 @@ def run(source: Path, files: list, classes: list, concurrency: int, report: Repo
                 subject = subject_of(vector_name(v, path), cls, variant)
                 try:
                     if id(v) not in maps:
-                        mm = []
-                        for p, u in fx.urls.items():
-                            if _is_media_mpd(fx.texts[p]):
-                                mm += media.add(fx.texts[p], u)
-                        maps[id(v)] = mm
+                        maps[id(v)] = media_map_of(v, fx, media)
                 except (players.Unservable, ValueError, RuntimeError) as e:
                     maps[id(v)] = e
                 if isinstance(maps[id(v)], Exception):
@@ -752,38 +803,51 @@ def split_detail(detail: str) -> tuple[str, str]:
     return "(see log)", detail
 
 
+def counts(report: Report) -> dict:
+    """Report.counts() plus SHOULD_NOT_MET, which model.Outcome does not have
+    (behaviour_compare.BehaviourOutcome)."""
+    c = {o.value: 0 for o in Outcome}
+    c[SHOULD_NOT_MET.value] = 0
+    for r in report.results:
+        c[r.outcome.value] += 1
+    return c
+
+
 def full_lines(report: Report, wall: float, raw: dict | None) -> list[str]:
     """Everything a run says, one result per line: the log, or --verbose."""
     out = [f"{r.outcome.value:15} {r.subject:28} {r.rule:13} {r.detail}" for r in report.results]
     out += [f"note: {n}" for n in getattr(report, "notes", [])]
     out += [f"cannot tell: {x}" for x in report.cannot]
-    c = report.counts()
+    c = counts(report)
     timing = ""
     if raw and raw.get("run_seconds") is not None:
         timing = (f"; content {raw['content_seconds']} s ({len(raw.get('ffmpeg_seconds') or [])} ffmpeg runs, "
                   f"{raw.get('content_cache_hits', 0)} cuts from the cache), players {raw['run_seconds']} s")
-    out.append(f"exit {report.exit_code()}: PASS {c['PASS']}  FAIL {c['FAIL']}  NOT_VERIFIABLE "
+    should = f"SHOULD_NOT_MET {c['SHOULD_NOT_MET']}  " if c["SHOULD_NOT_MET"] else ""
+    out.append(f"exit {report.exit_code()}: PASS {c['PASS']}  FAIL {c['FAIL']}  {should}NOT_VERIFIABLE "
                f"{c['NOT_VERIFIABLE']}; wall {wall:.1f} s{timing}")
     return out
 
 
 def summary_lines(report: Report, wall: float, log_file: Path | None, width: int = SUMMARY_WIDTH) -> list[str]:
-    """What stdout gets: the counts; per FAIL its test, class, field,
-    expected, observed (each cut to `width`) and where its full line is in the
-    log (path:line, the line of full_lines); per job that could not run, why;
-    then the exit, the wall clock and the log."""
-    c = report.counts()
+    """What stdout gets: the counts; per FAIL and per SHOULD_NOT_MET its
+    test, class, field, expected, observed (each cut to `width`) and where its
+    full line is in the log (path:line, the line of full_lines); per job that
+    could not run, why; then the exit, the wall clock and the log. A
+    SHOULD_NOT_MET is counted apart and does not change the exit: a run with
+    only PASS and SHOULD_NOT_MET exits 0."""
+    c = counts(report)
     head = f"{c['PASS']} PASS"
-    for k in ("FAIL", "NOT_VERIFIABLE"):
+    for k in ("FAIL", "SHOULD_NOT_MET", "NOT_VERIFIABLE"):
         if c[k]:
             head += f", {c[k]} {k}"
     out = [head]
     for i, r in enumerate(report.results, 1):
-        if r.outcome is not Outcome.FAIL:
+        if r.outcome not in (Outcome.FAIL, SHOULD_NOT_MET):
             continue
         test, cls = split_subject(r.subject)
         exp, obs = split_detail(r.detail)
-        out.append(f"FAIL {cut(test, width)} {cls} {cut(r.rule, width)} | expected: {cut(exp, width)} "
+        out.append(f"{r.outcome.value} {cut(test, width)} {cls} {cut(r.rule, width)} | expected: {cut(exp, width)} "
                    f"| observed: {cut(obs, width)} | log: {log_file}:{i}")
     out += [f"cannot tell: {cut(x, width)}" for x in report.cannot]
     notes = len(getattr(report, "notes", []))

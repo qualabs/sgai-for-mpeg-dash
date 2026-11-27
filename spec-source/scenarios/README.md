@@ -25,8 +25,8 @@ python3 bin/check-scenarios.py section UC-NN      # the UC's text, with its uc_s
 | `uc`, `uc_sha256` | `check-scenarios.py section UC-NN`, line 1. Never by hand |
 | expected behaviour (`selection`, what `presentation` shows, `summary`) | `context/04`, the UC's `#### Dk` sub-sections, or its Coverage-table row and prose when it has none |
 | documents, ids, URLs, times | the annex that walks the UC: its fixtures in `../examples/<annex>/` and its walk-through / timing sections (`bin/spec-section.py get C.6 C.7`) |
-| `player_capabilities` | R3.1 of `context/03` for the first three axes (the check enforces the row); `sgai-custom-layout` and `sgai-ad-audio` as the UC needs (`0` when it says nothing) |
-| `sends_capabilities` | what the annex's request fixture sends; `[]` when it declares nothing |
+| `player_capabilities` | R3.1 of `context/03` for the first three axes (the check enforces the row); `sgai-custom-layout` and `sgai-ad-audio` as the UC needs (`0` when it says nothing); `session` when the UC says what the device admits in this session below its class (UC-19: protected content on one decoder) |
+| `sends_capabilities` | what the annex's request fixture sends; `[]` when it declares nothing; one list per class (`{D1: [...], D3: [...], D4: []}`) when the classes send different names (Annex M.3) |
 
 The annexes match the use cases by title: A UC-01, B UC-02, C UC-03, D UC-04,
 E UC-05, F UC-06, G UC-07, H UC-08, I UC-09, J UC-10, K UC-11, L UC-12, M UC-13,
@@ -105,7 +105,15 @@ outcome for a class the UC does not state is a finding.
   was used. `entry` is the main MPD. `expect_red: [rule ids]` marks a
   fixture deliberately non-conformant (a test of what a Player does with a
   defective document): the check then requires that exactly those rules of
-  levels 1 and 2 fail on it.
+  levels 1 and 2 fail on it. `real_segment_duration` (timescale units) marks
+  an MPD whose **media** is defective on purpose while the document stays
+  conformant (R4.5's third-party encode: segments of 2.2 s declared as 2 s):
+  the harness generates its segments that long, segment n the n-th of them
+  with its media time where the encoder put it, so the drift grows segment
+  by segment. The vector then says why in `defective_media`; one goes with
+  the other, the fixture must be green (no `expect_red`), and its declared
+  SegmentTemplate@duration must differ from the real one. The real duration
+  must be a whole number of frames of the test content (10 fps).
 - **`requests`**: the document requests, in order: `url` as the pointing
   document writes it, `query` the parameters the Player adds,
   `answered_by` the fixture served, `matches` the `.http` fixture this
@@ -121,6 +129,11 @@ outcome for a class the UC does not state is a finding.
   `ignored` (a legacy Player that does not recognise the event).
   Candidates and options by `id` when the document has one, else by
   `index`, 1-based document order. `option: null` for a linear candidate.
+  An inherited linear event executed by an alternative MPD that is not a
+  List MPD (a slate, a replacement that need not be an ad) is presented as
+  `{document: <its fixture>, layout: linear}`, with no candidate: the spec
+  cannot tell whether an alternative is an ad (`context/03` R40, ADR 0097).
+  A List MPD's Linked Periods stay candidates.
   An opportunity MAY add `scheme` and `value` (its EventStream's
   `@schemeIdUri` and `@value`); one document with two Events of the same
   `@id` in different EventStreams needs them to tell the two apart.
@@ -129,7 +142,12 @@ outcome for a class the UC does not state is a finding.
   primary alone) and what `shows`. `region` and `note` are free text for a
   person; the executor compares `layout` and the elements. An `ad` names
   its `candidate` and `option`; a `background` may omit them, and then any
-  one background surface matches it.
+  one background surface matches it. An `alternative` names only its
+  `document`, the alternative MPD it shows (the same one `selection`
+  names); the Player marks it `data-sgai-element="alternative"`. Which
+  element a linear event's surface is: `alternative` for an alternative MPD
+  that is not a List MPD, `ad` for a List MPD's candidate. Vectors that
+  write neither keep meaning what they meant.
 - **`beacons`**: every beacon fired, with its time, its fixture and `@id`,
   `candidate` when the `@id` is scoped by the candidate, and its `url`
   (checked against the event's text).
@@ -139,6 +157,16 @@ outcome for a class the UC does not state is a finding.
   `destinations` each time its `@uri` is made available, opened (a request
   to it) or shown on screen. With them, click-tracking URLs are judged there
   and not as beacons; `[]` says nothing of the kind happens.
+- **`strength: should`** on a request, a selection entry, a presentation
+  segment, a beacon, a click, a destination or a geometry instant: the item
+  states what a criterion of SHOULD strength asks for (R1.9, ADR 0096). A
+  field whose deviations all belong to marked items is `SHOULD_NOT_MET`,
+  counted apart and not a FAIL (a run with only PASS and SHOULD_NOT_MET
+  exits 0); one deviation in an unmarked item makes it FAIL. On a
+  presentation segment it covers the segment's timing: its two boundaries
+  (its start, and its end, which is the next segment's start) and what is on
+  screen while one of them is not observed where written; what the segment
+  shows once its start is observed stays MUST. Absent, the item is MUST.
 - **`actions`** and **`variants`**: viewer actions (`pause`, `resume`,
   `seek` with `to`, `dismiss`, `activate`, `rate` with `rate`). The main run
   is `outcomes` with `actions`. A second run the UC or its annex states
@@ -148,8 +176,8 @@ outcome for a class the UC does not state is a finding.
 ## What the UC needs and the spec cannot carry: `missing_carrier`
 
 When the UC requires something for which the specification defines no
-syntax yet (the v13 list: audio R41, beacons of occurrence R42, slot beacons
-R13.7, R23.2, R44, R47, R48), add an entry with the requirement, what is
+syntax yet (the v13 list: audio R41, beacons of occurrence R42, R23.2, R44,
+R47, R48), add an entry with the requirement, what is
 missing, and the classes (and the `variant`, if it is one). **Do not invent
 syntax** and do not write an outcome for it: no beacon without an `@id` in a
 fixture, no attribute the fixtures do not have. Record what is observable

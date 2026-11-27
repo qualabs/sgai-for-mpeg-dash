@@ -574,5 +574,247 @@ class TestCommandLine(unittest.TestCase):
         self.assertEqual(d["vectors"]["UC-03"]["D5"], cs.NO_EXECUTOR)
 
 
+# --------------------------------------------------------------------------- phase 12, T-06: the format's new marks
+
+class _Unit(unittest.TestCase):
+    """check_body and the schema on one vector in memory: no conformance run,
+    so a finding here is the new mark's and nothing else's. Each test
+    compares against the same vector unbroken."""
+
+    @classmethod
+    def setUpClass(cls):
+        import jsonschema
+        cls.ctx = cs.load_context(ROOT / "spec-source", ROOT / "context")
+        cls.validator = jsonschema.Draft202012Validator(cls.ctx["schema"])
+
+    def vec(self, uc):
+        return yaml.safe_load((ROOT / "spec-source" / "scenarios" / f"{uc}.yaml").read_text())
+
+    def findings(self, v):
+        out = []
+        ctx = dict(self.ctx, scenario_fixtures={}, used_fixtures={})
+        cs.check_body("T", v, ctx, lambda c, d: out.append((c, d)))
+        return out
+
+    def new(self, before, after):
+        b = self.findings(before)
+        return [f for f in self.findings(after) if f not in b]
+
+    def valid(self, v):
+        return [e.message for e in self.validator.iter_errors(v)]
+
+
+class Strength(_Unit):
+    def test_should_is_valid_on_every_item_kind(self):
+        v = self.vec("UC-13")
+        o = v["outcomes"]["D1"]
+        for item in (o["requests"][0], o["selection"][0], o["presentation"][1], o["beacons"][0]):
+            item["strength"] = "should"
+        self.assertEqual(self.valid(v), [])
+
+    def test_an_unknown_strength_is_rejected(self):
+        for val in ("must", "SHOULD", "may", ""):
+            v = self.vec("UC-13")
+            v["outcomes"]["D1"]["beacons"][0]["strength"] = val
+            self.assertTrue(self.valid(v), val)
+
+    def test_absent_is_valid(self):
+        self.assertEqual(self.valid(self.vec("UC-13")), [])
+
+
+class SendsPerClass(_Unit):
+    def per_class(self):
+        v = self.vec("UC-13")
+        three = ["sgai-video-decoders", "sgai-image-over-video", "sgai-html-over-video"]
+        v["sends_capabilities"] = {"D1": three, "D2": three, "D3": three[:2], "D4": [], "D5": three}
+        return v
+
+    def test_valid_and_clean(self):
+        v = self.per_class()
+        self.assertEqual(self.valid(v), [])
+        self.assertEqual(self.new(self.vec("UC-13"), v), [])
+
+    def test_a_query_parameter_its_class_does_not_send(self):
+        v = self.per_class()
+        v["sends_capabilities"]["D3"] = ["sgai-video-decoders"]
+        got = self.new(self.per_class(), v)
+        self.assertEqual([c for c, _ in got], ["S-REF"])
+        self.assertIn("sgai-image-over-video is neither a slot parameter nor in sends_capabilities of D3", got[0][1])
+
+    def test_a_class_without_its_list(self):
+        v = self.per_class()
+        del v["sends_capabilities"]["D4"]
+        got = self.new(self.per_class(), v)
+        self.assertIn(("S-CAPS", "class D4 has an outcome and no sends_capabilities of its own"), got)
+
+    def test_a_list_for_a_class_with_no_outcome(self):
+        v = self.per_class()
+        del v["outcomes"]["D5"]
+        got = self.new(self.per_class(), v)
+        self.assertIn(("S-CAPS", "sends_capabilities for class D5, which has no outcome"), got)
+
+    def test_legacy_has_no_list(self):
+        v = self.per_class()
+        v["sends_capabilities"]["legacy"] = []
+        self.assertTrue(self.valid(v))
+
+
+class Session(_Unit):
+    def test_below_the_class_is_clean(self):
+        v = self.vec("UC-19")
+        v["player_capabilities"]["D1"]["session"] = {"sgai-video-decoders": 1}
+        self.assertEqual(self.valid(v), [])
+        self.assertEqual(self.new(self.vec("UC-19"), v), [])
+
+    def test_above_the_class_is_a_finding(self):
+        v = self.vec("UC-19")
+        v["player_capabilities"]["D1"]["session"] = {"sgai-video-decoders": 3}
+        got = self.new(self.vec("UC-19"), v)
+        self.assertEqual([c for c, _ in got], ["S-CAPS"])
+        self.assertIn("session sgai-video-decoders=3 is above the class's 2", got[0][1])
+
+    def test_schema(self):
+        for bad in ({}, {"sgai-unknown": 1}, {"sgai-video-decoders": 0}):
+            v = self.vec("UC-19")
+            v["player_capabilities"]["D1"]["session"] = bad
+            self.assertTrue(self.valid(v), bad)
+
+
+class AlternativeElement(_Unit):
+    def with_alt(self, doc="examples/annex-n/N.4-1.mpd"):
+        v = self.vec("UC-14")
+        if not any(f["path"] == "examples/annex-a/A.3-1.mpd" for f in v["fixtures"]):
+            v["fixtures"].append({"path": "examples/annex-a/A.3-1.mpd"})
+        o = v["outcomes"]["D1"]
+        seg = next(sg for sg in o["presentation"] if sg["layout"] != "none" or not sg["shows"]
+                   or all(e["element"] != "primary" for e in sg["shows"]))
+        seg["shows"] = [e for e in seg["shows"] if e["element"] != "alternative"] + [
+            {"element": "alternative", "document": doc}]
+        return v
+
+    def base(self):
+        v = self.vec("UC-14")
+        v["fixtures"].append({"path": "examples/annex-a/A.3-1.mpd"})
+        return v
+
+    def test_an_alternative_mpd_is_clean(self):
+        v = self.with_alt()
+        self.assertEqual(self.valid(v), [])
+        self.assertEqual(self.new(self.base(), v), [])
+
+    def test_a_list_mpd_is_not_an_alternative(self):
+        got = self.new(self.base(), self.with_alt("examples/annex-a/A.3-1.mpd"))
+        self.assertEqual([c for c, _ in got], ["S-REF"])
+        self.assertIn("is not an alternative MPD", got[0][1])
+
+    def test_a_resolution_document_is_not_an_alternative(self):
+        got = self.new(self.base(), self.with_alt("examples/annex-n/N.3-2.xml"))
+        self.assertEqual([c for c, _ in got], ["S-REF"])
+
+    def test_not_a_fixture(self):
+        got = self.new(self.base(), self.with_alt("examples/annex-b/B.4-1.mpd"))
+        self.assertEqual([c for c, _ in got], ["S-FIXTURE"])
+
+    def test_in_selection(self):
+        v = self.base()
+        sel = v["outcomes"]["D1"]["selection"]
+        sel.append({"opportunity": {"fixture": "examples/annex-n/N.2-1.mpd", "event_id": "31"}, "result": "presented",
+                    "presented": [{"document": "examples/annex-n/N.4-1.mpd", "layout": "linear"}]})
+        self.assertEqual(self.valid(v), [])
+        self.assertNotIn("S-REF", [c for c, _ in self.new(self.base(), v)])
+        sel[-1]["presented"][0]["document"] = "examples/annex-a/A.3-1.mpd"
+        self.assertIn("S-REF", [c for c, _ in self.new(self.base(), v)])
+
+    def test_schema(self):
+        alt = {"element": "alternative", "document": "examples/annex-n/N.4-1.mpd"}
+        cand = {"fixture": "examples/annex-n/N.3-2.xml", "index": 1}
+        for bad in ({"element": "alternative"},
+                    dict(alt, candidate=cand),
+                    dict(alt, option=None),
+                    {"element": "ad", "candidate": cand, "option": {"index": 1}, "document": alt["document"]}):
+            v = self.vec("UC-14")
+            v["outcomes"]["D1"]["presentation"][0]["shows"].append(bad)
+            self.assertTrue(self.valid(v), bad)
+        for bad in ({"layout": "linear"},
+                    {"layout": "linear", "document": alt["document"], "candidate": cand, "option": None}):
+            v = self.vec("UC-14")
+            v["outcomes"]["D1"]["selection"][0]["presented"] = [bad]
+            self.assertTrue(self.valid(v), bad)
+
+
+class DefectiveMedia(_Unit):
+    AD = "examples/annex-m/M.6-1.mpd"   # SegmentTemplate@duration 2000
+
+    def marked(self, real=2200, why="third-party encode, 2.2 s segments declared 2 s"):
+        v = self.vec("UC-13")
+        for f in v["fixtures"]:
+            if f["path"] == self.AD:
+                f["real_segment_duration"] = real
+        if why is not None:
+            v["defective_media"] = why
+        return v
+
+    def test_marked_is_valid_and_clean(self):
+        v = self.marked()
+        self.assertEqual(self.valid(v), [])
+        self.assertEqual(self.new(self.vec("UC-13"), v), [])
+
+    def test_override_without_the_vector_mark(self):
+        got = self.new(self.vec("UC-13"), self.marked(why=None))
+        self.assertEqual(got, [("S-FIXTURE", f"{self.AD}: real_segment_duration without the vector's defective_media")])
+
+    def test_vector_mark_without_an_override(self):
+        v = self.vec("UC-13")
+        v["defective_media"] = "x"
+        self.assertEqual(self.new(self.vec("UC-13"), v),
+                         [("S-FIXTURE", "defective_media, and no fixture has a real_segment_duration")])
+
+    def test_the_declared_duration_is_not_defective(self):
+        got = self.new(self.vec("UC-13"), self.marked(real=2000))
+        self.assertEqual([c for c, _ in got], ["S-FIXTURE"])
+        self.assertIn("the media is not defective", got[0][1])
+
+    def test_a_document_without_media(self):
+        v = self.vec("UC-13")
+        v["defective_media"] = "x"
+        next(f for f in v["fixtures"] if f["path"].endswith("M.5-1.xml"))["real_segment_duration"] = 2200
+        got = self.new(self.vec("UC-13"), v)
+        self.assertEqual([c for c, _ in got], ["S-FIXTURE"])
+        self.assertIn("no SegmentTemplate media", got[0][1])
+
+    def test_not_with_expect_red(self):
+        v = self.marked()
+        next(f for f in v["fixtures"] if f["path"] == self.AD)["expect_red"] = ["R4.1"]
+        self.assertTrue(self.valid(v))
+        v = self.marked(why="")
+        self.assertTrue(self.valid(v))
+
+
+class CoverageRow(unittest.TestCase):
+    """N-11 (ADR 0098): the classes a UC states are its D headings and the
+    non-"—" cells of its Coverage row; a row of "—" with a Legacy entry
+    states legacy alone."""
+
+    SECTION = ("### UC-99 — x\n\n**Expected behavior** of the **Legacy Player** (uniform across device classes "
+               "D1..D5): skip and continue.\n")
+
+    def test_dashes_state_legacy_only(self):
+        rows = {"UC-99": dict.fromkeys(cs.CLASSES, "—")}
+        req, admitted = cs.required_classes("UC-99", self.SECTION, rows)
+        self.assertEqual(req, {"legacy"})
+        self.assertEqual(admitted, {"legacy"})
+
+    def test_a_cell_states_its_class(self):
+        rows = {"UC-99": dict(dict.fromkeys(cs.CLASSES, "—"), D3="something")}
+        self.assertEqual(cs.required_classes("UC-99", self.SECTION, rows)[0], {"D3", "legacy"})
+
+    def test_uc07_as_context_04_says(self):
+        text = (ROOT / "context" / "04-use-cases.md").read_text()
+        rows = cs.coverage_rows(text)
+        self.assertEqual(set(rows["UC-07"].values()), {"—"})
+        req, admitted = cs.required_classes("UC-07", cs.uc_sections(text)["UC-07"], rows)
+        self.assertEqual((req, admitted), ({"legacy"}, {"legacy"}))
+
+
 if __name__ == "__main__":
     unittest.main()

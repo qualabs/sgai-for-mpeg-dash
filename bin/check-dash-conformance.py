@@ -52,9 +52,14 @@ criteria of DIR/behaviour/index.yaml are listed NOT_VERIFIABLE with their
 reason. One job is a vector x variant x class; it yields a verdict per
 expected field (requests, selection, presentation, audio, beacons, geometry):
 PASS, FAIL with the field and what was observed against what was expected,
-or NOT_VERIFIABLE with the reason. bin/conformance/behaviour_compare.py says
-what each field compares; behaviour.py how a run is served.
-stdout gets only a summary: the counts, one line per FAIL (test, class,
+SHOULD_NOT_MET when every deviation of the field is in items the vector marks
+`strength: should` (ADR 0096: counted apart, and not a FAIL: a run with only
+PASS and SHOULD_NOT_MET exits 0), or NOT_VERIFIABLE with the reason.
+bin/conformance/behaviour_compare.py says what each field compares, and to
+which item a deviation belongs; behaviour.py how a run is served, the media
+of a fixture with `real_segment_duration` included.
+stdout gets only a summary: the counts, one line per FAIL and per
+SHOULD_NOT_MET (test, class,
 field, expected, observed, each cut to 200 characters, and the line of the
 full log it comes from), one per job that could not run, and the exit, wall
 clock and log path. The full per-field output goes to behaviour.log in

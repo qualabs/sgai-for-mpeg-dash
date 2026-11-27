@@ -22,8 +22,31 @@ bin/players/behaviour.mjs recorded, and returns one Result per expected field:
                 ad layer's bounding box at an instant, in % of the viewport
 
 PASS, FAIL naming the field and what was observed against what was expected,
-NOT_VERIFIABLE with its reason, or NOT_APPLICABLE (the requests of an outcome
-that says `requests_not_compared`). Times follow spec-source/scenarios/README.md:
+SHOULD_NOT_MET, NOT_VERIFIABLE with its reason, or NOT_APPLICABLE (the
+requests of an outcome that says `requests_not_compared`).
+
+SHOULD_NOT_MET (ADR 0096): an item of the outcome marked `strength: should`
+(a request, a selection entry, a presentation segment, a beacon, a click, a
+destination, a geometry instant) states what a criterion of SHOULD strength
+asks for. A field whose every problem belongs to such items is
+SHOULD_NOT_MET, with what was expected and what was observed; a single
+problem of an unmarked item makes it FAIL, and the detail then lists every
+problem, the SHOULD ones tagged `[should]`. Which item a problem belongs to:
+an item's own mismatch is that item's; an observed request, beacon, click or
+destination no item matched belongs to the marked item with its URL, if any;
+in the presentation a segment's `strength` covers its two boundaries (its
+start, and its end, the next segment's start), so a written boundary not
+observed, an observed change no boundary took (by the nearest boundary), and
+what a segment shows when its start boundary was not observed belong to that
+boundary, while what a segment shows once its start was observed belongs to
+the segment (MUST: `strength` marks timing, not content). SHOULD_NOT_MET is not a FAIL: it does not change the exit.
+
+`element: alternative` (ADR 0097): what executes an inherited linear event
+that is not a List MPD (an alternative MPD, a slate), named by its document
+alone (`document`). It is the surface marked `data-sgai-element="alternative"`
+whose `data-sgai-doc` is that document. In `selection` a `presented` entry
+with `document` takes such a presentation, without calling it an ad; a
+List MPD's Linked Periods stay candidates (`element: ad`). Times follow spec-source/scenarios/README.md:
 the session clock, in 1/timescale s since the first frame was presented
 (anything observed before it is at 0), an exact time matched within the
 tolerance, a window `{from, to}` widened by it. The record carries the clock
@@ -42,9 +65,32 @@ from dataclasses import dataclass, field
 from urllib.parse import parse_qsl, urlsplit
 from xml.etree import ElementTree as ET
 
+from enum import Enum
+
 from .model import Outcome, Result
 
 MAX_PROBLEMS = 6
+
+
+class BehaviourOutcome(str, Enum):
+    """The verdict only the behaviour battery gives, kept out of model.Outcome
+    so that the conformance runs' counts and JSON do not change."""
+    SHOULD_NOT_MET = "SHOULD_NOT_MET"
+
+
+SHOULD_NOT_MET = BehaviourOutcome.SHOULD_NOT_MET
+
+
+class Should(str):
+    """A problem that belongs to an item marked `strength: should`."""
+
+
+def is_should(item) -> bool:
+    return isinstance(item, dict) and item.get("strength") == "should"
+
+
+def mark(text: str, should: bool) -> str:
+    return Should(text) if should else text
 
 
 # --------------------------------------------------------------------------- urls and times
@@ -125,7 +171,7 @@ def first_frame(samples: list) -> float | None:
     """The adapter's rule for the session clock's origin, for a record that
     does not carry it: the first sample showing a `primary` or an `ad`."""
     for s in sorted(samples, key=lambda s: s["t"]):
-        if any(e.get("element") in ("primary", "ad") for e in s.get("elements", [])):
+        if any(e.get("element") in ("primary", "ad", "alternative") for e in s.get("elements", [])):
             return s["t"]
     return None
 
@@ -292,6 +338,8 @@ def element_matches(exp: dict, el: dict, fx: Fixtures) -> bool:
         return False
     if exp["element"] == "primary":
         return True
+    if exp["element"] == "alternative":
+        return doc_of(el, fx) == exp["document"]
     # An `ad` always names its candidate and option (the schema requires
     # both); a `background` may name neither, and then any background matches.
     if "candidate" in exp and not cand_matches(exp["candidate"], el, fx):
@@ -321,6 +369,8 @@ def describe_obs(layout: str, elements: list, fx: Fixtures) -> str:
     for e in elements:
         if e.get("element") == "primary":
             parts.append("primary" + (" (paused)" if e.get("paused") else ""))
+        elif e.get("element") == "alternative":
+            parts.append(f"alternative {doc_of(e, fx) or e.get('doc')}")
         else:
             c = e.get("candidateId") or f"#{e.get('candidateIndex')}"
             o = e.get("optionId") or (f"#{e['optionIndex']}" if "optionIndex" in e else "null")
@@ -333,6 +383,8 @@ def describe_exp(seg: dict) -> str:
     for e in seg["shows"]:
         if e["element"] == "primary":
             parts.append(f"primary from {fmt_when(e['from'])}")
+        elif e["element"] == "alternative":
+            parts.append(f"alternative {e['document']}")
         elif "candidate" not in e:
             parts.append(e["element"])
         else:
@@ -349,9 +401,14 @@ def describe_exp(seg: dict) -> str:
 # --------------------------------------------------------------------------- verdicts
 
 def _verdict(problems: list, unverifiable: list, passed: str) -> tuple[Outcome, str]:
+    """FAIL when a problem belongs to an unmarked item; SHOULD_NOT_MET when
+    every problem belongs to an item marked `strength: should` (`Should`)."""
     if problems:
         more = f" (+{len(problems) - MAX_PROBLEMS} more)" if len(problems) > MAX_PROBLEMS else ""
-        return Outcome.FAIL, "; ".join(problems[:MAX_PROBLEMS]) + more
+        if all(isinstance(p, Should) for p in problems):
+            return SHOULD_NOT_MET, "; ".join(problems[:MAX_PROBLEMS]) + more
+        shown = [("[should] " + p) if isinstance(p, Should) else p for p in problems]
+        return Outcome.FAIL, "; ".join(shown[:MAX_PROBLEMS]) + more
     if unverifiable:
         return Outcome.NOT_VERIFIABLE, "; ".join(unverifiable[:MAX_PROBLEMS])
     return Outcome.PASS, passed
@@ -420,17 +477,20 @@ def compare_requests(expected: list, obs: Observed, tol: float, fx: Fixtures,
             used.add(hit)
             continue
         if not tried:
-            problems.append(f"requests[{i}] {e['url']} at {fmt_when(e['at'])}: not observed")
+            problems.append(mark(f"requests[{i}] {e['url']} at {fmt_when(e['at'])}: not observed", is_should(e)))
         else:
             o = tried[0]
             got = added_query(e["url"], o["url"])
-            problems.append(
+            problems.append(mark(
                 f"requests[{i}] {e['url']} expected at {fmt_when(e['at'])}, query {want_q}, answered_by "
                 f"{e.get('answered_by')}" + (f", matching {e['matches']}" if e.get("matches") else "")
-                + f"; observed {o['url']} at {_r(o['at'])}, query {got}, answered_by {o.get('fixture')}")
+                + f"; observed {o['url']} at {_r(o['at'])}, query {got}, answered_by {o.get('fixture')}",
+                is_should(e)))
     for j, o in enumerate(obs.requests):
         if j not in used:
-            problems.append(f"unexpected request {o['url']} at {_r(o['at'])} (answered_by {o.get('fixture')})")
+            should = any(is_should(e) and added_query(e["url"], o["url"]) is not None for e in expected)
+            problems.append(mark(f"unexpected request {o['url']} at {_r(o['at'])} (answered_by {o.get('fixture')})",
+                                 should))
     n = len(expected)
     return _verdict(problems, unverifiable, f"{n} request(s) as expected" if n else "no document request, as expected")
 
@@ -618,13 +678,16 @@ def compare_beacons(expected: list, obs: Observed, tol: float, fx: Fixtures,
             continue
         seen = ", ".join(str(_r(o["at"])) for _, o in same) or "never"
         ident = f" (@id {e['id']})" if "id" in e else ""
-        problems.append(f"beacons[{i}] {url}{ident} expected at {fmt_when(e['at'])}{note}; observed at {seen}")
+        problems.append(mark(f"beacons[{i}] {url}{ident} expected at {fmt_when(e['at'])}{note}; observed at {seen}",
+                             is_should(e)))
+    should_urls = [beacon_url_of(e, fx) for e in expected if is_should(e)]
     for j, o in enumerate(obs.others):
         if j not in used and any(same_url(k, o["url"]) for k in known):
             if unverifiable:   # it may be the beacon whose URL could not be read
                 unverifiable.append(f"beacon {o['url']} at {_r(o['at'])} not matched, and an expected one has no URL")
             else:
-                problems.append(f"unexpected beacon {o['url']} at {_r(o['at'])}")
+                problems.append(mark(f"unexpected beacon {o['url']} at {_r(o['at'])}",
+                                     any(u and same_url(u, o["url"]) for u in should_urls)))
     n = len(expected)
     return _verdict(problems, unverifiable, f"{n} beacon(s) as expected" if n else "no beacon, as expected")
 
@@ -663,11 +726,12 @@ def compare_clicks(expected: list, obs: Observed, tol: float, fx: Fixtures,
             used.add(hit)
             continue
         seen = ", ".join(str(_r(o["at"])) for _, o in same) or "never"
-        problems.append(f"clicks[{i}] {e['url']} expected at {fmt_when(e['at'])}{_made_note(e['at'], when)}; "
-                        f"observed at {seen}")
+        problems.append(mark(f"clicks[{i}] {e['url']} expected at {fmt_when(e['at'])}{_made_note(e['at'], when)}; "
+                             f"observed at {seen}", is_should(e)))
     for j, o in enumerate(obs.others):
         if j not in used and any(same_url(k, o["url"]) for k in known):
-            problems.append(f"unexpected click-tracking {o['url']} at {_r(o['at'])}")
+            problems.append(mark(f"unexpected click-tracking {o['url']} at {_r(o['at'])}",
+                                 any(is_should(e) and same_url(e["url"], o["url"]) for e in expected)))
     n = len(expected)
     return _verdict(problems, unverifiable, f"{n} click-tracking fire(s) as expected" if n
                     else "no click-tracking, as expected")
@@ -697,20 +761,21 @@ def compare_destinations(expected: list, obs: Observed, tol: float, fx: Fixtures
             continue
         uri = ct.get("uri")
         when = _made_at(e["at"], obs.actions, timescale)
-        want.append((uri, when, tol_of(e, tol)))
+        want.append((uri, when, tol_of(e, tol), is_should(e)))
         same = [(j, x) for j, x in enumerate(seen) if j not in used and same_url(uri, x[2])]
         hit = next((j for j, x in same if within(x[1], when, tol_of(e, tol))), None)
         if hit is not None:
             used.add(hit)
             continue
         got = ", ".join(f"{x[0]} at {_r(x[1])}" for _, x in same) or "never"
-        problems.append(f"destinations[{i}] {uri} expected at {fmt_when(e['at'])}{_made_note(e['at'], when)}; "
-                        f"observed: {got}")
+        problems.append(mark(f"destinations[{i}] {uri} expected at {fmt_when(e['at'])}"
+                             f"{_made_note(e['at'], when)}; observed: {got}", is_should(e)))
     for j, x in enumerate(seen):
-        if j in used or any(same_url(u, x[2]) and within(x[1], at, t) for u, at, t in want):
+        if j in used or any(same_url(u, x[2]) and within(x[1], at, t) for u, at, t, _ in want):
             continue
         if any(same_url(k, x[2]) for k in known):
-            problems.append(f"unexpected destination {x[2]} {x[0]} at {_r(x[1])}")
+            problems.append(mark(f"unexpected destination {x[2]} {x[0]} at {_r(x[1])}",
+                                 any(sh and same_url(u, x[2]) for u, _, _, sh in want)))
     n = len(expected)
     return _verdict(problems, unverifiable, f"{n} destination(s) as expected" if n
                     else "no destination made available, as expected")
@@ -887,38 +952,50 @@ def compare_presentation(expected: list, obs: Observed, end: float, tol: float, 
     if not segs:
         return Outcome.FAIL, "presentation: nothing was ever shown on screen"
     problems = []
+
+    def boundary_should(i: int) -> bool:
+        """Boundary i (the start of written segment i, the end of i - 1) is
+        SHOULD when either segment it bounds is marked."""
+        return 0 < i < len(expected) and (is_should(expected[i]) or is_should(expected[i - 1]))
+
     for j in range(1, len(segs)):
         t = segs[j].start
         if j not in matched.values():
-            problems.append(f"observed a change at {_r(t)} from {describe_obs(segs[j - 1].layout, segs[j - 1].elements, fx)}"
-                            f" to {describe_obs(segs[j].layout, segs[j].elements, fx)}, which the vector does not have")
+            near = min(eb, key=lambda b: dist(t, b[0]), default=None)
+            problems.append(mark(
+                f"observed a change at {_r(t)} from {describe_obs(segs[j - 1].layout, segs[j - 1].elements, fx)}"
+                f" to {describe_obs(segs[j].layout, segs[j].elements, fx)}, which the vector does not have",
+                near is not None and boundary_should(near[2])))
     for bt, silent, i, bt_tol in eb:
         if not silent and i not in matched:
             here = _seg_at(segs, lo(bt))
-            problems.append(f"presentation[{i}] expected a change at {fmt_when(bt)} to {describe_exp(expected[i])}; "
-                            f"none observed within {bt_tol:g} (on screen: "
-                            f"{describe_obs(here.layout, here.elements, fx)} from {_r(here.start)})")
+            problems.append(mark(
+                f"presentation[{i}] expected a change at {fmt_when(bt)} to {describe_exp(expected[i])}; "
+                f"none observed within {bt_tol:g} (on screen: "
+                f"{describe_obs(here.layout, here.elements, fx)} from {_r(here.start)})", boundary_should(i)))
     for i, e in enumerate(expected):
         if i in matched:
             sg, at_start = segs[matched[i]], True
+            should = False      # its start observed: what it shows is MUST
         else:
             sg = _seg_at(segs, lo(e["start"]))
             at_start = i == 0
+            should = boundary_should(i)   # what is on screen because its start was not observed
         if sg.layout != e["layout"] or not shows_match(e["shows"], sg.elements, fx):
-            problems.append(f"presentation[{i}] {fmt_when(e['start'])}..{fmt_when(e['end'])} expected "
-                            f"{describe_exp(e)}; observed {describe_obs(sg.layout, sg.elements, fx)} "
-                            f"from {_r(sg.start)} to {_r(sg.end)}")
+            problems.append(mark(f"presentation[{i}] {fmt_when(e['start'])}..{fmt_when(e['end'])} expected "
+                                 f"{describe_exp(e)}; observed {describe_obs(sg.layout, sg.elements, fx)} "
+                                 f"from {_r(sg.start)} to {_r(sg.end)}", should))
             continue
         pe = next((x for x in e["shows"] if x["element"] == "primary"), None)
         if pe is not None and sg.from_ is not None:
             got = sg.from_ if at_start else _primary_time_at(obs.samples, lo(e["start"]))
             if got is None or not within(got, pe["from"], pe.get("tolerance", tol_of(e, tol))):
-                problems.append(f"presentation[{i}] primary from expected {fmt_when(pe['from'])}, "
-                                f"observed {None if got is None else _r(got)}")
+                problems.append(mark(f"presentation[{i}] primary from expected {fmt_when(pe['from'])}, "
+                                     f"observed {None if got is None else _r(got)}", should))
     detail = (f"{len(expected)} segment(s) as expected; startup {_r(startup)} before the first frame"
               if not problems else "")
     out, d = _verdict(problems, [], detail)
-    if out is Outcome.FAIL:
+    if out is not Outcome.PASS:
         d += f" [startup {_r(startup)}; observed: " + "; ".join(
             f"{_r(s.start)}..{_r(s.end)} {describe_obs(s.layout, s.elements, fx)}"
             + (f" from {_r(s.from_)}" if s.from_ is not None else "") for s in segs[:8]) + "]"
@@ -1062,7 +1139,7 @@ def presentations(obs: Observed, tol: float, fx: Fixtures) -> dict:
     for s in obs.samples:
         now = set()
         for e in s["elements"]:
-            if e.get("element") != "ad":
+            if e.get("element") not in ("ad", "alternative"):
                 continue
             run = (_ident_el(e), e.get("inst"), e.get("pass"), e.get("presentation"))
             if run in now:
@@ -1075,6 +1152,22 @@ def presentations(obs: Observed, tol: float, fx: Fixtures) -> dict:
             key = _obs_key(e, fx)
             seen.setdefault(key, []).append((e, "linear" if linear else s["layout"]))
     return seen
+
+
+def presented_matches(w: dict, el: dict, fx: Fixtures) -> bool:
+    """A `presented` entry against one observed presentation: an alternative
+    (`document`) is an `alternative` surface of that document; a candidate is
+    an `ad` surface of that candidate and option."""
+    if "document" in w:
+        return el.get("element") == "alternative" and doc_of(el, fx) == w["document"]
+    return el.get("element") == "ad" and cand_matches(w["candidate"], el, fx) and opt_matches(w.get("option"), el)
+
+
+def _describe_presented(x: dict) -> str:
+    if "document" in x:
+        return f"{x['layout']} alternative {x['document']}"
+    c = x["candidate"]
+    return f"{x['layout']} {c['fixture']}:{c.get('id') or '#' + str(c.get('index'))} option {_opt(x['option'])}"
 
 
 def compare_selection(expected: list, obs: Observed, fx: Fixtures, tol: float = 0) -> tuple[Outcome, str]:
@@ -1115,14 +1208,13 @@ def compare_selection(expected: list, obs: Observed, fx: Fixtures, tol: float = 
         p = pos.get(key, 0)
         got = seen.get(key, [])[p:p + len(want)]
         pos[key] = p + len(want)
-        ok = len(got) == len(want) and all(
-            lay == w["layout"] and cand_matches(w["candidate"], el, fx) and opt_matches(w.get("option"), el)
-            for (el, lay), w in zip(got, want))
+        ok = len(got) == len(want) and all(lay == w["layout"] and presented_matches(w, el, fx)
+                                           for (el, lay), w in zip(got, want))
         if not ok:
             g = ", ".join(describe_obs(lay, [el], fx) for el, lay in got) or "nothing"
-            w = ", ".join(f"{x['layout']} {x['candidate']['fixture']}:{x['candidate'].get('id') or '#' + str(x['candidate'].get('index'))}"
-                          f" option {_opt(x['option'])}" for x in want) or "nothing"
-            problems.append(f"selection[{i}] {_fmt_key(key)} ({sel['result']}): expected {w}; observed {g}")
+            w = ", ".join(_describe_presented(x) for x in want) or "nothing"
+            problems.append(mark(f"selection[{i}] {_fmt_key(key)} ({sel['result']}): expected {w}; observed {g}",
+                                 is_should(sel)))
     for key, lst in seen.items():
         if key[1] == AMBIGUOUS:
             unverifiable.append(f"{len(lst)} presentation(s) for {_fmt_key(key)}, in EventStreams of several "
@@ -1134,8 +1226,9 @@ def compare_selection(expected: list, obs: Observed, fx: Fixtures, tol: float = 
                             f"({', '.join(describe_obs(lay, [el], fx) for el, lay in lst)})")
         elif len(lst) > pos[key]:
             extra = lst[pos[key]:]
-            problems.append(f"selection[{last[key]}] {_fmt_key(key)}: {len(extra)} presentation(s) more "
-                            f"than the vector lists: {', '.join(describe_obs(lay, [el], fx) for el, lay in extra)}")
+            problems.append(mark(f"selection[{last[key]}] {_fmt_key(key)}: {len(extra)} presentation(s) more "
+                                 f"than the vector lists: {', '.join(describe_obs(lay, [el], fx) for el, lay in extra)}",
+                                 is_should(expected[last[key]])))
     n = len(expected)
     return _verdict(problems, unverifiable, f"{n} opportunit(y/ies) as expected" if n else "no opportunity, as expected")
 
@@ -1195,8 +1288,8 @@ def compare_geometry(expected: list, obs: Observed, tol_t: float) -> tuple[Outco
             at = [s for s in obs.samples if s["t"] <= g["at"]]
             prim, ad = _rects(at[-1]) if at else (None, None)
             want = {k: g[k] for k in ("primary", "ad") if k in g}
-            problems.append(f"geometry[{i}] at {g['at']} expected {want} (±{g['tolerance']} pp); "
-                            f"observed primary {prim}, ad {ad}")
+            problems.append(mark(f"geometry[{i}] at {g['at']} expected {want} (±{g['tolerance']} pp); "
+                                 f"observed primary {prim}, ad {ad}", is_should(g)))
     return _verdict(problems, [], f"{len(expected)} instant(s) as expected")
 
 

@@ -1613,5 +1613,203 @@ class OpportunityIdentity(unittest.TestCase):
                                      (200, "overlay-lower-third", [ov, lin]))[0], Outcome.NOT_VERIFIABLE)
 
 
+# --------------------------------------------------------------------------- strength: should (ADR 0096, N-9)
+
+from conformance.behaviour_compare import SHOULD_NOT_MET  # noqa: E402
+
+
+class Should(unittest.TestCase):
+    """A deviation in an item marked `strength: should` is SHOULD_NOT_MET;
+    the same deviation in an unmarked item is FAIL (the negative)."""
+
+    def setUp(self):
+        self.v, self.o, self.fx = small_vector()
+
+    def judge(self, raw, field):
+        rs = run(self.v, self.o, self.fx, raw)
+        return verdicts(rs)[field], details(rs)[field]
+
+    def late_beacon_raw(self):
+        raw = synthetic_raw(self.v, self.o, self.fx)
+        b = next(r for r in raw["requests"] if r["url"] == "https://t.example.com/imp?c=1")
+        b["wall"] = T0 + 11000
+        return raw
+
+    def test_unmarked_deviation_is_fail(self):
+        self.assertEqual(self.judge(self.late_beacon_raw(), "beacons")[0], Outcome.FAIL)
+
+    def test_marked_deviation_is_should_not_met(self):
+        self.o["beacons"][0]["strength"] = "should"
+        out, d = self.judge(self.late_beacon_raw(), "beacons")
+        self.assertEqual(out, SHOULD_NOT_MET)
+        self.assertIn("expected at 10000", d)
+        self.assertIn("observed at 11000", d)
+
+    def test_marker_on_a_field_that_matches_is_pass(self):
+        self.o["beacons"][0]["strength"] = "should"
+        self.assertEqual(self.judge(synthetic_raw(self.v, self.o, self.fx), "beacons")[0], Outcome.PASS)
+
+    def test_marker_on_another_item_does_not_excuse(self):
+        self.o["beacons"][1]["strength"] = "should"
+        self.assertEqual(self.judge(self.late_beacon_raw(), "beacons")[0], Outcome.FAIL)
+
+    def test_mixed_is_fail_and_tags_the_should_one(self):
+        self.o["beacons"][0]["strength"] = "should"
+        raw = self.late_beacon_raw()
+        raw["requests"] = [r for r in raw["requests"] if r["url"] != "https://t.example.com/end?c=1"]
+        out, d = self.judge(raw, "beacons")
+        self.assertEqual(out, Outcome.FAIL)
+        self.assertIn("[should] beacons[0]", d)
+        self.assertIn("beacons[1]", d)
+
+    def test_request(self):
+        raw = synthetic_raw(self.v, self.o, self.fx)
+        raw["requests"][1]["wall"] = T0 + 12000
+        self.assertEqual(self.judge(raw, "requests")[0], Outcome.FAIL)
+        self.o["requests"][0]["strength"] = "should"
+        self.assertEqual(self.judge(raw, "requests")[0], SHOULD_NOT_MET)
+
+    def shifted(self, start, end):
+        """The record of a Player that showed the overlay from `start` to `end`."""
+        o2 = copy.deepcopy(self.o)
+        p = o2["presentation"]
+        p[0]["end"] = p[1]["start"] = start
+        p[1]["end"] = p[2]["start"] = end
+        p[1]["shows"][0]["from"] = start
+        p[2]["shows"][0]["from"] = end
+        return synthetic_raw(self.v, o2, self.fx)
+
+    def test_presentation_late_start(self):
+        raw = self.shifted(13000, 20000)
+        self.assertEqual(self.judge(raw, "presentation")[0], Outcome.FAIL)
+        self.o["presentation"][1]["strength"] = "should"
+        out, d = self.judge(raw, "presentation")
+        self.assertEqual(out, SHOULD_NOT_MET, d)
+        self.assertIn("expected a change at 10000", d)
+
+    def test_presentation_early_start(self):
+        self.o["presentation"][1]["strength"] = "should"
+        self.assertEqual(self.judge(self.shifted(7000, 20000), "presentation")[0], SHOULD_NOT_MET)
+
+    def test_presentation_late_end_is_the_marked_segments(self):
+        raw = self.shifted(10000, 24000)
+        self.assertEqual(self.judge(raw, "presentation")[0], Outcome.FAIL)
+        self.o["presentation"][1]["strength"] = "should"
+        self.assertEqual(self.judge(raw, "presentation")[0], SHOULD_NOT_MET)
+
+    def test_presentation_content_stays_must(self):
+        """The boundaries observed where written, the overlay shows another
+        option: a marked segment still FAILs on what it shows."""
+        o2 = copy.deepcopy(self.o)
+        o2["presentation"][1]["shows"][1]["option"] = {"index": 2}
+        raw = synthetic_raw(self.v, o2, self.fx)
+        self.o["presentation"][1]["strength"] = "should"
+        self.assertEqual(self.judge(raw, "presentation")[0], Outcome.FAIL)
+
+    def test_presentation_a_boundary_of_no_marked_segment(self):
+        """presentation[0] marked: its boundaries are 0 and 10000; the late
+        end at 20000 bounds presentation[1] and [2], neither marked."""
+        self.o["presentation"][0]["strength"] = "should"
+        self.assertEqual(self.judge(self.shifted(10000, 24000), "presentation")[0], Outcome.FAIL)
+
+    def test_selection(self):
+        o2 = copy.deepcopy(self.o)
+        o2["presentation"][1]["shows"][1]["option"] = {"index": 2}
+        raw = synthetic_raw(self.v, o2, self.fx)
+        self.assertEqual(self.judge(raw, "selection")[0], Outcome.FAIL)
+        self.o["selection"][0]["strength"] = "should"
+        self.assertEqual(self.judge(raw, "selection")[0], SHOULD_NOT_MET)
+
+    def test_geometry(self):
+        self.o["geometry"][0]["ad"]["y"] = 50
+        raw = synthetic_raw(self.v, small_vector()[1], self.fx)
+        self.assertEqual(self.judge(raw, "geometry")[0], Outcome.FAIL)
+        self.o["geometry"][0]["strength"] = "should"
+        self.assertEqual(self.judge(raw, "geometry")[0], SHOULD_NOT_MET)
+
+    def test_should_is_not_a_fail_for_the_exit(self):
+        from conformance.model import Report
+        self.o["beacons"][0]["strength"] = "should"
+        rep = Report()
+        rep.add(run(self.v, self.o, self.fx, self.late_beacon_raw()))
+        self.assertEqual(rep.exit_code(), 0)
+        self.o["beacons"][0].pop("strength")
+        rep = Report()
+        rep.add(run(self.v, self.o, self.fx, self.late_beacon_raw()))
+        self.assertEqual(rep.exit_code(), 1)
+
+
+# --------------------------------------------------------------------------- element: alternative (ADR 0097, N-10)
+
+MAIN_URL = "https://sgai-entry.invalid/main.mpd"
+ALT_URL = "https://slate.example.com/alt.mpd"
+
+
+def alt_vector():
+    """An inherited replacement at 10..20 s executed by an alternative MPD
+    that is not a List MPD (a slate)."""
+    alt = "behaviour/fixtures/X/alt.mpd"
+    v = {"timescale": 1000, "tolerance": 250, "play_from": 0, "observe_until": 30000,
+         "entry": "behaviour/fixtures/X/main.mpd"}
+    o = {"summary": "s", "requests": [], "beacons": [],
+         "selection": [{"opportunity": {"fixture": "behaviour/fixtures/X/main.mpd", "event_id": "5"},
+                        "result": "presented", "presented": [{"document": alt, "layout": "linear"}]}],
+         "presentation": [
+             {"start": 0, "end": 10000, "layout": "none", "shows": [{"element": "primary", "from": 0}]},
+             {"start": 10000, "end": 20000, "layout": "linear", "shows": [{"element": "alternative", "document": alt}]},
+             {"start": 20000, "end": 30000, "layout": "none", "shows": [{"element": "primary", "from": 20000}]}]}
+    fx = Fixtures({"behaviour/fixtures/X/main.mpd": MAIN_URL, alt: ALT_URL},
+                  {"behaviour/fixtures/X/main.mpd": "<MPD xmlns='urn:mpeg:dash:schema:mpd:2011'/>",
+                   alt: "<MPD xmlns='urn:mpeg:dash:schema:mpd:2011'><Period id='p1'/></MPD>"})
+    return v, o, fx
+
+
+def alt_raw(element="alternative", doc=ALT_URL, extra=None):
+    taken = {"element": element, "rect": dict(FULL), "doc": doc, "opportunityDoc": MAIN_URL,
+             "opportunityEvent": "5", "inst": 7}
+    taken.update(extra or {})
+    samples = [{"t": 30, "layout": "none", "elements": []},
+               {"t": 200, "layout": "none", "elements": [{"element": "primary", "rect": dict(FULL), "time": 0,
+                                                          "paused": False, "rate": 1}]},
+               {"t": 10000, "layout": "linear", "elements": [taken]},
+               {"t": 20000, "layout": "none", "elements": [{"element": "primary", "rect": dict(FULL),
+                                                            "time": 20000, "paused": False, "rate": 1}]}]
+    return {"id": "j1", "ok": True, "t0": T0, "startupMs": 0, "origin": T0, "requests": [], "actions": [],
+            "observation": {"t0": T0, "samples": samples}}
+
+
+class Alternative(unittest.TestCase):
+    def judge(self, raw, o=None):
+        v, o0, fx = alt_vector()
+        return verdicts(run(v, o or o0, fx, raw))
+
+    def test_an_alternative_surface_passes(self):
+        got = self.judge(alt_raw())
+        self.assertEqual(got["presentation"], Outcome.PASS)
+        self.assertEqual(got["selection"], Outcome.PASS)
+
+    def test_the_same_surface_marked_ad_fails(self):
+        got = self.judge(alt_raw("ad", extra={"candidateId": "p1"}))
+        self.assertEqual(got["presentation"], Outcome.FAIL)
+        self.assertEqual(got["selection"], Outcome.FAIL)
+
+    def test_another_document_fails(self):
+        got = self.judge(alt_raw(doc="https://slate.example.com/other.mpd"))
+        self.assertEqual(got["presentation"], Outcome.FAIL)
+        self.assertEqual(got["selection"], Outcome.FAIL)
+
+    def test_a_candidate_entry_does_not_take_an_alternative(self):
+        v, o, fx = alt_vector()
+        o["selection"][0]["presented"] = [{"candidate": {"fixture": "behaviour/fixtures/X/alt.mpd", "id": "p1"},
+                                           "option": None, "layout": "linear"}]
+        got = self.judge(alt_raw(extra={"candidateId": "p1"}), o)
+        self.assertEqual(got["selection"], Outcome.FAIL)
+
+    def test_an_alternative_first_frame_is_the_origin(self):
+        from conformance.behaviour_compare import first_frame
+        self.assertEqual(first_frame([{"t": 50, "elements": []},
+                                      {"t": 90, "elements": [{"element": "alternative"}]}]), 90)
+
+
 if __name__ == "__main__":
     unittest.main()

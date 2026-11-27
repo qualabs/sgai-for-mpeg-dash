@@ -6,7 +6,8 @@
 //   node behaviour.mjs < jobs.json > raw.json
 //
 // jobs.json: { origin, concurrency, cpuThrottle, jobs: [{
-//   id, mode ('sgai' | 'legacy'), klass, capabilities, sendsCapabilities,
+//   id, mode ('sgai' | 'legacy'), klass, capabilities, sessionCapabilities,
+//   sendsCapabilities,
 //   startTime (s), clock ('presentation' | 'wall'), utcAtLoad (ms since the
 //   epoch, or null), entryUrl, observeMs, wallLimitMs,
 //   actions:   [{ atMs, do, to (s), rate }],
@@ -170,6 +171,7 @@ async function runJob(browser, job) {
     out.version = (await page.evaluate(() => window.SGAI.ready)).version;
     await page.evaluate((c) => window.SGAI_ADAPTER.configure(c),
       { mode: job.mode, klass: job.klass, capabilities: job.capabilities,
+        sessionCapabilities: job.sessionCapabilities || null,
         sendsCapabilities: job.sendsCapabilities || [], startTime: job.startTime, clock: job.clock });
     loadWall = Date.now();
     const loaded = await page.evaluate((u) => { window.SGAI.load(u); return window.SGAI_ADAPTER.sessionStart(); },

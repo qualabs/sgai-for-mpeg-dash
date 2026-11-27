@@ -34,12 +34,22 @@ Checks, each a finding `<check>  <UC>  <detail>`:
              of bin/check-dash-conformance.py --source on it), or, with
              `expect_red`, fails exactly the rules it lists; `entry`,
              `answered_by`, `matches` and every reference name a fixture of
-             the vector; a request's `matches` equals that .http request
+             the vector; a request's `matches` equals that .http request.
+             Defective media (`defective_media` on the vector,
+             `real_segment_duration` on a fixture): one is there exactly
+             when the other is, and the fixture is an MPD whose every
+             SegmentTemplate@duration differs from that real duration (else
+             nothing is defective); the document is still green
   S-REF      every candidate, option, opportunity and beacon reference is in
              its fixture (by @id or document order), and a beacon's `url`
              is the text of that event; a click's candidate has one
              ClickThrough and its `url` is one of that ClickThrough's
-             @trackingUris; a destination's candidate has one ClickThrough
+             @trackingUris; a destination's candidate has one ClickThrough;
+             an `alternative` (a shown element or a `presented` entry) names
+             a fixture that is an MPD and not a List MPD (a List MPD's
+             entries are candidates, `ad`); a request's capability parameter
+             is one its class sends (`sends_capabilities`, one list or one
+             per class)
   S-DOC      every document URL a fixture of the vector points to (an
              InsertPresentation / ReplacePresentation @uri, an
              alternative-MPD Event's @value that is a URL, an
@@ -51,7 +61,10 @@ Checks, each a finding `<check>  <UC>  <detail>`:
              Media segments, creatives, beacons and ClickThrough
              destinations are not documents and are not checked
   S-CAPS     each class's first three capability values form that class's
-             row of the R3.1 table, read from context/03
+             row of the R3.1 table, read from context/03; a `session` value
+             is not above the class's own on its axis; with
+             `sends_capabilities` per class, every class D1..D5 with an
+             outcome has its list and no other class has one
   S-LAYOUT   every layout is an R12.2 token (read from context/03) or `none`
   S-TIME     times lie in [0, observe_until], a range has from <= to, and
              each outcome's presentation tiles [0, observe_until] with no gap
@@ -370,7 +383,14 @@ def check_geometry(v: dict, where: str, o: dict, find) -> None:
                 find("S-GEOM", f"{where}.geometry[{i}].{el}: the presentation shows no {el} at {g['at']}")
 
 
-def check_refs(v: dict, where: str, o: dict, docs: dict, find) -> None:
+def sends_of(v: dict, cls: str) -> list:
+    """The capability parameters class `cls` sends: the one list, or its own
+    in the per-class form (legacy none there)."""
+    s = v["sends_capabilities"]
+    return s.get(cls, []) if isinstance(s, dict) else s
+
+
+def check_refs(v: dict, where: str, o: dict, docs: dict, find, cls: str = "") -> None:
     def doc(path, label):
         if path not in docs:
             find("S-FIXTURE", f"{where}.{label}: {path} is not a fixture of this vector")
@@ -385,6 +405,14 @@ def check_refs(v: dict, where: str, o: dict, docs: dict, find) -> None:
         if c is None:
             find("S-REF", f"{where}.{label}: no candidate {ref.get('id', '#%s' % ref.get('index'))} in {ref['fixture']}")
         return c
+
+    def alt(path, label):
+        d = doc(path, label)
+        if d is None:
+            return
+        if d.root is None or _local(d.root) != "MPD" or getattr(d, "cls", None) == "list-mpd":
+            find("S-REF", f"{where}.{label}: {path} is not an alternative MPD (an MPD that is not a List MPD; "
+                          "a List MPD's entries are candidates, `ad`)")
 
     def opt(c, ref, label):
         if c is None or ref is None:
@@ -405,8 +433,9 @@ def check_refs(v: dict, where: str, o: dict, docs: dict, find) -> None:
             find("S-SCHEMA", f"{where}.requests[{i}]: no answered_by, and no `aps` entry answers "
                              f"{r['url']} without a document")
         for k in r.get("query", {}):
-            if k not in SLOT_PARAMS and k not in v["sends_capabilities"]:
-                find("S-REF", f"{where}.requests[{i}].query: {k} is neither a slot parameter nor in sends_capabilities")
+            if k not in SLOT_PARAMS and k not in sends_of(v, cls):
+                find("S-REF", f"{where}.requests[{i}].query: {k} is neither a slot parameter nor in "
+                              f"sends_capabilities{'' if isinstance(v['sends_capabilities'], list) else ' of ' + cls}")
         if "matches" in r:
             d = doc(r["matches"], f"requests[{i}].matches")
             if d is not None:
@@ -427,10 +456,15 @@ def check_refs(v: dict, where: str, o: dict, docs: dict, find) -> None:
         if s["result"] != "presented" and s["presented"]:
             find("S-SCHEMA", f"{where}.selection[{i}]: result {s['result']} with candidates presented")
         for j, p in enumerate(s["presented"]):
+            if "document" in p:
+                alt(p["document"], f"selection[{i}].presented[{j}].document")
+                continue
             opt(cand(p["candidate"], f"selection[{i}].presented[{j}]"), p["option"],
                 f"selection[{i}].presented[{j}].option")
     for i, seg in enumerate(o["presentation"]):
         for j, e in enumerate(seg["shows"]):
+            if "document" in e:
+                alt(e["document"], f"presentation[{i}].shows[{j}].document")
             if "candidate" in e:
                 opt(cand(e["candidate"], f"presentation[{i}].shows[{j}]"), e.get("option"),
                     f"presentation[{i}].shows[{j}].option")
@@ -547,6 +581,25 @@ def check_vector(path: Path, v: dict, ctx: dict, find) -> None:
     check_body(uc, v, ctx, find)
 
 
+def check_real_duration(v: dict, path: str, d: "Doc", real: int, find) -> None:
+    """A fixture with `real_segment_duration` is an MPD with media whose every
+    SegmentTemplate@duration differs from it (in seconds): else nothing about
+    its media is defective."""
+    tpls = [] if d.root is None else [e for e in d.root.iter() if _local(e) == "SegmentTemplate"]
+    if d.root is None or _local(d.root) != "MPD" or not tpls:
+        find("S-FIXTURE", f"{path}: real_segment_duration on a document with no SegmentTemplate media")
+        return
+    real_s = real / v["timescale"]
+    for t in tpls:
+        dur, ts = t.get("duration"), float(t.get("timescale") or 1)
+        if dur is None:
+            find("S-FIXTURE", f"{path}: a SegmentTemplate with no @duration; real_segment_duration replaces a "
+                              "declared one")
+        elif abs(float(dur) / ts - real_s) < 1e-9:
+            find("S-FIXTURE", f"{path}: real_segment_duration {real} is what its SegmentTemplate@duration declares: "
+                              "the media is not defective")
+
+
 def check_body(key: str, v: dict, ctx: dict, find) -> None:
     """Every check of a vector that does not depend on what it is written
     from (a UC or a criterion): capabilities, fixtures, references, layouts,
@@ -561,6 +614,17 @@ def check_body(key: str, v: dict, ctx: dict, find) -> None:
         bad = [a for a in CAP_AXES if caps[a] not in row[a]]
         if bad:
             find("S-CAPS", f"{c}: {', '.join(f'{a}={caps[a]}' for a in bad)} is not R3.1's row for {c}")
+        for a, val in caps.get("session", {}).items():
+            if val > caps[a]:
+                find("S-CAPS", f"{c}: session {a}={val} is above the class's {caps[a]}: a session admits "
+                               "no more than the device")
+    if isinstance(v["sends_capabilities"], dict):
+        runs = [v["outcomes"]] + [x["outcomes"] for x in v.get("variants", [])]
+        need = {c for outs in runs for c in outs if c != "legacy"}
+        for c in sorted(need - set(v["sends_capabilities"])):
+            find("S-CAPS", f"class {c} has an outcome and no sends_capabilities of its own")
+        for c in sorted(set(v["sends_capabilities"]) - need):
+            find("S-CAPS", f"sends_capabilities for class {c}, which has no outcome")
 
     src = ctx["source"]
     docs, scen = {}, {}
@@ -587,6 +651,14 @@ def check_body(key: str, v: dict, ctx: dict, find) -> None:
         if "expect_red" in f:
             ctx.setdefault("expect_red", {})[(key, p)] = set(f["expect_red"])
         docs[p] = Doc(src / p)
+        docs[p].cls = f.get("class") or (ctx["index"].get(p[len("examples/"):]) if p.startswith("examples/") else None)
+        if "real_segment_duration" in f:
+            check_real_duration(v, p, docs[p], f["real_segment_duration"], find)
+    real = [f["path"] for f in v["fixtures"] if "real_segment_duration" in f]
+    if real and "defective_media" not in v:
+        find("S-FIXTURE", f"{', '.join(real)}: real_segment_duration without the vector's defective_media")
+    if "defective_media" in v and not real:
+        find("S-FIXTURE", "defective_media, and no fixture has a real_segment_duration")
     if v["entry"] not in docs:
         find("S-FIXTURE", f"entry {v['entry']} is not a fixture of this vector")
     for i, a in enumerate(v.get("aps", [])):
@@ -603,7 +675,7 @@ def check_body(key: str, v: dict, ctx: dict, find) -> None:
             where = f"{label}.{c}"
             check_times(v, where, o, find)
             check_geometry(v, where, o, find)
-            check_refs(v, where, o, docs, find)
+            check_refs(v, where, o, docs, find, c)
             layouts = [s["layout"] for s in o["presentation"]]
             layouts += [p["layout"] for s in o["selection"] for p in s["presented"]]
             for lay in layouts:

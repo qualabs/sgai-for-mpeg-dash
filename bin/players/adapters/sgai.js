@@ -41,6 +41,11 @@
 // A surface's `presentation` (its `data-sgai-presentation`) tells a new
 // presentation on the same element, a still image shown again.
 //
+// An `alternative` surface (ADR 0097: what executes an inherited linear event
+// that is not a List MPD, an alternative MPD or a slate) is read like an
+// `ad` one: it is sampled, can be the first frame, and its <video> drives the
+// session clock as a linear ad's does (role `ad` for sgai-clock.js).
+//
 // A ClickThrough destination shown on screen (R28.1 lets the Player show its
 // URL instead of opening it) is read from any shown node carrying
 // `data-sgai-clickthrough="<the @uri>"`: `destinations` keeps the first time
@@ -53,7 +58,9 @@
   const VIEWPORT = { width: 960, height: 540 };
   const SAMPLE_MS = 25;
   const HEARTBEAT_MS = 500;
-  let cfg = { mode: 'sgai', klass: 'D1', capabilities: null, sendsCapabilities: [], startTime: NaN,
+  // Surfaces that take over the screen from the primary content.
+  const LINEAR_ROLES = ['ad', 'alternative'];
+  let cfg = { mode: 'sgai', klass: 'D1', capabilities: null, sessionCapabilities: null, sendsCapabilities: [], startTime: NaN,
     clock: 'presentation' };
   let t0 = null;
   let container = null;
@@ -152,13 +159,15 @@
   function clockState(box) {
     const videos = [];
     for (const el of container.querySelectorAll('video')) {
-      const role = el === primary ? 'primary' : (el.dataset.sgaiElement === 'ad' ? 'ad' : null);
+      const role = el === primary ? 'primary'
+        : (LINEAR_ROLES.includes(el.dataset.sgaiElement) ? 'ad' : null);
       if (!role) continue;
       videos.push({ id: serial(el), role, shown: !!shownRect(el, box), paused: el.paused,
         time: el.currentTime, rate: el.playbackRate, seeks: el === primary ? seeks : 0 });
     }
     let surfaces = 0;
-    for (const el of container.querySelectorAll('[data-sgai-element="primary"], [data-sgai-element="ad"]')) {
+    for (const el of container.querySelectorAll(
+      '[data-sgai-element="primary"], [data-sgai-element="ad"], [data-sgai-element="alternative"]')) {
       if (shownRect(el, box)) surfaces += 1;
     }
     return { viewerPaused, videos, surfaces };
@@ -182,7 +191,7 @@
     // record the target as the origin and the seek as no jump
     if (primary && !primary.seeking) lastTime = Math.round(primary.currentTime * 1000);
     const s = { t: now(), layout: container.dataset.sgaiLayout || 'none', elements, seeks };
-    if (firstFrame === null && elements.some((e) => e.element === 'primary' || e.element === 'ad')) {
+    if (firstFrame === null && elements.some((e) => e.element === 'primary' || LINEAR_ROLES.includes(e.element))) {
       firstFrame = s.t;
       why = why || 'first-frame';
       clock.start(s.t, clockState(box));
@@ -243,6 +252,11 @@
       // discloses no capability.
       const profile = legacy ? { klass: 'legacy', capabilities: null, problems: [] }
         : window.SGAI_PROFILES.profileFor(cfg.klass, cfg.capabilities);
+      // What this session admits (the vector's `session`, D-2: protected
+      // content on one decoder), laid over the class's capabilities after
+      // the class is checked: the device is still of its class, and the
+      // Player declares and walks with what the session admits.
+      if (!legacy && cfg.sessionCapabilities) Object.assign(profile.capabilities, cfg.sessionCapabilities);
       // The capability parameters this session discloses on a resolution
       // request (the vector's `sends_capabilities`), read by the module from
       // its profile.

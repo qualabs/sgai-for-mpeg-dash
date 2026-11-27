@@ -188,11 +188,36 @@ def _base(cur: str, e) -> str:
     return urljoin(cur, b.text.strip()) if b is not None and b.text else cur
 
 
-def plan(text: str, base: str) -> dict:
+def cut_count(segdur: float) -> int:
+    """How many whole segments of `segdur` seconds the CONTENT_S seconds of
+    test content are cut into; the content wraps after them."""
+    return int(round(CONTENT_S * 1000) // round(segdur * 1000))
+
+
+def real_cut(real_s: float) -> float:
+    """A real segment duration a fixture overrides its declared one with
+    (`real_segment_duration`, the behaviour battery's defective media): it
+    must end on a frame, since every segment starts with a key frame, and at
+    least one such segment must fit in the content. Raises Unservable."""
+    frames = real_s * FPS
+    if real_s <= 0 or abs(frames - round(frames)) > 1e-6:
+        raise Unservable(f"real segment duration {real_s:g} s is not a whole number of frames at {FPS} fps")
+    if cut_count(real_s) < 1:
+        raise Unservable(f"real segment duration {real_s:g} s is longer than the {CONTENT_S} s of test content")
+    return round(real_s, 6)
+
+
+def plan(text: str, base: str, real_s: float | None = None) -> dict:
     """What the server answers for one rewritten MPD: absolute URL path ->
     (track, segment duration, startNumber, PTO seconds) for init and media.
     Only URLs under `base` are served; anything else is a 404, which is how an
-    MPD pointing at segments that do not exist fails."""
+    MPD pointing at segments that do not exist fails.
+
+    `real_s` (seconds): the media is defective on purpose, its segments cut
+    that long whatever the MPD declares (real_cut); the duration in the plan
+    is then the real one, and segment n is the n-th real segment, its tfdt
+    where the encoder put it, so the drift against the declared timeline
+    grows segment by segment, as in a third-party encode."""
     root = ET.fromstring(text.encode("utf-8"))
     mbase = _base(base, root)
     inits, medias = {}, []
@@ -210,7 +235,9 @@ def plan(text: str, base: str) -> dict:
                                      "with @media and @duration")
                 ts = float(t.get("timescale", "1"))
                 segdur = float(t["duration"]) / ts
-                if segdur != int(segdur) or CONTENT_S % int(segdur):
+                if real_s is not None:
+                    segdur = real_cut(real_s)
+                elif segdur != int(segdur) or CONTENT_S % int(segdur):
                     raise Unservable(f"segment duration {segdur:g} s does not divide the "
                                      f"{CONTENT_S} s of test content")
                 if ctype_r == "video":
@@ -221,7 +248,7 @@ def plan(text: str, base: str) -> dict:
                 else:
                     raise Unservable(f"Representation {rep.get('id')}: content type {ctype_r!r} "
                                      "has no test content")
-                info = (track, int(segdur), int(t.get("startNumber", "1")),
+                info = (track, segdur if real_s is not None else int(segdur), int(t.get("startNumber", "1")),
                         float(t.get("presentationTimeOffset", "0")) / ts)
 
                 def fill(tpl):
@@ -294,14 +321,22 @@ class Content:
             raise RuntimeError(f"ffmpeg failed: {p.stderr.strip()[:500]}")
         self.log.append(round(time.monotonic() - t0, 1))
 
-    def _master(self, track) -> Path:
+    @staticmethod
+    def gop(segdur) -> int:
+        """Frames between key frames: one second, so every whole-second cut
+        starts with one; a cut that is not whole seconds (real_cut), its own
+        length."""
+        return FPS if segdur == int(segdur) else int(round(segdur * FPS))
+
+    def _master(self, track, gop: int = FPS) -> Path:
         if track[0] == "video":
-            f = self.root / f"master-{track[1]}x{track[2]}.mp4"
+            g = "" if gop == FPS else f"-g{gop}"
+            f = self.root / f"master-{track[1]}x{track[2]}{g}.mp4"
             if not f.exists():
                 self._ffmpeg("-f", "lavfi", "-i", f"testsrc2=size={track[1]}x{track[2]}:rate={FPS}",
                              "-t", str(CONTENT_S), "-c:v", "libx264", "-preset", "veryfast",
-                             "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", str(FPS),
-                             "-keyint_min", str(FPS), "-sc_threshold", "0", "-b:v", "800k", "-an",
+                             "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", str(gop),
+                             "-keyint_min", str(gop), "-sc_threshold", "0", "-b:v", "800k", "-an",
                              str(f))
         else:
             f = self.root / "master-audio.mp4"
@@ -310,18 +345,21 @@ class Content:
                              "-t", str(CONTENT_S), "-c:a", "aac", "-b:a", "128k", "-ac", "2", str(f))
         return f
 
-    def prepare(self, track, segdur: int):
+    def prepare(self, track, segdur):
+        """The content of `track` cut into segments of `segdur` seconds: a
+        whole number that divides CONTENT_S, or a real_cut of defective
+        media, cut from a master with a key frame at every such segment."""
         with self.lock:
             key = (track, segdur)
             if key in self.cut:
                 return self.cut[key]
-            master = self._master(track)
-            d = self.root / ("-".join(map(str, track)) + f"-{segdur}s")
+            master = self._master(track, self.gop(segdur))
+            d = self.root / ("-".join(map(str, track)) + f"-{segdur:g}s")
             d.mkdir()
-            self._ffmpeg("-i", str(master), "-c", "copy", "-f", "dash", "-seg_duration", str(segdur),
+            self._ffmpeg("-i", str(master), "-c", "copy", "-f", "dash", "-seg_duration", f"{segdur:g}",
                          "-use_template", "1", "-use_timeline", "0", "-init_seg_name", "init.mp4",
                          "-media_seg_name", "$Number$.m4s", str(d / "m.mpd"))
-            k = CONTENT_S // segdur
+            k = cut_count(segdur)
             ts = _mdhd_timescale((d / "init.mp4").read_bytes())
             for n in range(1, k + 1):
                 if not (d / f"{n}.m4s").exists():
@@ -466,7 +504,9 @@ class _Handler(http.server.BaseHTTPRequestHandler):
                     if i < 0:
                         raise FileNotFoundError(path)
                     src = i % k + 1
-                    shift = (i // k) * CONTENT_S * ts + round(pto * ts)
+                    # the content wraps after its k whole segments: CONTENT_S
+                    # when segdur divides it, k x segdur for a real_cut
+                    shift = (i // k) * round(k * segdur * ts) + round(pto * ts)
                     return shifted_segment((d / f"{src}.m4s").read_bytes(), shift), TYPES[".m4s"]
         raise FileNotFoundError(path)
 

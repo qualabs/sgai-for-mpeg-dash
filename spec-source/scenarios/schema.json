@@ -40,11 +40,15 @@
       "properties": {"legacy": {"$ref": "#/$defs/legacy_capabilities"}}
     },
     "sends_capabilities": {
-      "type": "array", "uniqueItems": true,
-      "items": {"enum": ["sgai-video-decoders", "sgai-image-over-video", "sgai-html-over-video",
-                         "sgai-custom-layout", "sgai-ad-audio"]},
-      "description": "the capability parameters the Player discloses on a resolution request (R29.2); every class of the vector sends the same names"
+      "description": "the capability parameters the Player discloses on a resolution request (R29.2): one list every class of the vector sends, or one list per class (`{D3: [...], D4: []}`) when the classes send different names (Annex M.3); in the per-class form every class D1..D5 with an outcome has its list, and `legacy` sends none",
+      "oneOf": [
+        {"$ref": "#/$defs/sends"},
+        {"type": "object", "minProperties": 1, "additionalProperties": false,
+         "patternProperties": {"^D[1-5]$": {"$ref": "#/$defs/sends"}}}
+      ]
     },
+    "defective_media": {"type": "string", "minLength": 1,
+                        "description": "the media of some fixture is defective on purpose while every document stays conformant (a third-party encode whose segments are longer than its MPD declares, R4.5): why. Required exactly when a fixture has `real_segment_duration`; unlike `expect_red`, no rule of levels 1 and 2 fails, because those levels do not look at the media"},
     "actions": {"$ref": "#/$defs/actions"},
     "aps": {
       "type": "array",
@@ -120,8 +124,16 @@
          "properties": {"from": {"$ref": "#/$defs/time"}, "to": {"$ref": "#/$defs/time"}}}
       ]
     },
+    "sends": {
+      "type": "array", "uniqueItems": true,
+      "items": {"enum": ["sgai-video-decoders", "sgai-image-over-video", "sgai-html-over-video",
+                         "sgai-custom-layout", "sgai-ad-audio"]}
+    },
+    "strength": {"enum": ["should"],
+                 "description": "the item states what a criterion of SHOULD strength asks for (ADR 0096): a deviation in it is SHOULD_NOT_MET, counted apart and not a FAIL. Absent: MUST, a deviation is a FAIL"},
     "fixture": {
       "type": "object", "additionalProperties": false, "required": ["path"],
+      "not": {"required": ["expect_red", "real_segment_duration"]},
       "properties": {
         "path": {"$ref": "#/$defs/path"},
         "url": {"type": "string", "pattern": "^https?://", "description": "where the harness serves it: the URL the Player requests it from"},
@@ -129,7 +141,9 @@
                   "description": "required for a fixture under scenarios/fixtures/ or behaviour/fixtures/; for one under examples/ it is read from examples/index.yaml"},
         "expect_red": {"type": "array", "minItems": 1, "uniqueItems": true,
                        "items": {"type": "string", "pattern": "^[A-Z][A-Za-z0-9.-]*$"},
-                       "description": "a fixture deliberately non-conformant at levels 1 and 2 (a test of what a Player does with a defective document): the rule ids that fail on it, exactly; the check finds a rule failing that is not listed, or one listed that does not fail"}
+                       "description": "a fixture deliberately non-conformant at levels 1 and 2 (a test of what a Player does with a defective document): the rule ids that fail on it, exactly; the check finds a rule failing that is not listed, or one listed that does not fail"},
+        "real_segment_duration": {"type": "integer", "minimum": 1,
+                                  "description": "an MPD whose media is defective on purpose (the vector's `defective_media`): its segments are generated this long, in timescale units, whatever its SegmentTemplate@duration declares; segment n is the n-th of those, its media time where the encoder put it. The document itself is conformant and served unchanged"}
       }
     },
     "capabilities": {
@@ -141,7 +155,18 @@
         "sgai-image-over-video": {"enum": [0, 1]},
         "sgai-html-over-video": {"enum": [0, 1]},
         "sgai-custom-layout": {"enum": [0, 1]},
-        "sgai-ad-audio": {"enum": [0, 1]}
+        "sgai-ad-audio": {"enum": [0, 1]},
+        "session": {
+          "type": "object", "additionalProperties": false, "minProperties": 1,
+          "description": "what this session admits, below the class's own values (UC-19: protected content plays on one decoder): the Player declares and walks with these; the axes above stay the class's (R3.1)",
+          "properties": {
+            "sgai-video-decoders": {"enum": [1, 2, 3]},
+            "sgai-image-over-video": {"enum": [0, 1]},
+            "sgai-html-over-video": {"enum": [0, 1]},
+            "sgai-custom-layout": {"enum": [0, 1]},
+            "sgai-ad-audio": {"enum": [0, 1]}
+          }
+        }
       }
     },
     "legacy_capabilities": {
@@ -185,7 +210,9 @@
     "element": {
       "type": "object", "additionalProperties": false, "required": ["element"],
       "properties": {
-        "element": {"enum": ["primary", "ad", "background"]},
+        "element": {"enum": ["primary", "ad", "background", "alternative"],
+                    "description": "alternative: what executes an inherited linear event and is not a List MPD (an alternative MPD, a slate), named by its `document` alone (ADR 0097); a List MPD's Linked Periods are candidates, `ad`"},
+        "document": {"$ref": "#/$defs/path", "description": "alternative: the fixture of the alternative MPD it shows"},
         "from": {"$ref": "#/$defs/when", "description": "primary: the main presentation time shown at the segment's start; a window {from, to} when that start is itself a window and the primary plays across it"},
         "tolerance": {"$ref": "#/$defs/tolerance", "description": "primary: for its `from` alone, in place of the segment's"},
         "candidate": {"$ref": "#/$defs/candidate_ref"},
@@ -195,7 +222,10 @@
       "allOf": [
         {"if": {"properties": {"element": {"const": "primary"}}}, "then": {"required": ["from"]},
          "else": {"not": {"required": ["tolerance"]}}},
-        {"if": {"properties": {"element": {"const": "ad"}}}, "then": {"required": ["candidate", "option"]}}
+        {"if": {"properties": {"element": {"const": "ad"}}}, "then": {"required": ["candidate", "option"]}},
+        {"if": {"properties": {"element": {"const": "alternative"}}},
+         "then": {"required": ["document"], "not": {"anyOf": [{"required": ["candidate"]}, {"required": ["option"]}]}},
+         "else": {"not": {"required": ["document"]}}}
       ]
     },
     "outcome": {
@@ -216,6 +246,7 @@
             "properties": {
               "at": {"$ref": "#/$defs/when"},
               "tolerance": {"$ref": "#/$defs/tolerance"},
+              "strength": {"$ref": "#/$defs/strength"},
               "fixture": {"$ref": "#/$defs/path"},
               "candidate": {"$ref": "#/$defs/candidate_ref"},
               "url": {"type": "string", "pattern": "^https?://"}
@@ -230,6 +261,7 @@
             "properties": {
               "at": {"$ref": "#/$defs/when"},
               "tolerance": {"$ref": "#/$defs/tolerance"},
+              "strength": {"$ref": "#/$defs/strength"},
               "fixture": {"$ref": "#/$defs/path"},
               "candidate": {"$ref": "#/$defs/candidate_ref"}
             }
@@ -242,6 +274,7 @@
             "properties": {
               "at": {"$ref": "#/$defs/when"},
               "tolerance": {"$ref": "#/$defs/tolerance"},
+              "strength": {"$ref": "#/$defs/strength"},
               "url": {"type": "string", "pattern": "^https?://"},
               "query": {"type": "object", "additionalProperties": {"type": "string"},
                         "description": "query parameters the Player adds to url"},
@@ -257,6 +290,7 @@
           "items": {
             "type": "object", "additionalProperties": false, "required": ["opportunity", "result", "presented"],
             "properties": {
+              "strength": {"$ref": "#/$defs/strength"},
               "opportunity": {
                 "type": "object", "additionalProperties": false, "required": ["fixture", "event_id"],
                 "properties": {"fixture": {"$ref": "#/$defs/path"}, "event_id": {"type": "string"},
@@ -268,10 +302,14 @@
               "presented": {
                 "type": "array",
                 "items": {
-                  "type": "object", "additionalProperties": false, "required": ["candidate", "option", "layout"],
+                  "type": "object", "additionalProperties": false, "required": ["layout"],
+                  "description": "a candidate and its option, or an alternative by its `document` (ADR 0097: recorded without calling it an ad)",
+                  "oneOf": [{"required": ["candidate", "option"], "not": {"required": ["document"]}},
+                            {"required": ["document"], "not": {"anyOf": [{"required": ["candidate"]}, {"required": ["option"]}]}}],
                   "properties": {
                     "candidate": {"$ref": "#/$defs/candidate_ref"},
                     "option": {"$ref": "#/$defs/option_ref"},
+                    "document": {"$ref": "#/$defs/path"},
                     "layout": {"type": "string"}
                   }
                 }
@@ -287,6 +325,7 @@
               "start": {"$ref": "#/$defs/when", "description": "a window {from, to} when the instant is the Player's to choose; the previous segment's `end` is the same value"},
               "end": {"$ref": "#/$defs/when"},
               "tolerance": {"$ref": "#/$defs/tolerance", "description": "for this segment's start boundary and its primary's `from` (unless the primary carries its own), in place of the vector's"},
+              "strength": {"$ref": "#/$defs/strength", "description": "SHOULD for this segment's two boundaries (its start, and its end: the next segment's start) and what is on screen while one of them is not observed where written; what the segment shows once its start was observed stays MUST"},
               "layout": {"type": "string", "description": "an R12.2 token, or `none` when only the primary content is on screen"},
               "shows": {"type": "array", "items": {"$ref": "#/$defs/element"}},
               "audio": {"enum": ["primary", "ad", "none"]},
@@ -303,6 +342,7 @@
             "properties": {
               "at": {"$ref": "#/$defs/when"},
               "tolerance": {"$ref": "#/$defs/tolerance"},
+              "strength": {"$ref": "#/$defs/strength"},
               "fixture": {"$ref": "#/$defs/path"},
               "candidate": {"$ref": "#/$defs/candidate_ref", "description": "when the beacon's @id is scoped by its candidate"},
               "id": {"type": "string"},
@@ -318,6 +358,7 @@
             "anyOf": [{"required": ["primary"]}, {"required": ["ad"]}],
             "properties": {
               "at": {"$ref": "#/$defs/time"},
+              "strength": {"$ref": "#/$defs/strength"},
               "primary": {"$ref": "#/$defs/rect"},
               "ad": {"$ref": "#/$defs/rect", "description": "the bounding box of the ad layer, every element of the ad included"},
               "tolerance": {"type": "number", "minimum": 0,

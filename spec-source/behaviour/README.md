@@ -49,7 +49,13 @@ or an entry in `index.yaml` with its `NOT_VERIFIABLE` reason, never both.
   (R28.1, R28.2); a `{from, to}` presentation boundary when the instant is
   the Player's (R1.4's abort); an item's own `tolerance` when the criterion
   bounds one boundary and not the others (R16.1's one frame);
-  `extra_query_pattern` for parameters the Player may add (R29.4).
+  `extra_query_pattern` for parameters the Player may add (R29.4);
+  `real_segment_duration` with the vector's `defective_media` for media
+  longer than its conformant document declares (R4.5); `strength: should`
+  on the items a SHOULD criterion decides, judged `SHOULD_NOT_MET` and not
+  FAIL (R1.9); `element: alternative` with its `document` for an alternative
+  MPD that is not a List MPD (R40.6); `sends_capabilities` per class and a
+  class's `session` capabilities when the criterion needs them.
 - **`geometry`** (per outcome): at an instant `at`, the expected `primary`
   and `ad` rectangles, `{x, y, width, height}` in percent of the Player's
   viewport, origin top-left, with a `tolerance` in percentage points per
