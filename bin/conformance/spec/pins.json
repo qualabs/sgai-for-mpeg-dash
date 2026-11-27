@@ -571,8 +571,8 @@
  },
  "R4.5": {
   "holder": "Player",
-  "sha256": "76fae32053f47ae720938555154322f47aca924c2389eb366da358c279076bc5",
-  "text": "- **R4.5** (Player): When the actual rendered length of an accepted candidate exceeds its declared duration, the Player MUST enforce the cap against actual length, not declared length (\"trim during play\")."
+  "sha256": "8d0d47a9e9ce220d42c86a990b60a0dd7b94687a91b8883b849496bb3f14683c",
+  "text": "- **R4.5** (Player): When the media of an accepted candidate runs longer than its declared duration (R19.3) — a third-party encode whose segments are longer than its MPD states — the Player MUST end the candidate at its declared duration and MUST NOT present the media past it, as the base specification ends a Representation at the end of its Period (§5.3.5.1). The next candidate, or the primary content, starts at that point; the cap (R4.2, R4.6) and the beacon schedule (R13.1) are computed on declared durations and are not moved by the excess. A form with no media timeline (image, HTML) cannot run longer and is outside this criterion."
  },
  "R4.6": {
   "holder": "spec document",

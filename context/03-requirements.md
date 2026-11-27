@@ -644,10 +644,16 @@ admissible ad-type vocabulary, and the admissible creative carriers.
     the cumulative duration past the cap is played and stopped at the
     cap, as the base specification does for an insertion (Table 57): a
     declared duration is not a reason to drop a candidate.
-  - **R4.5** (Player): When the actual rendered length of an
-    accepted candidate exceeds its declared duration, the Player
-    MUST enforce the cap against actual length, not declared
-    length ("trim during play").
+  - **R4.5** (Player): When the media of an accepted candidate runs
+    longer than its declared duration (R19.3) — a third-party encode
+    whose segments are longer than its MPD states — the Player MUST end
+    the candidate at its declared duration and MUST NOT present the
+    media past it, as the base specification ends a Representation at
+    the end of its Period (§5.3.5.1). The next candidate, or the primary
+    content, starts at that point; the cap (R4.2, R4.6) and the beacon
+    schedule (R13.1) are computed on declared durations and are not
+    moved by the excess. A form with no media timeline (image, HTML)
+    cannot run longer and is outside this criterion.
   - **R4.9** (Player): The cap and a candidate's declared duration are
     stated in different timebases — the cap in the units of the parent
     `<EventStream>@timescale`, a candidate's duration as an ISO 8601

@@ -91,6 +91,7 @@ a substitute for the per-device sub-sections inside each UC.
 | UC-20 One ad with AdChoices disclosure on three devices | Presentation | web player: the icon, and a click opens the link | — | Smart TV: the icon, and a remote button shows the URL on screen | same as D3 | set-top box: a device-native indicator, and a remote button shows the URL |
 | UC-21 VOD rewind over an overlay window, and a seek into it | Timing | presented again on each entry, resolved anew; once only when declared; a late entry from the first candidate, or at the offset when declared | skip (no image surface over video) | same as D1 | same as D1 | skip (no overlay surface) |
 | UC-22 Linear mid-roll inside an overlay window, no relation declared | Mixed | overlay suspended during the break, resumed after it in the same execution | skip (no image surface over video); break played | same as D1 | same as D1 | skip (no overlay surface); break played |
+| UC-23 Third-party ad whose media runs longer than declared | Timing | each ad ended at its declared duration; the next starts on time | same | same | same | same |
 
 Per R3, "skip the opportunity" is always a valid outcome and not a
 failure: when no candidate has a renderable form on the target
@@ -2042,3 +2043,31 @@ inside its span, each presented on its own.
 entering the window. The Player made that cut, and the same execution
 continues; what starts a new execution is the viewer moving the playhead
 (UC-21).
+
+### UC-23 — A third-party ad whose media runs longer than declared
+
+**Scenario:** A VOD programme carries an inherited linear insertion at
+10:00 (`InsertPresentation`, UC-02), maximum duration 30 s (R4),
+resolved to a List MPD of two 15 s ads, A and B. A's third-party encode
+declares 2 s segments that are 2.2 s long, so its media runs about 1.5 s
+past its declared 15 s.
+
+**Publisher intent:** a 30 s break of two 15 s ads, whatever the ad
+media does.
+
+**Expected behavior:** on every device class (D1–D5):
+- **0–15 s of the break.** A is presented; its beacons fire on its
+  declared schedule. At 15 s A ends (R4.5); its surplus media is not
+  shown.
+- **15–30 s.** B starts at 15 s, from its beginning, and plays whole;
+  the cap is not reached early.
+- **The programme returns at 10:00** (`RT = PRTA`, Table 57).
+- **The same candidate as the video option of an overlay** (D1, D2;
+  D3–D5 select an image option or skip, as in UC-03): removed at its
+  declared duration.
+- **Legacy Player** — executes the break with its base semantics
+  (§5.16) and ends A at its declared duration, as its Period ends.
+
+**What this demonstrates:** a declared duration is a promise the Player
+keeps for the ad, so a defective encode costs its own surplus and
+nothing of the ads after it.
