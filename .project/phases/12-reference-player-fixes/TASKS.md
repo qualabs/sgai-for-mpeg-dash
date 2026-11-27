@@ -6,8 +6,8 @@
 | T-02 | Cada decisión tiene el test o vector que la cubre, visto fallar                           | pending | agent | —    | —        |
 | T-03 | La referencia toma la lectura decidida en cada punto                                       | pending | agent | —    | —        |
 | T-04 | La clase legacy es el dash.js fijado con el lineal de la 6ta                               | done | agent | —    | `tasks/T-04/README.md` |
-| T-05 | Los vectores mal escritos dicen lo que dicta el texto                                     | pending | agent | —    | —        |
-| T-06 | El formato dice capacidades por clase, la alternativa, los campos SHOULD y la media defectuosa | pending | agent | —    | —        |
+| T-05 | Los vectores mal escritos dicen lo que dicta el texto                                     | in-progress | agent | —    | —        |
+| T-06 | El formato dice capacidades por clase, la alternativa, los campos SHOULD y la media defectuosa | in-progress | agent | —    | —        |
 | T-07 | Los 3 jobs inestables dan el mismo veredicto cargados que solos                           | pending | agent | —    | —        |
 | T-08 | Los casos que tocó la fase y los controles lineales corrieron, con el antes y el después  | pending | agent | —    | —        |
 | T-09 | El proyecto lee la guía IAB de la v2.0 final, fijada a un commit                          | done | agent | —    | `tasks/T-09/README.md` |
