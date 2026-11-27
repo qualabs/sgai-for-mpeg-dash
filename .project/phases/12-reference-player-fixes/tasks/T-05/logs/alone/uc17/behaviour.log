@@ -1,0 +1,5 @@
+PASS            UC-17 D1                     requests      1 request(s) as expected
+PASS            UC-17 D1                     selection     1 opportunit(y/ies) as expected
+PASS            UC-17 D1                     presentation  3 segment(s) as expected; startup 304 before the first frame
+PASS            UC-17 D1                     beacons       3 beacon(s) as expected
+exit 0: PASS 4  FAIL 0  NOT_VERIFIABLE 0; wall 113.4 s; content 0.0 s (0 ffmpeg runs, 4 cuts from the cache), players 112.4 s

@@ -1,0 +1,127 @@
+PASS            UC-07 legacy                 requests      2 request(s) as expected
+PASS            UC-07 legacy                 selection     1 opportunit(y/ies) as expected
+PASS            UC-07 legacy                 presentation  3 segment(s) as expected; startup 784 before the first frame
+PASS            UC-07 legacy                 beacons       2 beacon(s) as expected
+FAIL            UC-07 D1                     requests      unexpected request https://aps.example.com/nl/pause?show=8 at 0 (answered_by None); unexpected request https://aps.example.com/nl/overlay?show=8&w=1&sgai-allowed-layouts=squeezeback-l-shape-upper-left%20overlay-lower-third at 10012 (answered_by None)
+PASS            UC-07 D1                     selection     1 opportunit(y/ies) as expected
+PASS            UC-07 D1                     presentation  3 segment(s) as expected; startup 931 before the first frame
+PASS            UC-07 D1                     beacons       2 beacon(s) as expected
+FAIL            UC-07 D2                     requests      unexpected request https://aps.example.com/nl/pause?show=8 at 0 (answered_by None); unexpected request https://aps.example.com/nl/overlay?show=8&w=1&sgai-allowed-layouts=squeezeback-l-shape-upper-left%20overlay-lower-third at 10000 (answered_by None)
+PASS            UC-07 D2                     selection     1 opportunit(y/ies) as expected
+PASS            UC-07 D2                     presentation  3 segment(s) as expected; startup 580 before the first frame
+PASS            UC-07 D2                     beacons       2 beacon(s) as expected
+FAIL            UC-07 D3                     requests      unexpected request https://aps.example.com/nl/pause?show=8 at 0 (answered_by None); unexpected request https://aps.example.com/nl/overlay?show=8&w=1&sgai-allowed-layouts=squeezeback-l-shape-upper-left%20overlay-lower-third at 9987 (answered_by None)
+PASS            UC-07 D3                     selection     1 opportunit(y/ies) as expected
+PASS            UC-07 D3                     presentation  3 segment(s) as expected; startup 578 before the first frame
+PASS            UC-07 D3                     beacons       2 beacon(s) as expected
+FAIL            UC-07 D4                     requests      unexpected request https://aps.example.com/nl/pause?show=8 at 0 (answered_by None); unexpected request https://aps.example.com/nl/overlay?show=8&w=1&sgai-allowed-layouts=squeezeback-l-shape-upper-left%20overlay-lower-third at 10017 (answered_by None)
+PASS            UC-07 D4                     selection     1 opportunit(y/ies) as expected
+PASS            UC-07 D4                     presentation  3 segment(s) as expected; startup 524 before the first frame
+PASS            UC-07 D4                     beacons       2 beacon(s) as expected
+FAIL            UC-07 D5                     requests      unexpected request https://aps.example.com/nl/pause?show=8 at 0 (answered_by None); unexpected request https://aps.example.com/nl/overlay?show=8&w=1&sgai-allowed-layouts=squeezeback-l-shape-upper-left%20overlay-lower-third at 10023 (answered_by None)
+PASS            UC-07 D5                     selection     1 opportunit(y/ies) as expected
+PASS            UC-07 D5                     presentation  3 segment(s) as expected; startup 503 before the first frame
+PASS            UC-07 D5                     beacons       2 beacon(s) as expected
+PASS            UC-07 legacy [pause-requests-nothing] requests      2 request(s) as expected
+PASS            UC-07 legacy [pause-requests-nothing] selection     1 opportunit(y/ies) as expected
+PASS            UC-07 legacy [pause-requests-nothing] presentation  5 segment(s) as expected; startup 500 before the first frame
+PASS            UC-07 legacy [pause-requests-nothing] beacons       2 beacon(s) as expected
+FAIL            UC-07 D1 [pause-requests-nothing] requests      unexpected request https://aps.example.com/nl/pause?show=8 at 0 (answered_by None); unexpected request https://aps.example.com/nl/pause?show=8 at 5017 (answered_by None); unexpected request https://aps.example.com/nl/overlay?show=8&w=1&sgai-allowed-layouts=squeezeback-l-shape-upper-left%20overlay-lower-third at 12941 (answered_by None)
+PASS            UC-07 D1 [pause-requests-nothing] selection     1 opportunit(y/ies) as expected
+PASS            UC-07 D1 [pause-requests-nothing] presentation  5 segment(s) as expected; startup 526 before the first frame
+PASS            UC-07 D1 [pause-requests-nothing] beacons       2 beacon(s) as expected
+FAIL            UC-07 D2 [pause-requests-nothing] requests      unexpected request https://aps.example.com/nl/pause?show=8 at 0 (answered_by None); unexpected request https://aps.example.com/nl/pause?show=8 at 5010 (answered_by None); unexpected request https://aps.example.com/nl/overlay?show=8&w=1&sgai-allowed-layouts=squeezeback-l-shape-upper-left%20overlay-lower-third at 12961 (answered_by None)
+PASS            UC-07 D2 [pause-requests-nothing] selection     1 opportunit(y/ies) as expected
+PASS            UC-07 D2 [pause-requests-nothing] presentation  5 segment(s) as expected; startup 402 before the first frame
+PASS            UC-07 D2 [pause-requests-nothing] beacons       2 beacon(s) as expected
+FAIL            UC-07 D3 [pause-requests-nothing] requests      unexpected request https://aps.example.com/nl/pause?show=8 at 0 (answered_by None); unexpected request https://aps.example.com/nl/pause?show=8 at 5010 (answered_by None); unexpected request https://aps.example.com/nl/overlay?show=8&w=1&sgai-allowed-layouts=squeezeback-l-shape-upper-left%20overlay-lower-third at 12941 (answered_by None)
+PASS            UC-07 D3 [pause-requests-nothing] selection     1 opportunit(y/ies) as expected
+PASS            UC-07 D3 [pause-requests-nothing] presentation  5 segment(s) as expected; startup 387 before the first frame
+PASS            UC-07 D3 [pause-requests-nothing] beacons       2 beacon(s) as expected
+FAIL            UC-07 D4 [pause-requests-nothing] requests      unexpected request https://aps.example.com/nl/pause?show=8 at 0 (answered_by None); unexpected request https://aps.example.com/nl/pause?show=8 at 5012 (answered_by None); unexpected request https://aps.example.com/nl/overlay?show=8&w=1&sgai-allowed-layouts=squeezeback-l-shape-upper-left%20overlay-lower-third at 12929 (answered_by None)
+PASS            UC-07 D4 [pause-requests-nothing] selection     1 opportunit(y/ies) as expected
+PASS            UC-07 D4 [pause-requests-nothing] presentation  5 segment(s) as expected; startup 730 before the first frame
+PASS            UC-07 D4 [pause-requests-nothing] beacons       2 beacon(s) as expected
+FAIL            UC-07 D5 [pause-requests-nothing] requests      unexpected request https://aps.example.com/nl/pause?show=8 at 0 (answered_by None); unexpected request https://aps.example.com/nl/pause?show=8 at 5017 (answered_by None); unexpected request https://aps.example.com/nl/overlay?show=8&w=1&sgai-allowed-layouts=squeezeback-l-shape-upper-left%20overlay-lower-third at 12937 (answered_by None)
+PASS            UC-07 D5 [pause-requests-nothing] selection     1 opportunit(y/ies) as expected
+PASS            UC-07 D5 [pause-requests-nothing] presentation  5 segment(s) as expected; startup 809 before the first frame
+PASS            UC-07 D5 [pause-requests-nothing] beacons       2 beacon(s) as expected
+PASS            UC-08 D1                     requests      4 request(s) as expected
+PASS            UC-08 D1                     selection     2 opportunit(y/ies) as expected
+FAIL            UC-08 D1                     presentation  observed a change at 30273 from overlay-lower-third [primary, ad examples/annex-h/H.4-1.xml:#1 option #1] to pause-fullscreen [ad examples/annex-h/H.5-1.xml:#1 option #1], which the vector does not have; presentation[2] expected a change at 30022.0 to pause-fullscreen [ad examples/annex-h/H.5-1.xml:#1 option #1]; none observed within 250 (on screen: overlay-lower-third [primary, ad examples/annex-h/H.4-1.xml:#1 option #1] from 20012); presentation[2] 30000..60000 expected pause-fullscreen [ad examples/annex-h/H.5-1.xml:#1 option #1]; observed overlay-lower-third [primary, ad examples/annex-h/H.4-1.xml:#1 option #1] from 20012 to 30273 [startup 401; observed: 0..20012 none [primary] from 280021; 20012..30273 overlay-lower-third [primary, ad examples/annex-h/H.4-1.xml:#1 option #1] from 300033; 30273..60074 pause-fullscreen [ad examples/annex-h/H.5-1.xml:#1 option #1]; 60074..70003 none [primary (paused)] from 310044; 70003..89957 overlay-lower-third [primary, ad examples/annex-h/H.4-1.xml:#1 option #1] from 310044; 89957..100000 none [primary] from 329999]
+PASS            UC-08 D1                     beacons       5 beacon(s) as expected
+PASS            UC-08 D2                     requests      4 request(s) as expected
+PASS            UC-08 D2                     selection     2 opportunit(y/ies) as expected
+FAIL            UC-08 D2                     presentation  observed a change at 30572 from pause-fullscreen [primary (paused)] to pause-fullscreen [ad examples/annex-h/H.5-1.xml:#1 option #1], which the vector does not have; presentation[2] 30000..60000 expected pause-fullscreen [ad examples/annex-h/H.5-1.xml:#1 option #1]; observed pause-fullscreen [primary (paused)] from 30125 to 30572 [startup 482; observed: 0..20011 none [primary] from 280018; 20011..30125 overlay-lower-third [primary, ad examples/annex-h/H.4-1.xml:#1 option #1] from 300029; 30125..30572 pause-fullscreen [primary (paused)] from 310047; 30572..60131 pause-fullscreen [ad examples/annex-h/H.5-1.xml:#1 option #1]; 60131..70068 none [primary (paused)] from 310047; 70068..90021 overlay-lower-third [primary, ad examples/annex-h/H.4-1.xml:#1 option #1] from 310047; 90021..100000 none [primary] from 330000]
+PASS            UC-08 D2                     beacons       5 beacon(s) as expected
+PASS            UC-08 D3                     requests      2 request(s) as expected
+PASS            UC-08 D3                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D3                     presentation  6 segment(s) as expected; startup 702 before the first frame
+PASS            UC-08 D3                     beacons       5 beacon(s) as expected
+PASS            UC-08 D4                     requests      2 request(s) as expected
+PASS            UC-08 D4                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D4                     presentation  6 segment(s) as expected; startup 773 before the first frame
+PASS            UC-08 D4                     beacons       5 beacon(s) as expected
+PASS            UC-08 D5                     requests      2 request(s) as expected
+PASS            UC-08 D5                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D5                     presentation  3 segment(s) as expected; startup 407 before the first frame
+PASS            UC-08 D5                     beacons       no beacon, as expected
+PASS            UC-11 D1                     requests      3 request(s) as expected
+PASS            UC-11 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-11 D1                     presentation  5 segment(s) as expected; startup 425 before the first frame
+PASS            UC-11 D1                     beacons       3 beacon(s) as expected
+PASS            UC-11 D1                     clicks        2 click-tracking fire(s) as expected
+PASS            UC-11 D1                     destinations  2 destination(s) as expected
+PASS            UC-11 D2                     requests      3 request(s) as expected
+PASS            UC-11 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-11 D2                     presentation  3 segment(s) as expected; startup 502 before the first frame
+PASS            UC-11 D2                     beacons       2 beacon(s) as expected
+PASS            UC-11 D2                     clicks        2 click-tracking fire(s) as expected
+PASS            UC-11 D2                     destinations  1 destination(s) as expected
+PASS            UC-11 D3                     requests      3 request(s) as expected
+PASS            UC-11 D3                     selection     2 opportunit(y/ies) as expected
+PASS            UC-11 D3                     presentation  5 segment(s) as expected; startup 291 before the first frame
+PASS            UC-11 D3                     beacons       3 beacon(s) as expected
+PASS            UC-11 D3                     clicks        2 click-tracking fire(s) as expected
+PASS            UC-11 D3                     destinations  2 destination(s) as expected
+PASS            UC-11 D4                     requests      3 request(s) as expected
+PASS            UC-11 D4                     selection     2 opportunit(y/ies) as expected
+PASS            UC-11 D4                     presentation  5 segment(s) as expected; startup 489 before the first frame
+PASS            UC-11 D4                     beacons       3 beacon(s) as expected
+PASS            UC-11 D4                     clicks        2 click-tracking fire(s) as expected
+PASS            UC-11 D4                     destinations  2 destination(s) as expected
+PASS            UC-11 D5                     requests      3 request(s) as expected
+PASS            UC-11 D5                     selection     2 opportunit(y/ies) as expected
+PASS            UC-11 D5                     presentation  3 segment(s) as expected; startup 279 before the first frame
+PASS            UC-11 D5                     beacons       2 beacon(s) as expected
+PASS            UC-11 D5                     clicks        2 click-tracking fire(s) as expected
+PASS            UC-11 D5                     destinations  1 destination(s) as expected
+PASS            UC-11 legacy                 requests      2 request(s) as expected
+PASS            UC-11 legacy                 selection     2 opportunit(y/ies) as expected
+PASS            UC-11 legacy                 presentation  3 segment(s) as expected; startup 428 before the first frame
+PASS            UC-11 legacy                 beacons       2 beacon(s) as expected
+PASS            UC-17 D1                     requests      1 request(s) as expected
+PASS            UC-17 D1                     selection     1 opportunit(y/ies) as expected
+PASS            UC-17 D1                     presentation  3 segment(s) as expected; startup 253 before the first frame
+FAIL            UC-17 D1                     beacons       beacons[2] https://t.example.com/complete?cr=1701 (@id 3) expected at 100000; observed at 102469; unexpected beacon https://t.example.com/complete?cr=1701 at 102469
+PASS            UC-17 D2                     requests      4 request(s) as expected
+PASS            UC-17 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-17 D2                     presentation  4 segment(s) as expected; startup 442 before the first frame
+PASS            UC-17 D2                     beacons       4 beacon(s) as expected
+PASS            UC-17 D3                     requests      1 request(s) as expected
+PASS            UC-17 D3                     selection     1 opportunit(y/ies) as expected
+PASS            UC-17 D3                     presentation  3 segment(s) as expected; startup 253 before the first frame
+PASS            UC-17 D3                     beacons       3 beacon(s) as expected
+PASS            UC-17 D4                     requests      1 request(s) as expected
+PASS            UC-17 D4                     selection     1 opportunit(y/ies) as expected
+PASS            UC-17 D4                     presentation  3 segment(s) as expected; startup 302 before the first frame
+PASS            UC-17 D4                     beacons       3 beacon(s) as expected
+PASS            UC-17 D5                     requests      4 request(s) as expected
+PASS            UC-17 D5                     selection     2 opportunit(y/ies) as expected
+PASS            UC-17 D5                     presentation  4 segment(s) as expected; startup 479 before the first frame
+PASS            UC-17 D5                     beacons       4 beacon(s) as expected
+PASS            UC-17 legacy                 requests      3 request(s) as expected
+PASS            UC-17 legacy                 selection     2 opportunit(y/ies) as expected
+PASS            UC-17 legacy                 presentation  4 segment(s) as expected; startup 348 before the first frame
+PASS            UC-17 legacy                 beacons       4 beacon(s) as expected
+exit 1: PASS 113  FAIL 13  NOT_VERIFIABLE 0; wall 3.0 s; content 0.1 s (0 ffmpeg runs, 7 cuts from the cache), players 4529.7 s

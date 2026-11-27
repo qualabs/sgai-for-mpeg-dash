@@ -70,12 +70,13 @@ outcomes:
         answered_by: examples/annex-k/K.4-1.xml
     selection:
       - &sel_linear
-        opportunity: {fixture: examples/annex-k/K.2-1.mpd, event_id: "1"}
+        opportunity: {fixture: examples/annex-k/K.2-1.mpd, event_id: "1", scheme: "urn:mpeg:dash:event:alternativeMPD:insert:2025"}
         result: presented
         presented:
           - {candidate: &c1101 {fixture: examples/annex-k/K.3-1.mpd, id: ad-1101}, option: null, layout: linear}
-      # Both EventStreams of K.2-1 use Event@id 1; this is the overlay one.
-      - opportunity: &opp_overlay {fixture: examples/annex-k/K.2-1.mpd, event_id: "1"}
+      # Both EventStreams of K.2-1 use Event@id 1; each opportunity names its
+      # EventStream's @schemeIdUri (K.2-1 lines 10 and 17).
+      - opportunity: &opp_overlay {fixture: examples/annex-k/K.2-1.mpd, event_id: "1", scheme: "urn:svta:dash:sgai-overlay:2026"}
         result: presented
         presented:
           - {candidate: &c1102 {fixture: examples/annex-k/K.4-1.xml, index: 1}, option: {index: 1}, layout: overlay-corner}

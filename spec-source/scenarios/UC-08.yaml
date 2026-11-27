@@ -74,13 +74,13 @@ outcomes:
         url: https://ads-cdn.example.com/pz/802/cr802v.mpd
         answered_by: examples/annex-h/H.6-2.mpd
     selection:
-      - opportunity: &opp_overlay {fixture: examples/annex-h/H.2-1.mpd, event_id: "1"}
+      - opportunity: &opp_overlay {fixture: examples/annex-h/H.2-1.mpd, event_id: "1", scheme: "urn:svta:dash:sgai-overlay:2026"}
         result: presented
         presented:
           - {candidate: &c801 {fixture: examples/annex-h/H.4-1.xml, index: 1}, option: {index: 1}, layout: overlay-lower-third}
-      # Both EventStreams of H.2-1 use Event@id 1; the pause window is the
-      # second one, which this reference cannot tell apart from the first.
-      - opportunity: &opp_pause {fixture: examples/annex-h/H.2-1.mpd, event_id: "1"}
+      # Both EventStreams of H.2-1 use Event@id 1; each opportunity names its
+      # EventStream's @schemeIdUri (H.2-1 lines 10 and 17).
+      - opportunity: &opp_pause {fixture: examples/annex-h/H.2-1.mpd, event_id: "1", scheme: "urn:svta:dash:sgai-pause-trigger:2026"}
         result: presented
         presented:
           - {candidate: &c802 {fixture: examples/annex-h/H.5-1.xml, index: 1}, option: {index: 1}, layout: pause-fullscreen}

@@ -16,9 +16,10 @@
 # overlay resolution document Annex G does not contain.
 #
 # G.2-1 has three Events with @id 1 (the insertion, the overlay window, the
-# pause window). An `opportunity` names no scheme, so only the insertion is
-# written; that the two SGAI windows are ignored is observable as the absence
-# of any request to their URIs (G.7, R-BC-1, R-BC-2).
+# pause window), each in an EventStream of its own scheme; the opportunity
+# written names the insertion's @schemeIdUri (G.2-1 line 11). Only the
+# insertion is written; that the two SGAI windows are ignored is observable
+# as the absence of any request to their URIs (G.7, R-BC-1, R-BC-2).
 format: sgai-scenario/1
 uc: UC-07
 uc_sha256: c179d0cea8087cac192295684d4db0fc10a0e524ceae3263d8ef766552803661
@@ -67,7 +68,7 @@ outcomes:
         url: https://ads-cdn.example.com/cr/701/cr701.mpd
         answered_by: examples/annex-g/G.5-1.mpd
     selection: &sel
-      - opportunity: {fixture: examples/annex-g/G.2-1.mpd, event_id: "1"}
+      - opportunity: {fixture: examples/annex-g/G.2-1.mpd, event_id: "1", scheme: "urn:mpeg:dash:event:alternativeMPD:insert:2025"}
         result: presented
         presented:
           - {candidate: &ad {fixture: examples/annex-g/G.4-1.mpd, id: ad-701}, option: null, layout: linear}

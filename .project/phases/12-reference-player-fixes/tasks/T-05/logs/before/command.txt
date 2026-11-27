@@ -1,0 +1,1 @@
+python3 -B bin/check-dash-conformance.py --behaviour --only UC-07,UC-08,UC-11,UC-17 --concurrency 2 --log-dir .project/phases/12-reference-player-fixes/tasks/T-05/logs/before --save-raw /run/user/1000/cto/t05-20261127155953-28477/before-raw.json

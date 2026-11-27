@@ -1,0 +1,127 @@
+S-HASH	UC-05	uc_sha256 f27ddb38b4d6… is not the section's 212a14dcaf6d…: the UC changed
+S-HASH	UC-06	uc_sha256 f0d573d224ba… is not the section's c66a661f3cb3…: the UC changed
+S-CARRIER	UC-06	R13.7 is not a requirement or criterion of context/03
+S-HASH	UC-07	uc_sha256 c179d0cea808… is not the section's 2addad9906d3…: the UC changed
+S-COVER	UC-07	outcome for class D1, which UC-07 does not state
+S-COVER	UC-07	outcome for class D2, which UC-07 does not state
+S-COVER	UC-07	outcome for class D3, which UC-07 does not state
+S-COVER	UC-07	outcome for class D4, which UC-07 does not state
+S-COVER	UC-07	outcome for class D5, which UC-07 does not state
+S-HASH	UC-21	uc_sha256 72480a0c439e… is not the section's 35f411e208af…: the UC changed
+S-CARRIER	UC-21	R13.7 is not a requirement or criterion of context/03
+S-HASH	UC-22	uc_sha256 35792775a2b7… is not the section's e8b5c34348bb…: the UC changed
+S-CARRIER	UC-22	R13.7 is not a requirement or criterion of context/03
+S-COVER	UC-23	no vector (classes stated: D1, D2, D3, D4, D5, legacy)
+UC-01	D1	NOT_VERIFIABLE — no executor
+UC-01	D2	NOT_VERIFIABLE — no executor
+UC-01	D3	NOT_VERIFIABLE — no executor
+UC-01	D4	NOT_VERIFIABLE — no executor
+UC-01	D5	NOT_VERIFIABLE — no executor
+UC-02	D1	NOT_VERIFIABLE — no executor
+UC-02	D2	NOT_VERIFIABLE — no executor
+UC-02	D3	NOT_VERIFIABLE — no executor
+UC-02	D4	NOT_VERIFIABLE — no executor
+UC-02	D5	NOT_VERIFIABLE — no executor
+UC-03	D1	NOT_VERIFIABLE — no executor
+UC-03	D2	NOT_VERIFIABLE — no executor
+UC-03	D3	NOT_VERIFIABLE — no executor
+UC-03	D4	NOT_VERIFIABLE — no executor
+UC-03	D5	NOT_VERIFIABLE — no executor
+UC-04	D1	NOT_VERIFIABLE — no executor
+UC-04	D2	NOT_VERIFIABLE — no executor
+UC-04	D3	NOT_VERIFIABLE — no executor
+UC-04	D4	NOT_VERIFIABLE — no executor
+UC-04	D5	NOT_VERIFIABLE — no executor
+UC-05	D1	NOT_VERIFIABLE — no executor
+UC-05	D2	NOT_VERIFIABLE — no executor
+UC-05	D3	NOT_VERIFIABLE — no executor
+UC-05	D4	NOT_VERIFIABLE — no executor
+UC-05	D5	NOT_VERIFIABLE — no executor
+UC-06	D1	NOT_VERIFIABLE — no executor
+UC-06	D2	NOT_VERIFIABLE — no executor
+UC-06	D3	NOT_VERIFIABLE — no executor
+UC-06	D4	NOT_VERIFIABLE — no executor
+UC-06	D5	NOT_VERIFIABLE — no executor
+UC-07	D1	NOT_VERIFIABLE — no executor
+UC-07	D2	NOT_VERIFIABLE — no executor
+UC-07	D3	NOT_VERIFIABLE — no executor
+UC-07	D4	NOT_VERIFIABLE — no executor
+UC-07	D5	NOT_VERIFIABLE — no executor
+UC-07	legacy	NOT_VERIFIABLE — no executor
+UC-08	D1	NOT_VERIFIABLE — no executor
+UC-08	D2	NOT_VERIFIABLE — no executor
+UC-08	D3	NOT_VERIFIABLE — no executor
+UC-08	D4	NOT_VERIFIABLE — no executor
+UC-08	D5	NOT_VERIFIABLE — no executor
+UC-09	D1	NOT_VERIFIABLE — no executor
+UC-09	D2	NOT_VERIFIABLE — no executor
+UC-09	D3	NOT_VERIFIABLE — no executor
+UC-09	D4	NOT_VERIFIABLE — no executor
+UC-09	D5	NOT_VERIFIABLE — no executor
+UC-10	D1	NOT_VERIFIABLE — no executor
+UC-10	D2	NOT_VERIFIABLE — no executor
+UC-10	D3	NOT_VERIFIABLE — no executor
+UC-10	D4	NOT_VERIFIABLE — no executor
+UC-10	D5	NOT_VERIFIABLE — no executor
+UC-11	D1	NOT_VERIFIABLE — no executor
+UC-11	D2	NOT_VERIFIABLE — no executor
+UC-11	D3	NOT_VERIFIABLE — no executor
+UC-11	D4	NOT_VERIFIABLE — no executor
+UC-11	D5	NOT_VERIFIABLE — no executor
+UC-11	legacy	NOT_VERIFIABLE — no executor
+UC-12	D1	NOT_VERIFIABLE — no executor
+UC-12	D2	NOT_VERIFIABLE — no executor
+UC-12	D3	NOT_VERIFIABLE — no executor
+UC-12	D4	NOT_VERIFIABLE — no executor
+UC-12	D5	NOT_VERIFIABLE — no executor
+UC-13	D1	NOT_VERIFIABLE — no executor
+UC-13	D2	NOT_VERIFIABLE — no executor
+UC-13	D3	NOT_VERIFIABLE — no executor
+UC-13	D4	NOT_VERIFIABLE — no executor
+UC-13	D5	NOT_VERIFIABLE — no executor
+UC-14	D1	NOT_VERIFIABLE — no executor
+UC-14	D2	NOT_VERIFIABLE — no executor
+UC-14	D3	NOT_VERIFIABLE — no executor
+UC-14	D4	NOT_VERIFIABLE — no executor
+UC-14	D5	NOT_VERIFIABLE — no executor
+UC-14	legacy	NOT_VERIFIABLE — no executor
+UC-15	D1	NOT_VERIFIABLE — no executor
+UC-15	D2	NOT_VERIFIABLE — no executor
+UC-15	D3	NOT_VERIFIABLE — no executor
+UC-15	D4	NOT_VERIFIABLE — no executor
+UC-15	D5	NOT_VERIFIABLE — no executor
+UC-16	D1	NOT_VERIFIABLE — no executor
+UC-16	D2	NOT_VERIFIABLE — no executor
+UC-16	D3	NOT_VERIFIABLE — no executor
+UC-16	D4	NOT_VERIFIABLE — no executor
+UC-16	D5	NOT_VERIFIABLE — no executor
+UC-17	D1	NOT_VERIFIABLE — no executor
+UC-17	D2	NOT_VERIFIABLE — no executor
+UC-17	D3	NOT_VERIFIABLE — no executor
+UC-17	D4	NOT_VERIFIABLE — no executor
+UC-17	D5	NOT_VERIFIABLE — no executor
+UC-17	legacy	NOT_VERIFIABLE — no executor
+UC-18	D1	NOT_VERIFIABLE — no executor
+UC-18	D2	NOT_VERIFIABLE — no executor
+UC-18	D3	NOT_VERIFIABLE — no executor
+UC-18	D4	NOT_VERIFIABLE — no executor
+UC-18	D5	NOT_VERIFIABLE — no executor
+UC-19	D1	NOT_VERIFIABLE — no executor
+UC-20	D1	NOT_VERIFIABLE — no executor
+UC-20	D3	NOT_VERIFIABLE — no executor
+UC-20	D4	NOT_VERIFIABLE — no executor
+UC-20	D5	NOT_VERIFIABLE — no executor
+UC-21	D1	NOT_VERIFIABLE — no executor
+UC-21	D2	NOT_VERIFIABLE — no executor
+UC-21	D3	NOT_VERIFIABLE — no executor
+UC-21	D4	NOT_VERIFIABLE — no executor
+UC-21	D5	NOT_VERIFIABLE — no executor
+UC-22	D1	NOT_VERIFIABLE — no executor
+UC-22	D2	NOT_VERIFIABLE — no executor
+UC-22	D3	NOT_VERIFIABLE — no executor
+UC-22	D4	NOT_VERIFIABLE — no executor
+UC-22	D5	NOT_VERIFIABLE — no executor
+UC-22	legacy	NOT_VERIFIABLE — no executor
+22 vectors of 23 use cases; 14 findings; without a vector: UC-23
+A green run says the vectors are well formed, cover every UC x class, rest on green fixtures and match the UCs as they are now; no Player has run them (NOT_VERIFIABLE — no executor).
+exit 2
