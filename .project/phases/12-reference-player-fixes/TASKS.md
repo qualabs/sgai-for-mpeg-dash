@@ -2,7 +2,7 @@
 
 | id   | brief                                                                                     | status  | who   | plan | evidence |
 | ---- | ----------------------------------------------------------------------------------------- | ------- | ----- | ---- | -------- |
-| T-01 | `context/` dice lo que el líder decidió en N-1 a N-12, con las citas y hashes al día       | in-progress | agent | —    | —        |
+| T-01 | `context/` dice lo que el líder decidió en N-1 a N-12, con las citas y hashes al día       | done | agent | —    | `tasks/T-01/README.md` |
 | T-02 | Cada decisión tiene el test o vector que la cubre, visto fallar                           | pending | agent | —    | —        |
 | T-03 | La referencia toma la lectura decidida en cada punto                                       | pending | agent | —    | —        |
 | T-04 | La clase legacy es el dash.js fijado con el lineal de la 6ta                               | in-progress | agent | —    | —        |
@@ -73,6 +73,12 @@ repo: se citan oraciones.
   `tasks/T-01/`).
 - **nivel de verificación:** alto. Es la premisa del v13: un texto mal
   escrito acá se construye entero arriba.
+- **post-ejecución:** 2026-11-27, `test_check_context_interfaces` y
+  `test_conformance_spec` contaban la fila de R13.7 del índice de Interfaces;
+  bajados a 74 y a I-RES 31.
+- **post-ejecución:** 2026-11-27, R4.12 quedó como primer criterio del Player
+  de R4 y no a continuación de R4.6: la regla de `context/03` pone primero los
+  de documento.
 
 ## T-02 — Un test por decisión
 

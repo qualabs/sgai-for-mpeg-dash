@@ -2491,3 +2491,7 @@ El líder del proyecto pidió el 2026-11-26 una fase de fixes con lo aprendido e
 ## 2026-11-27 — 12 T-09: la guía IAB, de la v2.0 final fijada a un commit
 
 ADR 0088–0106 escritas (una por decisión del diseño). T-09: `context/` cita la v2.0 (`1c3cfa6`, por línea), el paso 5 lee el commit fijado y se salta por hash (`step-inputs.py`, test nuevo), el mirror regenerado sin cambiar lo que exige `context/`, nota fechada en ADR 0001, 0002 y 0004. Verificado: el grep del borrador vacío (antes visto encontrar), gates de `context/` idénticos antes y después. Quedan para T-01 la cita por línea de R12.4 (exige re-fijar su regla) y la entrada del glosario con formatos que la v2.0 no tiene. Signaling y `pos` de AdCOM: nuestro texto no los toca.
+
+## 2026-11-27 — 12 T-01: `context/` dice lo decidido
+
+Un commit por decisión (N-1 a N-12 menos N-10, que no cambia la spec, más lo que dejó T-09). Nuevos: R1.7, R1.8, R1.9, R4.12, R6.8, R13.9, R16.3, R36.8; cambiados: R4.5, R6.5, R12.4, R12.5, R13.1, R13.3, R13.8, R16 (intro), R32.1, R34.6, R36.1, R40.9; retirado R13.7; UC-07 sólo legacy, UC-23 nuevo, variante `repeat` de UC-05; cuarta fila de "Deliberately open". Los 16 textos literales del diseño, verificados palabra por palabra por un script visto fallar. Gates de `context/` en 0; `--source` con los mismos 6 FAIL. `check-behaviour` y `check-scenarios` en 2 a propósito: hashes y 6 criterios nuevos sin test, que son de T-02.
