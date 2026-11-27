@@ -58,7 +58,7 @@ add(rule("R1.1", nv="the document property (removing every extension leaves a va
 add(rule("R1.2", nv="that every construct hangs from an enumerated extension point is level 1 (E-3 and the DR rules of ADR 0049)"))
 add(rule("R1.3", nv="whether a base construct's semantics were altered is a reading of the specification's prose against the base; " + TEXT))
 add(rule("R1.5", nv=TEXT))
-add(player("R1.4")); add(player("R1.6"))
+add(player("R1.4")); add(player("R1.6")); add(player("R1.7"))
 add(rule("R2.1", nv="forbids inference at runtime by other actors; the declarations it requires on a document are checked by R4.1 and R12.2"))
 add(rule("R2.2", nv="what the ADS decides and how the APS converts it are processes, and the ADS's output is not a document this specification defines"))
 add(rule("R2.4", nv=TEXT))

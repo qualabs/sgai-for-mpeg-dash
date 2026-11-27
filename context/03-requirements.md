@@ -324,6 +324,17 @@ and the boundaries of what this spec does and does not define.
     runtime failure under R1.4, firing its failure beacon when it
     carries one (R42). How the Player detects the degradation is the
     Player's own decision.
+  - **R1.7** (Player): An insertion does not trigger itself again:
+    resuming inside the same event's active interval is not entering it
+    (MPEG-DASH 6th edition §5.16.2.2.1).
+
+    Note: this looks obvious, and it is the intent of MPEG-DASH 6th
+    edition. It is stated because the letter of that edition says
+    otherwise: when an insertion ends, §5.16.2.2.5 step 1a resets the
+    event queue, and the reset re-adds every event still active at the
+    return point, so read literally an insertion with
+    @executeOnce="false" would run again in a loop. Its informative
+    Annex A.14.5 does not do this.
 
 - **R2. Honour the actor's responsibilities.**
   *Gist: Four actors with fixed roles: the Publisher declares constraints, the ADS decides which ads to serve, the APS converts that into the resolution document, and the Player validates and renders.*
@@ -2929,12 +2940,13 @@ the specification will address it, and has not yet.
 |------|----------------|-------------|
 | R1.1, R1.2 — an SGAI event stream under the base Advanced Linear profile | The base names only its own schemes in that profile's restricted set of events (§8.13.2.2), and its own Advanced Linear example carries a scheme the list does not name. Whether the list is exhaustive, and so whether a Period carrying an SGAI stream conforms, is for the base specification's editors. Decided by MPEG. | ADR 0021 |
 | R30 — the empty resolution document under the base List profile | The base admits a zero-duration Period with no Adaptation Set, and also requires a Representation in each Period for profile conformance (§8.1). Whether a document with no candidates is a conforming Media Presentation under that profile is for the base specification's editors. Decided by MPEG. | ADR 0021 |
+| R1.7 — an insertion re-executed when it ends | MPEG-DASH 6th edition §5.16.2.2.5 step 1a resets the event queue when an insertion ends, and the reset re-adds every event still active at the return point; its informative Annex A.14.5 does not. Which of the two the edition means is for the base specification's editors; R1.7 states the reading this specification takes until they say. Decided by MPEG. | ADR 0092 |
 | The `urn:svta:` scheme URIs of [`06-naming-and-namespaces.md`](06-naming-and-namespaces.md) | `svta` is not a registered formal URN namespace identifier; the base asks only for URN or URL syntax in a scheme identifier (§5.10.2.2, Table 43). Registering it, or moving to a URL under an SVTA domain, is SVTA's decision. Decided by SVTA. | ADR 0021 |
 
 Adding a row is a decision about one question, taken by the owner of the
 specification, and the row carries where that decision is written down —
 an ADR under `.project/decisions/`, or the working-group record that
-took it. The three rows above are the only questions this edition
+took it. The four rows above are the only questions this edition
 leaves open: each depends on a body other than this project. Every
 other question the specification raised has its answer in the
 requirements.
