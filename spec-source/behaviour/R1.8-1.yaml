@@ -1,0 +1,48 @@
+# R1.8 — an on-start event whose presentation time equals the end of its
+# Period fires when the presentation reaches that end. Loaded: an
+# InsertPresentation at 2 s (@executeOnce, so the return does not re-execute
+# it), a List MPD of one 15 s ad whose MPD carries callback events at 0 and
+# at 15000, the end of its 15 s Period (the complete of an ad converted from
+# VAST). A Player that dispatches an event only at a media sample's time
+# never fires the one at 15 s, where there is no sample. Seen failing on the
+# reference mutated to require the event strictly before the Period's end
+# (fireCallbacks, .project/phases/12-reference-player-fixes/tasks/T-02/f1/).
+format: sgai-scenario/1
+criterion: R1.8
+criterion_sha256: 594319f5c39d4a919782fca76b264e40943996e5821f31ad46d812a0c4896e12
+timescale: 1000
+tolerance: 250
+play_from: 0
+observe_until: 19000
+entry: behaviour/fixtures/R1.8/main.mpd
+fixtures:
+- {path: behaviour/fixtures/R1.8/main.mpd, class: publisher-mpd}
+- {path: behaviour/fixtures/R1.8/list.mpd, url: 'https://aps.example.com/b/r1-8-1/break', class: list-mpd}
+- {path: behaviour/fixtures/R1.8/ad.mpd, url: 'https://ads-cdn.example.com/b/r1-8-1/ad.mpd', class: sps-mpd}
+player_capabilities:
+  D1: {sgai-video-decoders: 2, sgai-image-over-video: 1, sgai-html-over-video: 1, sgai-custom-layout: 0, sgai-ad-audio: 0}
+sends_capabilities: []
+actions: []
+outcomes:
+  D1:
+    summary: 'R1.8: "an on-start event whose presentation time equals the end of its Period is dispatched when the presentation reaches
+      that end." The 15 s ad 2-17 s; its complete, at 15000 of its 15 s Period, fires at 17 s.'
+    requests:
+    - at: {from: 0, to: 2000}
+      url: https://aps.example.com/b/r1-8-1/break
+      answered_by: behaviour/fixtures/R1.8/list.mpd
+    - at: {from: 0, to: 2000}
+      url: https://ads-cdn.example.com/b/r1-8-1/ad.mpd
+      answered_by: behaviour/fixtures/R1.8/ad.mpd
+    selection:
+    - opportunity: {fixture: behaviour/fixtures/R1.8/main.mpd, event_id: '1'}
+      result: presented
+      presented:
+      - {candidate: &ad {fixture: behaviour/fixtures/R1.8/list.mpd, id: ad-1}, option: null, layout: linear}
+    presentation:
+    - {start: 0, end: 2000, layout: none, shows: [{element: primary, from: 0}]}
+    - {start: 2000, end: 17000, layout: linear, shows: [{element: ad, candidate: *ad, option: null}]}
+    - {start: 17000, end: 19000, layout: none, shows: [{element: primary, from: 2000}]}
+    beacons:
+    - {at: 2000, fixture: behaviour/fixtures/R1.8/ad.mpd, id: '1', url: 'https://t.example.com/r1-8-1/imp'}
+    - {at: 17000, fixture: behaviour/fixtures/R1.8/ad.mpd, id: '2', url: 'https://t.example.com/r1-8-1/complete'}
