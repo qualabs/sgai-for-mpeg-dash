@@ -3,10 +3,10 @@
 | id   | brief                                                                                     | status  | who   | plan | evidence |
 | ---- | ----------------------------------------------------------------------------------------- | ------- | ----- | ---- | -------- |
 | T-01 | `context/` dice lo que el líder decidió en N-1 a N-12, con las citas y hashes al día       | done | agent | —    | `tasks/T-01/README.md` |
-| T-02 | Cada decisión tiene el test o vector que la cubre, visto fallar                           | pending | agent | —    | —        |
+| T-02 | Cada decisión tiene el test o vector que la cubre, visto fallar                           | in-progress | agent | —    | —        |
 | T-03 | La referencia toma la lectura decidida en cada punto                                       | pending | agent | —    | —        |
 | T-04 | La clase legacy es el dash.js fijado con el lineal de la 6ta                               | done | agent | —    | `tasks/T-04/README.md` |
-| T-05 | Los vectores mal escritos dicen lo que dicta el texto                                     | in-progress | agent | —    | —        |
+| T-05 | Los vectores mal escritos dicen lo que dicta el texto                                     | done | agent | —    | `tasks/T-05/README.md` |
 | T-06 | El formato dice capacidades por clase, la alternativa, los campos SHOULD y la media defectuosa | done | agent | —    | `tasks/T-06/README.md` |
 | T-07 | Los 3 jobs inestables dan el mismo veredicto cargados que solos                           | pending | agent | —    | —        |
 | T-08 | Los casos que tocó la fase y los controles lineales corrieron, con el antes y el después  | pending | agent | —    | —        |
@@ -120,6 +120,9 @@ repo: se citan oraciones.
     imágenes (beacons desde el render de cada aviso, `dismissAfter` desde el
     del primero); la variante de UC-05.
   - N-8 no tiene test (es una nota sin obligación).
+  - De T-05: que la regla S-REF de `check-scenarios.py` valide el `scheme`
+    de una oportunidad contra el fixture (hoy `urn:example:bogus` no da
+    hallazgo), con su test y su negativo.
   - Depende de T-01, y de T-06 para N-4, N-9 y N-10.
 - **Definition of done:** cada test nuevo o cambiado falla contra la
   referencia anterior o contra una mutación que viola la lectura, y pasa con
@@ -187,6 +190,11 @@ repo: se citan oraciones.
   lo que se corrigió; `check-scenarios.py` en 0.
 - **nivel de verificación:** alto. Un vector escrito sobre la conducta de la
   referencia la aprueba por definición.
+- **post-ejecución:** 2026-11-27, la fila de H.7 de la spec (src:4267) dice
+  "5:25 / 65 s" donde H.4-1 da 5:15 / 55 s: va a la lista del v13 (T-10). Tres
+  FAIL más por carga (UC-08 D1/D2 `presentation`, UC-17 D1 `beacons`), que
+  pasan solos: van a T-07. `check-scenarios` no valida el `scheme` de una
+  oportunidad (S-REF): va a T-02.
 
 ## T-06 — Formato por clase y presentación alternativa
 
@@ -223,14 +231,15 @@ repo: se citan oraciones.
 
 ## T-07 — Sin inestables
 
-- **Objective:** R40.3-2 D1, R28.1-1 D1 [no-activation] y UC-12 D1 dan el mismo
-  veredicto con la máquina cargada que solos.
+- **Objective:** R40.3-2 D1, R28.1-1 D1 [no-activation] y UC-12 D1, y los
+  que T-05 encontró (UC-08 D1/D2 `presentation`, UC-17 D1 `beacons`), dan el
+  mismo veredicto con la máquina cargada que solos.
 - **What it must cover:** D-4. Reproducir el FAIL (`--cpu-throttle N`, o carga
   propia bajada por su PID), encontrar dónde entra tiempo de pared en el reloj
   de presentación o en la referencia, y arreglarlo ahí. No se ensancha la
   tolerancia. Sin dependencias.
 - **Definition of done:** con la condición que reproducía el FAIL sobre HEAD,
-  los 3 jobs en PASS 3 de 3; un atraso real de 1 s inyectado sigue dando FAIL;
+  esos jobs en PASS 3 de 3; un atraso real de 1 s inyectado sigue dando FAIL;
   la muestra de regresión igual.
 - **nivel de verificación:** alto. Un reloj que perdona demasiado esconde
   atrasos reales.
@@ -287,8 +296,8 @@ repo: se citan oraciones.
 - **Objective:** la fase cerrada con su REPORT, y `major-build-v13` sabe lo que
   recibe.
 - **What it must cover:** corre cuando las demás están `done` o `abandoned`.
-  Mode D de `create-project`; la lista para el v13 (Y-1 a Y-5 y los tests que
-  esperan su carrier).
+  Mode D de `create-project`; la lista para el v13 (Y-1 a Y-5, los tests que
+  esperan su carrier, y la fila de H.7 que contradice a H.4-1).
 - **Definition of done:** `REPORT.md` con `closed:`, entrada en `LOG.md`,
   validador sin rojos nuevos.
 - **nivel de verificación:** mínimo. Lo lee el líder.

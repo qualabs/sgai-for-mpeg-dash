@@ -2503,3 +2503,7 @@ La clase `legacy` es ahora el dash.js fijado con el esqueleto de la referencia y
 ## 2026-11-27 — 12 T-06: el formato de vectores
 
 Campos y veredictos nuevos, con 35 mutaciones en rojo: `strength: should` y el veredicto `SHOULD_NOT_MET` (contado aparte, no cambia el exit), `element: alternative`, `sends_capabilities` y capacidad de sesión por clase (UC-13 y UC-19 pasan: 24 PASS), media con segmentos reales más largos que los declarados (medida con ffprobe: 2,200 s por segmento declarado de 2 s) y su marca `defective_media`, y un pin faltante sale exit 2. N-10 quedó en su lectura angosta (sólo el alternativo que no es List MPD); la amplia se consulta al líder.
+
+## 2026-11-27 — 12 T-05: vectores mal escritos
+
+UC-08 `mid` del overlay restaurado en 75 000 (de H.4-1 y UC-08), los clicks del ClickThrough de UC-11 como `clicks`/`destinations` (de K.3-1 y K.5), y el `scheme` en las oportunidades de UC-07, 08, 11 y 17 (los 29 NOT_VERIFIABLE pasan a PASS). Cada fix visto fallar al deshacerlo. Encontró una fila de H.7 que contradice a H.4-1 (para el v13) y tres FAIL más por carga (para T-07).
