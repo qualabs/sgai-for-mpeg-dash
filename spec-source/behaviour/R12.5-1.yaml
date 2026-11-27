@@ -3,17 +3,14 @@
 # document holds five image candidates of 4 s, one per token, presented in
 # sequence; the geometry is sampled in the middle of each.
 #
-# Geometry, from R12.5's table, read as AREA of the frame with the aspect
-# ratio kept [inferred: the criterion says "the upper-left 60% of the frame"
-# and "the centre-left 25% of the frame" without saying area or side]:
-#   - an L-shape's primary content is 60% of the frame's area: each side
-#     sqrt(0.60) = 77.46% of the viewport's, anchored at the named corner;
-#   - a double box's boxes are 25% of the area each: 50% x 50%, side by side,
-#     vertically centred (y 25%), which is the only placement of two such
-#     boxes that is "centre-left" and "centre-right" in a 16:9 frame.
-# The side reading (60% x 60%, 25% x 25%) would leave the double box's
-# horizontal placement undetermined; the area reading determines every
-# rectangle. The viewport is assumed 16:9, as the content.
+# Geometry: the rectangles of R12.5's table (x, y, width, height in percent
+# of the video viewport, origin top-left):
+#   - squeezeback-l-shape-upper-left: primary 0, 0, 77.46, 77.46;
+#   - squeezeback-l-shape-upper-right: primary 22.54, 0, 77.46, 77.46;
+#   - squeezeback-double-box(-background): primary 0, 25, 50, 50 and the ad
+#     50, 25, 50, 50 ("over an advertiser-branded background" for the
+#     -background token, whose ad layer is therefore the whole frame).
+# The viewport is assumed 16:9, as the content.
 # `squeezeback-frame` is not tested: the extension schema has no such token
 # (sgai-extension.xsd LayoutTokenType), so no fixture can carry it.
 format: sgai-scenario/1
@@ -59,20 +56,20 @@ outcomes:
     presentation:
       - {start: 0, end: 2000, layout: none, shows: [{element: primary, from: 0}]}
       - {start: 2000, end: 6000, layout: overlay, shows: [{element: primary, from: 2000}, {element: ad, candidate: *c1, option: {index: 1}}]}
-      - {start: 6000, end: 10000, layout: squeezeback-l-shape-upper-left, shows: [{element: primary, from: 6000, region: upper-left 60%}, {element: ad, candidate: *c2, option: {index: 1}, region: "full frame, underneath"}]}
-      - {start: 10000, end: 14000, layout: squeezeback-l-shape-upper-right, shows: [{element: primary, from: 10000, region: upper-right 60%}, {element: ad, candidate: *c3, option: {index: 1}, region: "full frame, underneath"}]}
-      - {start: 14000, end: 18000, layout: squeezeback-double-box, shows: [{element: primary, from: 14000, region: centre-left 25%}, {element: ad, candidate: *c4, option: {index: 1}, region: centre-right 25%}], note: the uncovered bands black}
-      - {start: 18000, end: 22000, layout: squeezeback-double-box-background, shows: [{element: background}, {element: primary, from: 18000, region: centre-left 25%}, {element: ad, candidate: *c5, option: {index: 1}, region: centre-right 25%}], note: the background image in the uncovered bands}
+      - {start: 6000, end: 10000, layout: squeezeback-l-shape-upper-left, shows: [{element: primary, from: 6000, region: "0, 0, 77.46, 77.46"}, {element: ad, candidate: *c2, option: {index: 1}, region: "full frame, underneath"}]}
+      - {start: 10000, end: 14000, layout: squeezeback-l-shape-upper-right, shows: [{element: primary, from: 10000, region: "22.54, 0, 77.46, 77.46"}, {element: ad, candidate: *c3, option: {index: 1}, region: "full frame, underneath"}]}
+      - {start: 14000, end: 18000, layout: squeezeback-double-box, shows: [{element: primary, from: 14000, region: "0, 25, 50, 50"}, {element: ad, candidate: *c4, option: {index: 1}, region: "50, 25, 50, 50"}], note: the uncovered bands black}
+      - {start: 18000, end: 22000, layout: squeezeback-double-box-background, shows: [{element: background}, {element: primary, from: 18000, region: "0, 25, 50, 50"}, {element: ad, candidate: *c5, option: {index: 1}, region: "50, 25, 50, 50"}], note: the background image in the uncovered bands}
       - {start: 22000, end: 24000, layout: none, shows: [{element: primary, from: 22000}]}
     beacons: []
     geometry:
       # overlay: the primary content is not transformed.
       - {at: 4000, tolerance: 1, primary: {x: 0, y: 0, width: 100, height: 100}}
-      # L-shape upper-left: primary in the upper-left 60%, the creative the whole frame (R27.1).
+      # L-shape upper-left: primary 0, 0, 77.46, 77.46 (R12.5), the creative the whole frame (R27.1).
       - {at: 8000, tolerance: 1, primary: {x: 0, y: 0, width: 77.46, height: 77.46}, ad: {x: 0, y: 0, width: 100, height: 100}}
       # L-shape upper-right.
       - {at: 12000, tolerance: 1, primary: {x: 22.54, y: 0, width: 77.46, height: 77.46}, ad: {x: 0, y: 0, width: 100, height: 100}}
-      # Double box: primary centre-left 25%, ad centre-right 25%.
+      # Double box: primary 0, 25, 50, 50, ad 50, 25, 50, 50 (R12.5).
       - {at: 16000, tolerance: 1, primary: {x: 0, y: 25, width: 50, height: 50}, ad: {x: 50, y: 25, width: 50, height: 50}}
       # Double box with background: the ad layer's bounding box includes the
       # background, which fills the bands (R26.1), so it is the whole frame.

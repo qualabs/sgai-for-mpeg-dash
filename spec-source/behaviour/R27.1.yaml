@@ -5,8 +5,9 @@
 # scaled into the region its `@layout` token denotes (R12.5)." One overlay
 # window 2 s to 6 s; one 4 s HTML L-shape with the programme upper-right.
 #
-# Geometry as in R12.5-1: the programme 60% of the frame's area, so
-# 77.46% x 77.46% at the upper-right corner [inferred, see R12.5-1].
+# Geometry: the programme in the rectangle R12.5's table gives
+# squeezeback-l-shape-upper-right, 22.54, 0, 77.46, 77.46 (percent of the
+# viewport), the creative the whole frame.
 # `squeezeback-frame`, which R27.1 also names, has no token in the extension
 # schema and is not tested.
 format: sgai-scenario/1
@@ -35,7 +36,7 @@ outcomes:
     summary: >-
       Decides R27.1's composition: from 2 s to 6 s exactly two elements, the
       HTML creative over the whole frame underneath and the programme shrunk
-      into the upper-right 60% on top of it; no background element.
+      into 22.54, 0, 77.46, 77.46 on top of it; no background element.
     requests:
       - at: {from: 0, to: 2000}
         url: https://aps.example.com/beh/r27-1/overlay
@@ -47,7 +48,7 @@ outcomes:
           - {candidate: &a {fixture: behaviour/fixtures/R27.1/overlay.xml, index: 1}, option: {index: 1}, layout: squeezeback-l-shape-upper-right}
     presentation:
       - {start: 0, end: 2000, layout: none, shows: [{element: primary, from: 0}]}
-      - {start: 2000, end: 6000, layout: squeezeback-l-shape-upper-right, shows: [{element: ad, candidate: *a, option: {index: 1}, region: "full frame, underneath"}, {element: primary, from: 2000, region: "upper-right 60%, on top"}]}
+      - {start: 2000, end: 6000, layout: squeezeback-l-shape-upper-right, shows: [{element: ad, candidate: *a, option: {index: 1}, region: "full frame, underneath"}, {element: primary, from: 2000, region: "22.54, 0, 77.46, 77.46, on top"}]}
       - {start: 6000, end: 8000, layout: none, shows: [{element: primary, from: 6000}]}
     beacons: []
     geometry:
