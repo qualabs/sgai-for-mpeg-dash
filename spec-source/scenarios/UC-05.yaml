@@ -7,10 +7,14 @@
 # @id in E.4: they are named by document order.
 # Not written: E.3's expired document (a pause at 40 min) and E.10's live
 # variant, which needs another entry MPD; neither a variant's `observe_until`
-# nor its `entry` can differ from the main run's.
+# nor its `entry` can differ from the main run's. Nor the `repeat` variant
+# (one 30 s image, R16.3, R32.1): it needs another resolution document at the
+# window's URL, and a variant cannot change what the APS serves (`fixtures`
+# and `aps` are the vector's). behaviour/R16.3-2.yaml runs it with the
+# variant's numbers.
 format: sgai-scenario/1
 uc: UC-05
-uc_sha256: f27ddb38b4d60e39438f32201640a667a054947c889dafb79e9eb75b26ca7505
+uc_sha256: 212a14dcaf6d1196a270af7e176600f76ed87afb499f3f70e64419c9765cf25e
 timescale: 1000
 tolerance: 250
 play_from: 0
