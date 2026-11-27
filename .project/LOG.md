@@ -2487,3 +2487,7 @@ REPORT escrito. `context/` y `dist/` no se tocaron.
 ## 2026-11-27 — Fase 12 `reference-player-fixes`: diseñada, decidida y arrancada
 
 El líder del proyecto pidió el 2026-11-26 una fase de fixes con lo aprendido en la 11, antes del v13, y decidió de a una las doce cuestiones de norma (N-1 a N-12, en `DESIGN.md`), con dos criterios que valen para toda la fase: donde DASH tiene un mecanismo nativo se usa en lugar de re-describirlo, y la fase no abre nada con el WG. Hallazgo del diseño: la v12.6 está 126 commits de `context/` atrás (anchor `924afcb`), así que cinco hallazgos del REPORT de la 11 ya estaban decididos y los absorbe el v13 (Y-1 a Y-5). Aprobó el plan el 2026-11-27 (*"Si vamos por A. Tenés mi ok para iniciar"*), con la medición del cierre acotada a los casos que la fase toca más controles lineales (D-7). Diez tasks; la fase arranca como 12.
+
+## 2026-11-27 — 12 T-09: la guía IAB, de la v2.0 final fijada a un commit
+
+ADR 0088–0106 escritas (una por decisión del diseño). T-09: `context/` cita la v2.0 (`1c3cfa6`, por línea), el paso 5 lee el commit fijado y se salta por hash (`step-inputs.py`, test nuevo), el mirror regenerado sin cambiar lo que exige `context/`, nota fechada en ADR 0001, 0002 y 0004. Verificado: el grep del borrador vacío (antes visto encontrar), gates de `context/` idénticos antes y después. Quedan para T-01 la cita por línea de R12.4 (exige re-fijar su regla) y la entrada del glosario con formatos que la v2.0 no tiene. Signaling y `pos` de AdCOM: nuestro texto no los toca.

@@ -5,12 +5,12 @@
 | T-01 | `context/` dice lo que el líder decidió en N-1 a N-12, con las citas y hashes al día       | pending | agent | —    | —        |
 | T-02 | Cada decisión tiene el test o vector que la cubre, visto fallar                           | pending | agent | —    | —        |
 | T-03 | La referencia toma la lectura decidida en cada punto                                       | pending | agent | —    | —        |
-| T-04 | La clase legacy es el dash.js fijado con el lineal de la 6ta                               | pending | agent | —    | —        |
+| T-04 | La clase legacy es el dash.js fijado con el lineal de la 6ta                               | in-progress | agent | —    | —        |
 | T-05 | Los vectores mal escritos dicen lo que dicta el texto                                     | pending | agent | —    | —        |
 | T-06 | El formato dice capacidades por clase, la alternativa, los campos SHOULD y la media defectuosa | pending | agent | —    | —        |
 | T-07 | Los 3 jobs inestables dan el mismo veredicto cargados que solos                           | pending | agent | —    | —        |
 | T-08 | Los casos que tocó la fase y los controles lineales corrieron, con el antes y el después  | pending | agent | —    | —        |
-| T-09 | El proyecto lee la guía IAB de la v2.0 final, fijada a un commit                          | pending | agent | —    | —        |
+| T-09 | El proyecto lee la guía IAB de la v2.0 final, fijada a un commit                          | done | agent | —    | `tasks/T-09/README.md` |
 | T-10 | Cierre: REPORT.md (Mode D), LOG y validador                                               | pending | agent | —    | —        |
 
 Lo común a todas: las decisiones están en `PHASE.md`, en `DESIGN.md` (N-1 a
@@ -51,6 +51,10 @@ repo: se citan oraciones.
     cobertura (N-4); la variante `repeat` con imagen de UC-05 (N-12); las
     referencias a R13.7 en UC-06, UC-21 y UC-22 (N-3).
   - `context/06`: las referencias a R13.7 (:326, :354).
+  - De T-09: la cita por línea de la v2.0 en R12.4 (03:817), re-fijando su
+    regla en `bin/conformance/spec/pins.json` en el mismo pase; y la entrada
+    "IAB CTV Ad Standard" de `context/99-glossary.md:129` ("flexible-ratio
+    formats (8:1, 6:1, 1:4)"), que no está en la v2.0.
   - Fuera de `context/`: una nota fechada al pie de las ADR 0023 y 0025
     (R13.7); en `roadmap/major-build-v13`, el texto decidido de §3.1 y PLY-65
     (N-12), y que ya no espera el carrier de R13.7.
