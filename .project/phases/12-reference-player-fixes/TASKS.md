@@ -2,7 +2,7 @@
 
 | id   | brief                                                                                     | status  | who   | plan | evidence |
 | ---- | ----------------------------------------------------------------------------------------- | ------- | ----- | ---- | -------- |
-| T-01 | `context/` dice lo que el líder decidió en N-1 a N-12, con las citas y hashes al día       | pending | agent | —    | —        |
+| T-01 | `context/` dice lo que el líder decidió en N-1 a N-12, con las citas y hashes al día       | in-progress | agent | —    | —        |
 | T-02 | Cada decisión tiene el test o vector que la cubre, visto fallar                           | pending | agent | —    | —        |
 | T-03 | La referencia toma la lectura decidida en cada punto                                       | pending | agent | —    | —        |
 | T-04 | La clase legacy es el dash.js fijado con el lineal de la 6ta                               | in-progress | agent | —    | —        |
