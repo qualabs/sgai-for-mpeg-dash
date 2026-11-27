@@ -155,3 +155,5 @@ edition is published, not the draft of this edition.
   and the canonical name-to-identifier mapping the enumeration follows.
 - IAB CTV *Ad Format Guidelines for Digital Video and CTV*:
   <https://docs.google.com/document/d/17JXFhHWWX1SVD3s2vMTMO-bvvj9XXK5e>
+
+> **Nota 2026-11-27** (fase 12, T-09, D-6): la fuente pasó del Google Doc (borrador) a la guía v2.0 final (2026-07-22), `v2.0.md` fijado al commit `1c3cfa68c11d`: https://github.com/InteractiveAdvertisingBureau/Ad-Format-Guidelines-for-Digital-Video-CTV/blob/1c3cfa68c11db238de1ca91691a6d713c8b54a93/v2.0.md. El portfolio de la v2.0 tiene las mismas siete entradas (líneas 58-70) y las mismas ubicaciones de Overlay y Squeezeback (líneas 121, 136), así que el subconjunto enumerado y la exclusión siguen valiendo.

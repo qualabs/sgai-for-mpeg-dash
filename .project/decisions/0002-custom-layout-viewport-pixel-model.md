@@ -132,3 +132,5 @@ the base layouts and their IAB posture untouched.
   type only.
 
 > **Nota 2026-10-18** (pasada de structure 3): nunca se adoptó: la fase 03 se abandonó y la reemplazó el requisito R39 (LOG del 2026-09-25), no otra ADR; por eso no tiene superseded_by.
+
+> **Nota 2026-11-27** (fase 12, T-09, D-6): las referencias a la guía de IAB de esta ADR se leen hoy de la v2.0 final (2026-07-22), `v2.0.md` fijado al commit `1c3cfa68c11d`: https://github.com/InteractiveAdvertisingBureau/Ad-Format-Guidelines-for-Digital-Video-CTV/blob/1c3cfa68c11db238de1ca91691a6d713c8b54a93/v2.0.md. No cambia nada de lo de arriba.

@@ -149,3 +149,5 @@ The issue's other open questions are dispositioned as follows:
 - `../../context/03-requirements.md` — R12 (IAB ownership), R10
   (no parallel layout system), R9.2 / R9.3 (minimise net new
   constructs).
+
+> **Nota 2026-11-27** (fase 12, T-09, D-6): la fuente pasó del Google Doc (borrador) a la guía v2.0 final (2026-07-22), `v2.0.md` fijado al commit `1c3cfa68c11d`: https://github.com/InteractiveAdvertisingBureau/Ad-Format-Guidelines-for-Digital-Video-CTV/blob/1c3cfa68c11db238de1ca91691a6d713c8b54a93/v2.0.md. Las cotas de la tabla siguen iguales en la v2.0 (líneas 121 y 136). La decisión sigue valiendo; deja de valer sólo la consecuencia "live link, not snapshotted … the spec follows automatically": la referencia está fijada a un commit, y seguir una revisión de IAB es mover ese commit a propósito.

@@ -84,9 +84,12 @@ personal info — see `knowledge/output-policy.md`):
 - **MPEG-DASH 6th edition** (ISO/IEC 23009-1) — base on which this
   proposal extends. `InsertPresentation`, `ReplacePresentation`,
   `ListMPD`.
-- **IAB CTV Ad Standard** — flexible-ratio formats (8:1, 6:1, 1:4,
-  etc.) that this proposal references instead of redefining its
-  own layout system. R10 aligns explicitly with it.
+- **IAB Tech Lab, *Ad Format Guidelines for Digital Video and CTV*
+  v2.0** (final, 2026-07-22) — the ad types and placements R12
+  selects from, and the spatial bounds R12.4 inherits, instead of a
+  layout system of this proposal's own (R10). Read from `v2.0.md` of
+  `InteractiveAdvertisingBureau/Ad-Format-Guidelines-for-Digital-Video-CTV`
+  pinned to commit `1c3cfa68c11d` and cited by line (phase 12, D-6).
 - **SCTE-35** (ANSI/SCTE digital program insertion cueing) —
   markers consumed by the prototype via Morpheus, converted into
   DASH dynamic events.
