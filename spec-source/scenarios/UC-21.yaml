@@ -8,14 +8,13 @@
 # nothing beyond its cap") can be written: an overlay window has no
 # once-per-session declaration (@executeOnce is on the pause window only) and
 # no declaration that a late execution starts with an offset. Both are
-# recorded under missing_carrier, with no variant. The slot-start beacon
-# (R13.7) has no carrier either: the beacons below are the candidates' own.
+# recorded under missing_carrier, with no variant.
 #
 # Every entry of the playhead into the window is a new execution (R34.6), so
 # a run that enters twice has two `selection` entries for the same opportunity.
 format: sgai-scenario/1
 uc: UC-21
-uc_sha256: 72480a0c439e2b4cc76556f9e5be423ca8f0442433040d974436197245cfd235
+uc_sha256: 35f411e208af0a96e83bfb387bf6c9a4bf774ee00108454f92f549b6ee81ecb2
 timescale: 1000
 tolerance: 250
 # Playback starts at 09:50.
@@ -202,13 +201,6 @@ variants:
       D4: *dismissed
 
 missing_carrier:
-  - requirement: R13.7
-    element: >-
-      UC-21: "the resolution document carries a slot-start and a slot-end
-      beacon". The slot-start beacon fires again in each execution, and in a
-      late execution when A begins. No carrier: the beacons above are the
-      candidates' own.
-    classes: [D1, D3, D4]
   - requirement: R34.1
     element: >-
       UC-21 "Publisher intent" 2: the window declared once-per-session. After
@@ -221,8 +213,7 @@ missing_carrier:
     element: >-
       UC-21 "Publisher intent" 3: the window declares that a late execution
       starts with an offset; the seek to 10:15 then presents B from its 5th
-      second, A not at all, and C until 10:30, with the slot-start beacon when
-      B begins. No overlay-window declaration carries it, so no variant is
+      second, A not at all, and C until 10:30. No overlay-window declaration carries it, so no variant is
       written.
     classes: [D1, D3, D4]
 

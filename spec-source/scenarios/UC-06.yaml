@@ -8,7 +8,7 @@
 # with the same actions, so it cannot be a variant of this vector.
 format: sgai-scenario/1
 uc: UC-06
-uc_sha256: f0d573d224babcc7cd0e4c7dd65959490d446453d9260a8c0bb3e6d2f16834b4
+uc_sha256: c66a661f3cb3e5238d2dbfbacb4c578d6b0d34f4ddcf4797385be85571ab90ad
 timescale: 1000
 tolerance: 250
 play_from: 1160000
@@ -93,14 +93,7 @@ outcomes:
   D4: *pod
   D5: *pod
 
-missing_carrier:
-  - requirement: R13.7
-    element: >-
-      UC-06 "Slot beacons": the resolution document carries a slot-start
-      beacon, fired once when the first rendered ad begins, and a slot-end
-      beacon, fired once when the break ends (after the last ad or at the
-      cap). F.3 carries neither.
-    classes: [D1, D2, D3, D4, D5]
+missing_carrier: []
 
 disagreements:
   - context: >-
