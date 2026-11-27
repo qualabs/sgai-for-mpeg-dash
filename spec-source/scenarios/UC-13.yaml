@@ -42,11 +42,14 @@ player_capabilities:
   D3: {sgai-video-decoders: 1, sgai-image-over-video: 1, sgai-html-over-video: 1, sgai-custom-layout: 0, sgai-ad-audio: 0}
   D4: {sgai-video-decoders: 1, sgai-image-over-video: 1, sgai-html-over-video: 0, sgai-custom-layout: 0, sgai-ad-audio: 0}
   D5: {sgai-video-decoders: 1, sgai-image-over-video: 0, sgai-html-over-video: 0, sgai-custom-layout: 0, sgai-ad-audio: 0}
-# The union of what the classes send (M.3). The classes do NOT send the same
-# names, which schema.json's description assumes: D3 omits the HTML axis
-# (R29.3) and D4 sends none (R29.2). Each request's `query` says what that
-# class sends.
-sends_capabilities: [sgai-video-decoders, sgai-image-over-video, sgai-html-over-video]
+# What each class sends (M.3): D3 omits the HTML axis (R29.3) and D4 sends
+# none (R29.2). Each request's `query` says the same.
+sends_capabilities:
+  D1: [sgai-video-decoders, sgai-image-over-video, sgai-html-over-video]
+  D2: [sgai-video-decoders, sgai-image-over-video, sgai-html-over-video]
+  D3: [sgai-video-decoders, sgai-image-over-video]
+  D4: []
+  D5: [sgai-video-decoders, sgai-image-over-video, sgai-html-over-video]
 actions: []
 
 outcomes:

@@ -6,10 +6,8 @@
 #
 # The device is a D1 by its datasheet, so `player_capabilities.D1` is R3.1's
 # D1 row. In this session, with protected content, it has one decoder with
-# image and HTML surfaces, and that is what it declares on the request (R29.10):
-# sgai-video-decoders=1. The vector cannot carry a session capability that
-# differs from the class's row except in what the request sends, so the
-# request is where it shows. The same device with unprotected content walks
+# image and HTML surfaces (`session`), and that is what it declares on the
+# request (R29.10), sgai-video-decoders=1, and walks the options with. The same device with unprotected content walks
 # the options as D1 and renders option 1: that is UC-09's D1 outcome, on
 # I.2-1; a variant here cannot change the entry MPD, so it is not repeated.
 format: sgai-scenario/1
@@ -29,7 +27,8 @@ fixtures:
   - path: examples/annex-i/I.3-2.xml
     url: https://aps.example.com/nl/overlay?s=11&e=4&w=1
 player_capabilities:
-  D1: {sgai-video-decoders: 2, sgai-image-over-video: 1, sgai-html-over-video: 1, sgai-custom-layout: 0, sgai-ad-audio: 0}
+  D1: {sgai-video-decoders: 2, sgai-image-over-video: 1, sgai-html-over-video: 1, sgai-custom-layout: 0, sgai-ad-audio: 0,
+       session: {sgai-video-decoders: 1}}
 sends_capabilities: [sgai-video-decoders, sgai-image-over-video, sgai-html-over-video]
 actions: []
 
