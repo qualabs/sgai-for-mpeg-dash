@@ -9,8 +9,7 @@
     <svta:Tracking schemeIdUri="urn:mpeg:dash:event:callback:2015" value="1"
                    timescale="1000">
       <Event presentationTime="0" id="1">https://t.example.com/r6-5-1/c1-imp</Event>
-      <Event presentationTime="1000" id="3">https://t.example.com/r6-5-1/c1-same-url</Event>
-      <Event presentationTime="1000" id="4">https://t.example.com/r6-5-1/c1-same-url</Event>
+      <Event presentationTime="1000" id="3">https://t.example.com/r6-5-1/c1-at-1s</Event>
       <Event presentationTime="2000" id="2">https://t.example.com/r6-5-1/c1-mid</Event>
       <Event presentationTime="3000" id="2">https://t.example.com/r6-5-1/c1-mid-again</Event>
     </svta:Tracking>

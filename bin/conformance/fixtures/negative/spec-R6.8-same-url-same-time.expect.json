@@ -1,0 +1,6 @@
+{
+ "rule": "R6.8",
+ "xpath_contains": "Event",
+ "derived_from": "dist/sgai-spec.md xml#58 (line 6060)",
+ "change": "a second callback event with another @id, the same URL and the same presentation time in the same candidate"
+}

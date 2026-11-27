@@ -226,8 +226,8 @@ add(rule("R6.1", nv=TEXT))
 add(rule("R6.3", nv=TEXT))
 add(rule("R6.5", nv="any assignment of @id is legal; its scope decides which beacons fire once, which is level 3"))
 add(rule("R6.7", nv=TEXT))
-add(rule("R6.8", nv="decidable on a resolution document (two callback events of one candidate with the same URL at the same "
-                    "presentation time), but no check is written for it yet, nor the negative fixture a check needs"))
+add(rule("R6.8", RES + ("list-mpd",), C.no_duplicate_beacon,
+         notes="within a candidate, no two callback events with the same URL at the same presentation time"))
 add(player("R6.4"))
 add(rule("R13.1a", RES, C.tracking_is_callback))
 add(rule("R13.1b", nv="that times are relative to the hosting candidate and that each beacon fires then is level 3"))

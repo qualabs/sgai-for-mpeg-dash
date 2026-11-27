@@ -484,6 +484,48 @@ def tracking_is_callback(rule, ctx, b):
     return verdict(rule, b.ref, fails, len(ts), "tracking carriers")
 
 
+def _callback_time(stream, event):
+    """An Event's presentation time in seconds, on the timeline of the
+    candidate it is in: (@presentationTime - stream@presentationTimeOffset)
+    / stream@timescale. None when the numbers do not parse (level 1's)."""
+    try:
+        ts = Decimal(stream.get("timescale") or "1")
+        return (Decimal(event.get("presentationTime") or "0") - Decimal(stream.get("presentationTimeOffset") or "0")) / ts
+    except InvalidOperation:
+        return None
+
+
+def no_duplicate_beacon(rule, ctx, b):
+    """R6.8: within a candidate (an Ad of a non-linear resolution document, a
+    Period of a List MPD), no two callback events with the same URL at the
+    same presentation time. The URL is the Event's text, else its deprecated
+    @messageData; the time is compared on the candidate's timeline, so two
+    carriers with different timescales are compared as one."""
+    if b.kind == "overlay-list" and (nv := V.need(rule, ctx, b.ref, V.TRACKING)):
+        return nv
+    root, fails, checked = parse(b.text), [], 0
+    cands = list(root.iter(q(V.AD))) if b.kind == "overlay-list" else [
+        p for p in root.findall(q("Period", V.DASH))]
+    stream_tags = {q(V.TRACKING), q("EventStream", V.DASH)}
+    for cand in cands:
+        seen = {}
+        for stream in cand.iter(*stream_tags):
+            if stream.get("schemeIdUri") != V.CALLBACK:
+                continue
+            for ev in stream.findall(q("Event", V.DASH)):
+                url = (ev.text or "").strip() or (ev.get("messageData") or "").strip()
+                t = _callback_time(stream, ev)
+                if not url or t is None:
+                    continue
+                checked += 1
+                if (url, t) in seen:
+                    fails.append((ev, f"a second beacon to {url} at {t.normalize()} s of the candidate "
+                                      f"(the first is {readable_path(seen[(url, t)])})"))
+                else:
+                    seen[(url, t)] = ev
+    return verdict(rule, b.ref, fails, checked, "callback events")
+
+
 def clickthrough_placement(rule, ctx, b):
     """R28.1: the ClickThrough of a candidate is carried in the carrier the
     specification defines: one per candidate, on the candidate."""
