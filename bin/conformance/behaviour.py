@@ -289,8 +289,9 @@ def player_live_delay(root) -> float:
     5.3.0's PlaybackController.computeAndSetLiveDelay, in its order. A
     @suggestedPresentationDelay over 0; else 4 x the segment duration (the
     longest SegmentTemplate@duration or S@d); else 4 x @minBufferTime; 0 when
-    the MPD gives none of them. Both classes run dash.js (the reference on
-    it, `legacy` as is), so this is what decides where they join."""
+    the MPD gives none of them. Every class runs dash.js (the reference on
+    it, `legacy` with its linear family alone), so this is what decides
+    where they join."""
     spd = players._dur(root.get("suggestedPresentationDelay"))
     if spd > 0:
         return spd

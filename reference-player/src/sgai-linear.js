@@ -6,7 +6,10 @@
 // events (§5.10.4.5) of the alternative MPDs, and the click on a candidate:
 // the <svta:ClickThrough> of a List MPD's Period (spec §4.7.5, the only
 // place a linear candidate carries one), armed on its <video> (sgai-click.js;
-// R28.1, R28.2). Out: SCTE-35, MPD chaining, xlink, @noJump, event updates
+// R28.1, R28.2), which is this file's only `svta` construct and is ignored
+// when `ref.legacy` (the legacy Player, sgai-reference.js: this family alone,
+// the 6th edition's linear without the extension). Out: SCTE-35, MPD
+// chaining, xlink, @noJump, event updates
 // (@status="update" is not re-dispatched by dash.js 5.3.0, T-01).
 //
 // Shape (ADR 0075, measured in T-01): the primary MediaPlayer dispatches the
@@ -303,6 +306,9 @@
   }
 
   class SgaiLinear {
+    // The 6th edition's linear family: the legacy Player constructs it.
+    static sixthEdition = true;
+
     constructor(ref) {
       this.ref = ref;
       this.main = ref.video;
@@ -322,6 +328,10 @@
       this.main.style.visibility = 'hidden';
       ref.linear = this;
     }
+
+    // The <svta:ClickThrough> of a List MPD's Period, or null; a legacy
+    // Player does not read the extension (UC-11: the click is inert).
+    clickOf(period, docUrl) { return this.ref.legacy ? null : SgaiClick.parse(period, docUrl); }
 
     get active() { return !!this.alt; }
 
@@ -504,7 +514,7 @@
               id: p.getAttribute('id'), doc: E.uri,
               importedUri: new URL(imp.textContent.trim(), listBase).href,
               ert: num(imp.getAttribute('earliestResolutionTimeOffset'), 60),
-              duration, click: SgaiClick.parse(p, E.uri),
+              duration, click: this.clickOf(p, E.uri),
             }));
           }
           // Before the alternative plays, its first Linked Period with media

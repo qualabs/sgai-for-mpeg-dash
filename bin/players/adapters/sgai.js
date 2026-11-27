@@ -1,7 +1,11 @@
 // Adapter `sgai` (ADR 0081): dash.js, pinned and unmodified, plus the
 // reference module (reference-player/src/). With `mode: 'legacy'` it is the
-// same dash.js file without the module (ADR 0075): the legacy Player of the
-// vectors' `legacy` outcomes.
+// legacy Player of the vectors' `legacy` outcomes (phase 12, D-1): a Player of
+// the 6th edition that does not implement this specification
+// (context/99-glossary.md), i.e. the same dash.js file (ADR 0075) and the
+// module's skeleton with its linear family alone, every `svta` construct
+// ignored (`legacy: true`, sgai-reference.js). Level 3a (run.mjs, the
+// `dashjs` and `shaka` adapters) is not this: it runs the Players alone.
 //
 // Besides what every adapter exposes (name, version, load, inspect), it
 // records what is on screen, by reading the page and not by asking the module:
@@ -234,25 +238,22 @@
       watchPrimary(video);
       timer = setInterval(() => sample(null), SAMPLE_MS);
       const startTime = cfg.startTime === null || cfg.startTime === undefined ? NaN : cfg.startTime;
-      if (cfg.mode === 'legacy') {
-        player = dashjs.MediaPlayer().create();
-        player.updateSettings({ debug: { logLevel: dashjs.Debug.LOG_LEVEL_NONE } });
-        player.on(dashjs.MediaPlayer.events.ERROR, (e) => {
-          log('dashjs:error', JSON.stringify((e && e.error) || e).slice(0, 300));
-          harnessLog.error('dashjs', 'error', true);
-        });
-        player.initialize(video, url, true, startTime);
-        log('legacy:initialize', { url, startTime });
-        return;
-      }
-      const profile = window.SGAI_PROFILES.profileFor(cfg.klass, cfg.capabilities);
+      const legacy = cfg.mode === 'legacy';
+      // A legacy Player has no device class of this specification and
+      // discloses no capability.
+      const profile = legacy ? { klass: 'legacy', capabilities: null, problems: [] }
+        : window.SGAI_PROFILES.profileFor(cfg.klass, cfg.capabilities);
       // The capability parameters this session discloses on a resolution
       // request (the vector's `sends_capabilities`), read by the module from
       // its profile.
-      profile.sendsCapabilities = (cfg.sendsCapabilities || []).slice();
-      ref = new window.SgaiReference({ container, video, profile, log });
+      profile.sendsCapabilities = legacy ? [] : (cfg.sendsCapabilities || []).slice();
+      ref = new window.SgaiReference({ container, video, profile, log, legacy });
       ref.start(url, startTime);
       player = ref.player;
+      if (legacy) {
+        player.on(dashjs.MediaPlayer.events.ERROR, () => harnessLog.error('dashjs', 'error', true));
+        log('legacy:initialize', { url, startTime });
+      }
     },
 
     sessionStart() { return t0; },
@@ -275,15 +276,6 @@
       sample('action:' + action.do);
       if (action.do === 'pause') viewerPaused = true;
       if (action.do === 'resume') viewerPaused = false;
-      if (cfg.mode === 'legacy') {
-        switch (action.do) {
-          case 'pause': player.pause(); return { done: 'primary paused' };
-          case 'resume': player.play(); return { done: 'primary resumed' };
-          case 'seek': player.seek(action.to); return { done: `primary sought to ${action.to} s` };
-          case 'rate': player.setPlaybackRate(action.rate); return { done: `primary rate ${action.rate}` };
-          default: return { done: null, reason: `a legacy Player has nothing that takes '${action.do}'` };
-        }
-      }
       return ref.act(action);
     },
 

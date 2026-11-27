@@ -55,6 +55,15 @@
 // per layout token, and keeps the viewport's `data-sgai-layout`.
 // `SgaiClick` (sgai-click.js, not a family either) is the click on a
 // candidate, which both families arm on the surfaces they show.
+//
+// LEGACY. Constructed with `legacy: true`, this is the legacy Player of the
+// vectors' `legacy` outcomes (context/99-glossary.md: a Player conforming to
+// MPEG-DASH 6th edition that does not implement this specification): the same
+// dash.js and skeleton, with only the families that declare
+// `static sixthEdition = true` (the linear family) and no compositor, and
+// `ref.legacy` tells a family to ignore every `svta` construct (phase 12,
+// D-1). The family files are still loaded, as above; a family not constructed
+// has no behaviour.
 (function (global) {
   const FAMILY_FILES = ['sgai-compositor.js', 'sgai-click.js', 'sgai-linear.js', 'sgai-nonlinear.js'];
   const base = (document.currentScript && document.currentScript.src) || location.href;
@@ -72,7 +81,9 @@
     // profile: SGAI_PROFILES.profileFor(...), plus `sendsCapabilities` (the
     // capability parameters this session discloses on a resolution request,
     // §5.8.2; none when absent); log: (type, data) => void.
-    constructor({ container, video, profile, log }) {
+    // legacy: the legacy Player (LEGACY above).
+    constructor({ container, video, profile, log, legacy = false }) {
+      this.legacy = !!legacy;
       this.container = container;
       this.video = video;
       this.profile = profile;
@@ -103,8 +114,10 @@
     }
 
     _start(player, url, startTime) {
-      this.compositor = global.SgaiCompositor ? new global.SgaiCompositor(this) : null;
-      this.families = (global.SGAI_FAMILIES || []).map((F) => new F(this));
+      this.compositor = global.SgaiCompositor && !this.legacy ? new global.SgaiCompositor(this) : null;
+      this.families = (global.SGAI_FAMILIES || []).filter((F) => !this.legacy || F.sixthEdition === true)
+        .map((F) => new F(this));
+      this.log('families', { legacy: this.legacy, families: this.families.map((f) => f.constructor.name) });
       player.updateSettings({ debug: { logLevel: dashjs.Debug.LOG_LEVEL_NONE } });
       // No request leaves for dash.js's default UTC source; the device clock
       // is the clock the test content is served on.
