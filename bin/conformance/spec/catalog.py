@@ -162,7 +162,7 @@ add(rule("R36.1a", SPEC, C.earliest_carrier, notes="the spec lets both window fa
 add(rule("R36.1b", nv="the offset is optional with the base default, typed by the schema (level 1); when a Player requests is level 3"))
 add(rule("R36.4", RES, C.valid_for, notes="a usable lifetime is never negative; absence is legal"))
 add(rule("R36.7", nv=TEXT))
-add(player("R36.5"))
+add(player("R36.5")); add(player("R36.8"))
 add(rule("R37.3", nv=TEXT))
 add(player("R37.1")); add(player("R37.2"))
 add(rule("R38.1", nv="any declared set of R12.2 tokens is legal (the tokens are R12.2's rule) and absence is legal; what the set, or the "

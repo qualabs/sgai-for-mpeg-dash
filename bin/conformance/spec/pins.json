@@ -471,8 +471,8 @@
  },
  "R36.1": {
   "holder": "Publisher",
-  "sha256": "79148b5e0f6f8a42eaac546bbf9fa135f9d86d6bd8aa9eb67584c44fc13d202a",
-  "text": "- **R36.1** (Publisher): The Publisher MAY declare, on an overlay or pause opportunity window, how far ahead of it a Player may resolve. The offset — declared, or the default — is the earliest a resolution may be requested, measured from the start of the window: a resolution MUST NOT be requested earlier than the offset before the start of the window. On a pause window too the offset is measured from the start of the window, and never from the pause, which has no authored time (R31). A window that declares nothing may be resolved up to 60 seconds ahead, the base specification's default for early resolution. An offset of zero means the window is resolved only when it fires."
+  "sha256": "e0f52dd77774225e88fb61e6c76116f26a521ad97f21307e94b4dd7e4ab19f6e",
+  "text": "- **R36.1** (Publisher): The Publisher MAY declare, on an overlay or pause opportunity window, how far ahead of it a Player may resolve. The offset — declared, or the default — is the earliest a resolution may be requested, measured from the start of the window: a resolution MUST NOT be requested earlier than the offset before the start of the window. On a pause window too the offset is measured from the start of the window, and never from the pause, which has no authored time (R31). A window that declares nothing may be resolved up to 60 seconds ahead, the base specification's default for early resolution. An offset of zero means the window may be resolved from its start, never before it. The offset bounds only how early a resolution may be requested; how fresh it must be when the opportunity fires is declared by the APS (R36.4): a resolution whose usable lifetime is zero is usable only if it arrives when the opportunity fires."
  },
  "R36.4": {
   "holder": "APS",
@@ -823,5 +823,10 @@
   "holder": "spec document",
   "sha256": "da49ea70ee34707ff3dd9ec1cf33e1344e6e75e3945277e99f9cf03bbe51ebf6",
   "text": "- **R9.3** (spec document): Before introducing a new construct, the proposal MUST consider whether an extension to an existing construct would suffice, and document the outcome of that consideration."
+ },
+ "R36.8": {
+  "holder": "Player",
+  "sha256": "0147b4b4ee021b87f9dc135a303d7321d686c6e81be9d495311db66448fd8181",
+  "text": "- **R36.8** (Player): When a pause opportunity is resolved after the pause, the Player MUST keep the paused primary frame on screen until an ad begins rendering, and MUST NOT cover it with a blank or loading surface. If no usable resolution arrives within a time the Player chooses, the pause continues with no ad, as for an empty resolution (R30)."
  }
 }

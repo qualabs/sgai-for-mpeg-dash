@@ -1461,8 +1461,12 @@ squeezeback layouts (side-by-side and L-shape).
     from the start of the window, and never from the pause, which has no
     authored time (R31). A window that declares nothing may be resolved
     up to 60 seconds ahead, the base specification's default for early
-    resolution. An offset of zero means the window is resolved only when
-    it fires.
+    resolution. An offset of zero means the window may be resolved from
+    its start, never before it. The offset bounds only how early a
+    resolution may be requested; how fresh it must be when the
+    opportunity fires is declared by the APS (R36.4): a resolution whose
+    usable lifetime is zero is usable only if it arrives when the
+    opportunity fires.
   - **R36.4** (APS): Where a resolution may have been obtained ahead of
     the opportunity, the APS MUST declare how long that resolution
     remains usable. Its candidates may be presented until then, and MUST
@@ -1477,6 +1481,12 @@ squeezeback layouts (side-by-side and L-shape).
     check whether the resolution it holds is still usable. If it is
     not, the Player MUST request a new one. A re-resolution that yields
     no usable candidate MUST be treated as an empty resolution (R30).
+  - **R36.8** (Player): When a pause opportunity is resolved after the
+    pause, the Player MUST keep the paused primary frame on screen until
+    an ad begins rendering, and MUST NOT cover it with a blank or loading
+    surface. If no usable resolution arrives within a time the Player
+    chooses, the pause continues with no ad, as for an empty resolution
+    (R30).
 
 - **R37. A pause is what the viewer experiences, not how the Player achieves it.**
   *Gist: Any mechanism that leaves the primary content suspended and resumes it where it was suspended is a pause; the specification does not prescribe how a Player implements one.*
