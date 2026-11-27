@@ -657,6 +657,18 @@ admissible ad-type vocabulary, and the admissible creative carriers.
     while an inherited linear event is executed (R40.4) — MUST NOT accrue
     against it either, so a suspended form resumes with the remaining
     cap it had when it was suspended.
+  - **R4.12** (Player): In normal playback an event counts as executed
+    at its scheduled time (PRTA = PRT, MPEG-DASH 6th edition
+    §5.16.2.2.1 step 4). The delay that @clip subtracts is only the one
+    the base names: a join, a seek, or a previous alternative still
+    playing.
+
+    Implementation note: a real Player always executes an event slightly
+    after its scheduled time, by the latency of the loop that detects it
+    (a few to a few hundred milliseconds). That latency is an
+    implementation tolerance, not a late start: it MUST NOT shorten the
+    ad. Otherwise an 8 s ad started 1 ms late is cut at 7.999 s and its
+    complete beacon never fires.
   - **R4.2** (Player): Where the cap bounds cumulative duration — an
     overlay slot, a sequence of non-linear candidates (R7.1), and linear
     insertion — the Player MUST stop rendering once the cumulative

@@ -105,7 +105,7 @@ add(rule("R4.6", MPDS, C.clip_only_on_replacement,
          notes="the document part: @clip exists only on the replacement; what the cap bounds at runtime is level 3"))
 add(rule("R4.7a", nv="a zero cap is a legal declaration (typed by the schema); what it means, not executing, binds the Player"))
 add(player("R4.7b"))
-for c in ("R4.2", "R4.5", "R4.9", "R4.10"):
+for c in ("R4.2", "R4.5", "R4.9", "R4.10", "R4.12"):
     add(player(c))
 add(rule("R4.8", nv="@maxDuration on an inherited linear event is optional and typed by the base schema; no document can violate "
                     "R4.8, which fixes how absence is read (level 3)"))

@@ -843,5 +843,10 @@
   "holder": "Player",
   "sha256": "594319f5c39d4a919782fca76b264e40943996e5821f31ad46d812a0c4896e12",
   "text": "- **R1.8** (Player): An event at the end of its Period still fires: an on-start event whose presentation time equals the end of its Period is dispatched when the presentation reaches that end. Note: this looks obvious. It is stated because MPEG-DASH 6th edition dispatches an on-start event at the presentation time of its media sample (Annex A.13.7), and at the very end of a Period there is no sample: the last frame starts slightly before it. Read literally, a Player could never fire such an event, and that is where the `complete` beacon of every ad converted from VAST falls."
+ },
+ "R4.12": {
+  "holder": "Player",
+  "sha256": "d8e0764f0ab3333b48cfe6f334e69f58f19d5d37aafa23c5b9d5111c54797043",
+  "text": "- **R4.12** (Player): In normal playback an event counts as executed at its scheduled time (PRTA = PRT, MPEG-DASH 6th edition §5.16.2.2.1 step 4). The delay that @clip subtracts is only the one the base names: a join, a seek, or a previous alternative still playing. Implementation note: a real Player always executes an event slightly after its scheduled time, by the latency of the loop that detects it (a few to a few hundred milliseconds). That latency is an implementation tolerance, not a late start: it MUST NOT shorten the ad. Otherwise an 8 s ad started 1 ms late is cut at 7.999 s and its complete beacon never fires."
  }
 }
