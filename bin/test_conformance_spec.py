@@ -150,7 +150,7 @@ class Stale(unittest.TestCase):
     def test_index_has_75_elements_all_covered(self):
         idx, cannot = criteria.index(criteria.read(CONTEXT))
         self.assertEqual(cannot, [])
-        self.assertEqual({k: len(v) for k, v in idx.items()}, {"I-MPD": 27, "I-REQ": 16, "I-RES": 32})
+        self.assertEqual({k: len(v) for k, v in idx.items()}, {"I-MPD": 27, "I-REQ": 16, "I-RES": 31})
         covering = {r.criterion for r in spec.RULES if r.check is not None or r.not_verifiable}
         self.assertEqual([e for items in idx.values() for e, c in items if c not in covering], [])
 

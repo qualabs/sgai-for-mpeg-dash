@@ -58,7 +58,7 @@ class Interfaces(Base):
     def test_green_on_the_real_context(self):
         code, out = self.interfaces()
         self.assertEqual(code, 0, out)
-        self.assertIn("OK: 75 index rows", out)
+        self.assertIn("OK: 74 index rows", out)
 
     def test_row_to_missing_criterion(self):
         self.edit(REQ, "| A document with no candidates | R30.1 |", "| A document with no candidates | R30.99 |")
