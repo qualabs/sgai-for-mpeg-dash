@@ -335,6 +335,16 @@ and the boundaries of what this spec does and does not define.
     return point, so read literally an insertion with
     @executeOnce="false" would run again in a loop. Its informative
     Annex A.14.5 does not do this.
+  - **R1.8** (Player): An event at the end of its Period still fires:
+    an on-start event whose presentation time equals the end of its
+    Period is dispatched when the presentation reaches that end.
+
+    Note: this looks obvious. It is stated because MPEG-DASH 6th edition
+    dispatches an on-start event at the presentation time of its media
+    sample (Annex A.13.7), and at the very end of a Period there is no
+    sample: the last frame starts slightly before it. Read literally, a
+    Player could never fire such an event, and that is where the
+    `complete` beacon of every ad converted from VAST falls.
 
 - **R2. Honour the actor's responsibilities.**
   *Gist: Four actors with fixed roles: the Publisher declares constraints, the ADS decides which ads to serve, the APS converts that into the resolution document, and the Player validates and renders.*
