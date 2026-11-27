@@ -86,8 +86,8 @@
  },
  "R12.4": {
   "holder": "spec document",
-  "sha256": "42292f314d1228915a7bd41e1b998698ed53212d228852a095aa4766983dd8d3",
-  "text": "- **R12.4** (spec document): Each enumerated layout implies the spatial bound declared by the IAB CTV Ad Format Guidelines for that layout (e.g. Corner Overlay no more than 25% of the frame, Squeezeback L-Shape primary content 60% of the frame). The spec inherits these bounds by normative reference rather than re-declaring them MPD-side; no dimensional attribute is introduced on the slot declaration. See `../.project/decisions/0001-defer-to-iab-ctv-for-spatial-caps.md`."
+  "sha256": "de1441857c58639e061f3958a6b60e9df2ff4b0902aad91a5e4ca0ae184773eb",
+  "text": "- **R12.4** (spec document): Each enumerated layout implies the spatial bound declared by the IAB CTV Ad Format Guidelines for that layout (e.g. Corner Overlay no more than 25% of the frame, v2.0 line 136; Squeezeback L-Shape primary content 60% of the frame, v2.0 line 121). The spec inherits these bounds by normative reference rather than re-declaring them MPD-side; no dimensional attribute is introduced on the slot declaration. See `../.project/decisions/0001-defer-to-iab-ctv-for-spatial-caps.md`."
  },
  "R12.5": {
   "holder": "spec document",

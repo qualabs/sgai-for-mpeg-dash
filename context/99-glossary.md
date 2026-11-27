@@ -126,10 +126,11 @@ through `08-dash-extension-rules.md`.
   the timeline, what kind of slot, what layouts are allowed, what
   duration constraints apply). (Previously named
   "Broadcaster / Content Owner".)
-- **IAB CTV Ad Standard**: the IAB's spec for ad units in connected
-  TV environments; describes flexible-ratio formats (e.g. 8:1, 6:1,
-  1:4) that this proposal defers to instead of redefining its own
-  layout system. R10 of this proposal explicitly aligns with it.
+- **IAB CTV Ad Format Guidelines**: IAB Tech Lab's "Ad Format
+  Guidelines for Digital Video and CTV" v2.0 (final, 2026-07-22), pinned
+  as under **Overlay**: the ad types, placements and spatial bounds this
+  proposal defers to instead of redefining its own layout system. R10
+  of this proposal explicitly aligns with it.
 - **SCTE-35**: ANSI/SCTE digital program insertion cueing standard;
   the markers that signal where ad opportunities exist in a stream.
   The current prototype consumes SCTE-35 markers (via Morpheus) and

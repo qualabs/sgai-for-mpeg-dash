@@ -871,8 +871,9 @@ admissible ad-type vocabulary, and the admissible creative carriers.
     against the ADS's internal decision document.
   - **R12.4** (spec document): Each enumerated layout implies the
     spatial bound declared by the IAB CTV Ad Format Guidelines for that
-    layout (e.g. Corner Overlay no more than 25% of the frame,
-    Squeezeback L-Shape primary content 60% of the frame). The spec
+    layout (e.g. Corner Overlay no more than 25% of the frame, v2.0
+    line 136; Squeezeback L-Shape primary content 60% of the frame, v2.0
+    line 121). The spec
     inherits these bounds by normative reference rather than
     re-declaring them MPD-side; no dimensional attribute is introduced
     on the slot declaration. See
