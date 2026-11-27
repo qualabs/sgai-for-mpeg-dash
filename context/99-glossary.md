@@ -42,8 +42,10 @@ through `08-dash-extension-rules.md`.
   bug, lower-third), squeezeback (L-shape, side-by-side /
   double-box), and pause-ad. R12 is the authoritative edition-scoped
   list; the IAB CTV Ad Format Guidelines remain the authoritative
-  source for the definitions themselves:
-  https://docs.google.com/document/d/17JXFhHWWX1SVD3s2vMTMO-bvvj9XXK5e
+  source for the definitions themselves: "Ad Format Guidelines for
+  Digital Video and CTV" v2.0 (final, 2026-07-22), `v2.0.md` at commit
+  `1c3cfa68c11d` (2026-06-22), lines 58-70:
+  https://github.com/InteractiveAdvertisingBureau/Ad-Format-Guidelines-for-Digital-Video-CTV/blob/1c3cfa68c11db238de1ca91691a6d713c8b54a93/v2.0.md
 - **MPEG-DASH 6th edition**: revision of ISO/IEC 23009-1 that
   introduced the `InsertPresentation` and `ReplacePresentation`
   constructs for linear SGAI.

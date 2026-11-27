@@ -785,8 +785,10 @@ admissible ad-type vocabulary, and the admissible creative carriers.
   above is closed. Ads the application renders outside the video
   surface are excluded by OOS-9.
 
-  Reference (live link, not snapshotted):
-  https://docs.google.com/document/d/17JXFhHWWX1SVD3s2vMTMO-bvvj9XXK5e
+  Reference: IAB Tech Lab, "Ad Format Guidelines for Digital Video
+  and CTV" v2.0 (final, 2026-07-22), `v2.0.md` at commit `1c3cfa68c11d`
+  (2026-06-22): "CTV Ad Portfolio", lines 58-70.
+  https://github.com/InteractiveAdvertisingBureau/Ad-Format-Guidelines-for-Digital-Video-CTV/blob/1c3cfa68c11db238de1ca91691a6d713c8b54a93/v2.0.md
 
   **Conformance criteria**:
   - **R12.1** (spec document): The accepted ad-type and visual-placement
@@ -1654,9 +1656,9 @@ squeezeback layouts (side-by-side and L-shape).
   Publisher's or the platform's.
 
   Reference: IAB Tech Lab, "Ad Format Guidelines for Digital Video
-  and CTV" (public comment, Dec 2025). "Double Box Video + Background",
-  pp.12-13.
-  https://iabtechlab.com/standards/ctv-ad-portfolio/
+  and CTV" v2.0 (final, 2026-07-22), `v2.0.md` at commit `1c3cfa68c11d`
+  (2026-06-22): "Double Box Video + Background", lines 121 and 125.
+  https://github.com/InteractiveAdvertisingBureau/Ad-Format-Guidelines-for-Digital-Video-CTV/blob/1c3cfa68c11db238de1ca91691a6d713c8b54a93/v2.0.md
 
   **Conformance criteria** (runtime + document-level):
   - **R26.1** (APS + Publisher): The background element of a side-by-side
@@ -1719,9 +1721,10 @@ squeezeback layouts (side-by-side and L-shape).
   top, in the region the token denotes. What differs is only that
   region, which the token carries (R12).
 
-  Reference: IAB Tech Lab — "Ad Format Guidelines for Digital Video
-  and CTV" (public comment, Dec 2025). "Squeezeback", p.12.
-  https://iabtechlab.com/standards/ctv-ad-portfolio/
+  Reference: IAB Tech Lab, "Ad Format Guidelines for Digital Video
+  and CTV" v2.0 (final, 2026-07-22), `v2.0.md` at commit `1c3cfa68c11d`
+  (2026-06-22): "Squeezeback", lines 120, 121 and 125.
+  https://github.com/InteractiveAdvertisingBureau/Ad-Format-Guidelines-for-Digital-Video-CTV/blob/1c3cfa68c11db238de1ca91691a6d713c8b54a93/v2.0.md
 
   **Conformance criteria** (runtime + document-level):
   - **R27.1** (APS + Publisher): An L-shape or `squeezeback-frame`
