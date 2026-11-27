@@ -698,11 +698,19 @@ alcance y lo deja escrito.
 | Seguir la rama viva del repo | Una cita por línea deja de valer con el próximo commit de IAB, y el paso 5 no se puede saltar |
 | Copiar `v2.0.md` al repo | Es un documento de terceros; alcanza con el commit y la URL |
 
-### D-7. La batería entera, una vez, al cierre
+### D-7. Al cierre, sólo lo que la fase tocó, más controles lineales
 
-Opt-in como siempre (ADR 0087), con la máquina sin carga ajena y
-concurrencia igual a los núcleos (2). Mientras tanto cada task corre sólo los
-jobs que toca, con un resumen por FAIL y el detalle en archivo. Sin capturas.
+Decidido por el líder (2026-11-27, opción A): la medición del cierre corre los
+casos que la fase toca, no la batería entera. Son UC-05, 07, 08, 11, 14, 17, 22
+y 23, R40.6 y los tests nuevos. Suma como control los casos lineales básicos
+(UC-01, UC-02 y los tests de criterio del lineal: R1.7, R1.8, R4.x), porque
+T-03 cambia la referencia que usan todos. El antes es lo medido en la fase 11
+(`battery-final.md`); un job nuevo no tiene antes. Opt-in como siempre (ADR
+0087), concurrencia igual a los núcleos (2), `uptime` registrado. Mientras
+tanto cada task corre sólo sus jobs, con un resumen por FAIL y el detalle en
+archivo. Sin capturas. Descartada la batería entera (4–5 h) porque lo que la
+fase no toca no cambia salvo por la referencia, y para eso están los
+controles.
 
 ## Lo que no se hace
 

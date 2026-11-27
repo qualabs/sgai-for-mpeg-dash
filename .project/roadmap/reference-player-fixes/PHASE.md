@@ -26,7 +26,8 @@ ejecución D-1 a D-7.
   los vectores mal escritos (D-3), los 3 jobs inestables (D-4).
 - **La guía IAB v2.0 final** (D-6): el paso 5, las citas de `context/`, el
   mirror y una nota en las ADR 0001, 0002 y 0004.
-- **Al cierre**: la batería entera una vez (D-7), con el antes y el después.
+- **Al cierre** (D-7): los casos que la fase tocó y controles lineales, con el
+  antes y el después; no la batería entera.
 
 ## Fuera de alcance
 
@@ -45,11 +46,10 @@ ejecución D-1 a D-7.
 | Un cambio de `context/` deja viejas las citas del nivel 2 y los hashes de los tests | D-5: en el mismo pase; `check-behaviour`, `check-scenarios` y `--source spec-source` en 0 antes de cada commit (T-01) |
 | Un vector se "corrige" para que pase la referencia | D-3: cada valor contra la línea de `context/04` o del anexo; el vector viejo se ve fallar y el nuevo pasar (T-05) |
 | El modo legacy arrastra conducta `svta` del lineal | T-04: un vector legacy con overlay ve fallar una mutación que carga la familia no lineal |
-| La máquina cargada inventa FAIL al cierre | D-7: batería sin carga ajena, `uptime` registrado; lo inestable se re-corre solo dos veces |
-| La batería tarda 4–5 h | una sola vez, al cierre; durante la fase sólo los jobs tocados |
+| La máquina cargada inventa FAIL al cierre | D-7: `uptime` registrado; lo inestable se re-corre solo dos veces |
+| T-03 cambia la referencia que usan todos los casos | D-7: controles lineales (UC-01, UC-02, tests del lineal) con el veredicto de la fase 11 |
 | El límite de 5 h de la cuenta corta un subagente | una familia por subagente; se retoma desde el árbol |
 
 ## Stakeholders
 
-El líder del proyecto decidió N-1 a N-12 (2026-11-26/27) y aprueba el plan; da
-la ventana sin carga de T-08.
+El líder del proyecto decidió N-1 a N-12 y aprobó el plan (2026-11-27).

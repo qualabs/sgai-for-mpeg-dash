@@ -9,7 +9,7 @@
 | T-05 | Los vectores mal escritos dicen lo que dicta el texto                                     | pending | agent | —    | —        |
 | T-06 | El formato dice capacidades por clase, la alternativa, los campos SHOULD y la media defectuosa | pending | agent | —    | —        |
 | T-07 | Los 3 jobs inestables dan el mismo veredicto cargados que solos                           | pending | agent | —    | —        |
-| T-08 | La batería entera corrió una vez, con el antes y el después                               | pending | both  | —    | —        |
+| T-08 | Los casos que tocó la fase y los controles lineales corrieron, con el antes y el después  | pending | agent | —    | —        |
 | T-09 | El proyecto lee la guía IAB de la v2.0 final, fijada a un commit                          | pending | agent | —    | —        |
 | T-10 | Cierre: REPORT.md (Mode D), LOG y validador                                               | pending | agent | —    | —        |
 
@@ -44,7 +44,7 @@ repo: se citan oraciones.
     introducción de R16 (N-12, y la de R16 remite a R13.3), R40.9 (N-3).
   - `context/03`, tablas: R13.7 a "Retired identifiers" y fuera del índice de
     Interfaces (N-3); la fila nueva de "Deliberately open" (N-5, *Decided by
-    MPEG*, "Recorded in" su ADR) y "three rows" pasa a "four"; las filas del
+    MPEG*, "Recorded in" la ADR 0092) y "three rows" pasa a "four"; las filas del
     índice de Interfaces que pidan los criterios nuevos
     (`check-context-interfaces.py` lo dice).
   - `context/04`: UC-07 sólo legacy (N-11); UC-23 nuevo con su fila de
@@ -212,22 +212,24 @@ repo: se citan oraciones.
 - **nivel de verificación:** alto. Un reloj que perdona demasiado esconde
   atrasos reales.
 
-## T-08 — La batería entera
+## T-08 — Los casos tocados y los controles
 
-- **Objective:** hay una medición de la batería entera sobre el código final,
-  comparable con la de la fase 11.
-- **What it must cover:** D-7: máquina sin carga ajena, concurrencia 2,
-  `uptime` al inicio y al final; cada FAIL clasificado (referencia, test,
-  norma, inestable) y lo inestable re-corrido solo dos veces; los
-  `SHOULD_NOT_MET` contados aparte; los jobs que dejaron de existir (UC-07
-  D1–D5) contados como tales, no como PASS. Depende de T-01 a T-07 y de T-09.
-- **Definition of done:** `tasks/T-08/battery.md` con los totales antes y
-  después y cada FAIL clasificado; cero FAIL de la referencia.
+- **Objective:** hay una medición de lo que la fase tocó sobre el código
+  final, comparable con la de la fase 11, y los controles lineales dicen que
+  el cambio de la referencia no rompió lo demás.
+- **What it must cover:** D-7. Los jobs de UC-05, 07, 08, 11, 14, 17, 22 y 23,
+  R40.6 y todos los tests nuevos o cambiados de T-02; de control, UC-01, UC-02
+  y los tests de criterio del lineal. Concurrencia 2, `uptime` al inicio y al
+  final. Cada FAIL clasificado (referencia, test, norma, inestable) y lo
+  inestable re-corrido solo dos veces; los `SHOULD_NOT_MET` contados aparte;
+  los jobs que dejaron de existir (UC-07 D1–D5) contados como tales, no como
+  PASS. El antes, de `phases/11-reference-player/tasks/T-09/final/`. Depende de
+  T-01 a T-07 y de T-09.
+- **Definition of done:** `tasks/T-08/battery.md` con el antes y el después
+  por job y cada FAIL clasificado; cero FAIL de la referencia; los controles
+  con el mismo veredicto que en la fase 11.
 - **nivel de verificación:** alto. Es la medición que dice si la batería ya
   sirve de juicio.
-- **Needs from a person:** el líder confirma una ventana de unas 5 h en la
-  que esta máquina no corre trabajo pesado ajeno (renders, otras baterías), y
-  avisa si algo la va a cargar.
 
 ## T-09 — La guía IAB v2.0 final
 
