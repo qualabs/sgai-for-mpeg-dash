@@ -109,11 +109,17 @@ outcomes:
       - &after {start: 90000, end: 100000, layout: none, shows: [{element: primary, from: 330000}]}
     beacons: &all_beacons
       # H.4 / H.5 tracking; 801's on its presented time (10 s before the
-      # pause, 20 s after the resume), 802's from the pause.
+      # pause, 20 s after the resume), 802's from the pause. 801's `2` is
+      # H.4-1 `<Event presentationTime="15000" id="2">`, H.7 "15 s into the
+      # candidate": 10 s before the pause and 5 s after the resume at 70 s
+      # (context/04 UC-08: "The overlay continues from where it was
+      # suspended"). H.7's row puts it at media 5:25 / 65 s, which is 25 s
+      # into the window and contradicts its own "15 s into the candidate";
+      # the vector follows the fixture.
       - {at: 20000, fixture: examples/annex-h/H.4-1.xml, candidate: *c801, id: "1", url: "https://t.example.com/imp?cr=801"}
       - {at: 30000, fixture: examples/annex-h/H.5-1.xml, candidate: *c802, id: "1", url: "https://t.example.com/imp?cr=802"}
       - {at: 60000, fixture: examples/annex-h/H.5-1.xml, candidate: *c802, id: "2", url: "https://t.example.com/complete?cr=802"}
-      - {at: 85000, fixture: examples/annex-h/H.4-1.xml, candidate: *c801, id: "2", url: "https://t.example.com/mid?cr=801"}
+      - {at: 75000, fixture: examples/annex-h/H.4-1.xml, candidate: *c801, id: "2", url: "https://t.example.com/mid?cr=801"}
       - {at: 90000, fixture: examples/annex-h/H.4-1.xml, candidate: *c801, id: "3", url: "https://t.example.com/complete?cr=801"}
   D2:
     summary: >-
