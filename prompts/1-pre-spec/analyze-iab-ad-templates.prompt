@@ -1,34 +1,51 @@
 # Analyze IAB ad templates
 
-**Inputs**: external link to the IAB ad template catalogue (live,
-not snapshotted):
-https://docs.google.com/document/d/17JXFhHWWX1SVD3s2vMTMO-bvvj9XXK5e
+**Inputs**: IAB Tech Lab, *Ad Format Guidelines for Digital Video and
+CTV* v2.0 (final, 2026-07-22) — `v2.0.md` of
+`InteractiveAdvertisingBureau/Ad-Format-Guidelines-for-Digital-Video-CTV`,
+**pinned to commit `1c3cfa68c11db238de1ca91691a6d713c8b54a93`**
+(the file's blob at that commit is
+`0061ff5020df7b3c092546c135d52bc31f77a2c3`):
+https://github.com/InteractiveAdvertisingBureau/Ad-Format-Guidelines-for-Digital-Video-CTV/blob/1c3cfa68c11db238de1ca91691a6d713c8b54a93/v2.0.md
+— and `../context/03-requirements.md` (R12, OOS-9), which the mapping
+section reads.
 
 **Output**: `context-analysis/iab-ad-templates.md`.
 
-**Skip if**: NEVER skip via mtime — this prompt operates against an
-external live document that updates independently. Re-run on every
-`build-all` invocation. The output MAY become stale between runs;
-that is acceptable, and the orchestrator (`build-all.prompt`) is
-the one that enforces this no-skip semantics for this step.
+**Skip if**: `python3 bin/step-inputs.py check analyze-iab-ad-templates`
+exits 0. The source is pinned to a commit, so the same commit gives the
+same text: the step's inputs are this prompt (which carries the commit)
+and `context/03-requirements.md`. Moving the pin is an edit of this
+prompt, and that makes the step stale.
 
 ---
 
 ## Task
 
-Fetch the IAB ad template catalogue from the live link above using
-the `WebFetch` tool, or — if accessible — the
-`mcp__claude_ai_Google_Drive__read_file_content` MCP tool against
-the same Google Doc ID. Extract the list of ad-type templates /
-definitions and produce `../context-analysis/iab-ad-templates.md` with:
+Read `v2.0.md` at the pinned commit — never at a branch:
 
-1. A header citing the source link, the fetch timestamp (ISO 8601,
-   UTC), and a note that this file is a live mirror — a snapshot in
-   time of the source, regenerated on every build.
+```bash
+gh api -H 'Accept: application/vnd.github.raw' \
+  "repos/InteractiveAdvertisingBureau/Ad-Format-Guidelines-for-Digital-Video-CTV/contents/v2.0.md?ref=1c3cfa68c11db238de1ca91691a6d713c8b54a93"
+```
+
+(or `https://raw.githubusercontent.com/InteractiveAdvertisingBureau/Ad-Format-Guidelines-for-Digital-Video-CTV/1c3cfa68c11db238de1ca91691a6d713c8b54a93/v2.0.md`).
+Confirm it is the pinned file: `gh api ".../contents/v2.0.md?ref=<commit>" --jq .sha`
+returns the blob above. Write the copy to the run's temporary folder, not
+into the repository: it is a third-party document, and the commit and the
+URL are what this project keeps of it.
+
+Extract the list of ad-type templates / definitions and produce
+`../context-analysis/iab-ad-templates.md` with:
+
+1. A header citing the source (title, version, the commit, its date, the
+   URL at the commit), the read timestamp (ISO 8601, UTC), and a note that
+   this file is a mirror of the pinned commit, regenerated only when the
+   pin or the step's other inputs change.
 2. A table of accepted ad-type values with columns:
 
-   | Name | Category | Visual placement | Typical duration / interaction | Source paragraph / heading |
-   |------|----------|------------------|-------------------------------|----------------------------|
+   | Name | Category | Visual placement | Typical duration / interaction | Source heading (lines) |
+   |------|----------|------------------|-------------------------------|------------------------|
 
    - **Name** — canonical IAB name (verbatim).
    - **Category** — in-stream / out-stream / overlay / interactive
@@ -37,40 +54,43 @@ definitions and produce `../context-analysis/iab-ad-templates.md` with:
      bottom, side-by-side, picture-in-picture, …).
    - **Typical duration / interaction** — short note (e.g. "5–30 s,
      skippable after 5 s", "persistent overlay", "user-dismissable").
-   - **Source paragraph / heading** — the heading or section in the
-     IAB doc where the entry was extracted from, so a reviewer can
-     audit the mapping.
+   - **Source heading (lines)** — the heading of `v2.0.md` the entry was
+     extracted from and its line range at the pinned commit, so a
+     reviewer can audit the mapping by line.
 
 3. A "Mapping to spec chapter 3" sub-section showing how each IAB
-   ad-type maps to a value that the spec chapter 3 accepts. Layout
-   one row per IAB ad-type, with the spec-side identifier the spec
-   would carry and a one-line rationale.
+   ad-type maps to a value that the spec chapter 3 accepts (R12 of
+   `../context/03-requirements.md`). Layout one row per IAB ad-type,
+   with the spec-side identifier the spec would carry and a one-line
+   rationale. The mapping reports what `context/` accepts; it never
+   proposes a change to it. If the IAB text and R12 disagree, say so in
+   a note and leave R12's set as it is.
 
-4. If the fetch fails (paywall, 403, redirect-only, network error,
-   skill / MCP not available), report the failure explicitly at the
-   top of the output file and produce an **empty table** with a
-   `<!-- TODO: fetch failed — <reason> -->` marker on each column.
-   Do NOT invent ad-type values. Do NOT carry over stale rows from
-   a previous run if the fetch failed; leave the table empty so the
-   downstream build (`apply-context-delta`) sees the failure and falls back
-   accordingly (chapter 3 keeps its current vocabulary and the failure is
-   recorded in the build's trace; no drafting marker enters the spec, which
-   `bin/lint-spec.py` would reject).
+4. If the read fails (network error, the commit or the file not found,
+   the blob not the pinned one, `gh` not available), report the failure
+   explicitly at the top of the output file and produce an **empty table**
+   with a `<!-- TODO: fetch failed — <reason> -->` marker on each column.
+   Do NOT invent ad-type values, do NOT read the branch instead, and do
+   NOT carry over stale rows from a previous run; leave the table empty so
+   the downstream build (`apply-context-delta`) sees the failure and falls
+   back accordingly (chapter 3 keeps its current vocabulary and the failure
+   is recorded in the build's trace; no drafting marker enters the spec,
+   which `bin/lint-spec.py` would reject).
 
 ## Tone
 
 Direct, tabular, no editorial. The spec's chapter 3 consumes this
 table verbatim — every row a reviewer sees in chapter 3 traces back
-to a row here, which in turn traces back to a paragraph in the IAB
-source doc.
+to a row here, which in turn traces back to lines of `v2.0.md` at the
+pinned commit.
 
 ## Log header
 
 The agent MUST log on the first line of execution one of:
 
-  `[GROUNDED_BY=iab-live-link]` — fetch from the source link
-  succeeded; the table reflects the live IAB content.
-  `[GROUNDED_BY=spec-only]` — fetch failed; the file documents the
+  `[GROUNDED_BY=iab-v2.0@1c3cfa68c11d]` — the pinned file was read; the
+  table reflects it.
+  `[GROUNDED_BY=spec-only]` — the read failed; the file documents the
   failure and produces an empty table per rule 4 above.
 
 Language: English.

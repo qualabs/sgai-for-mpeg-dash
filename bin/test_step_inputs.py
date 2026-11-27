@@ -35,9 +35,10 @@ class StepInputs(unittest.TestCase):
         shutil.copytree(os.path.join(ROOT, "context"), os.path.join(r, "context"))
         os.makedirs(os.path.join(r, "prompts", "1-pre-spec"))
         os.makedirs(os.path.join(r, "context-analysis"))
-        for p in ("analyze-dash-gap.prompt", "build-error-semantics.prompt"):
+        for p in ("analyze-dash-gap.prompt", "build-error-semantics.prompt",
+                  "analyze-iab-ad-templates.prompt"):
             shutil.copy(os.path.join(ROOT, "prompts", "1-pre-spec", p), os.path.join(r, "prompts", "1-pre-spec", p))
-        for o in ("dash-gap-analysis.md", "error-semantics.md"):
+        for o in ("dash-gap-analysis.md", "error-semantics.md", "iab-ad-templates.md"):
             open(os.path.join(r, "context-analysis", o), "w").write("built\n")
 
     def tearDown(self):
@@ -83,6 +84,24 @@ class StepInputs(unittest.TestCase):
         with open(os.path.join(self.root, "prompts", "1-pre-spec", "analyze-dash-gap.prompt"), "a") as fh:
             fh.write("\n")
         self.assertEqual(call(self.root, "check", "analyze-dash-gap")[0], 1)
+
+    def test_iab_same_pin_skips_moved_pin_runs(self):
+        # The IAB guidelines are read at a commit written in the prompt: the
+        # same pin twice is fresh; moving the pin is stale and names the prompt.
+        step = "analyze-iab-ad-templates"
+        prompt = os.path.join(self.root, "prompts", "1-pre-spec", "analyze-iab-ad-templates.prompt")
+        text = open(prompt, encoding="utf-8").read()
+        pin = "1c3cfa68c11db238de1ca91691a6d713c8b54a93"
+        self.assertIn(pin, text)
+        self.assertEqual(call(self.root, "check", step)[0], 2)
+        self.assertEqual(call(self.root, "record", step)[0], 0)
+        self.assertEqual(call(self.root, "check", step)[0], 0)
+        self.assertEqual(call(self.root, "check", step)[0], 0)
+        with open(prompt, "w", encoding="utf-8") as fh:
+            fh.write(text.replace(pin, "0" * 40))
+        code, out = call(self.root, "check", step)
+        self.assertEqual(code, 1)
+        self.assertIn("changed: prompts/1-pre-spec/analyze-iab-ad-templates.prompt", out)
 
     def test_bad_command_line(self):
         p = subprocess.run([sys.executable, "-I", os.path.join(BIN, "step-inputs.py"), "check", "nope"],

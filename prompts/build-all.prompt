@@ -40,8 +40,7 @@ only by promotion — a decision outside this pipeline.
   refinement.
 
 **Skip-if**: each prompt declares its own skip rule and is honoured here.
-Exceptions: Step 5 (`analyze-iab-ad-templates`) NEVER skips (external live
-source). Step 9 (auto-refine) is gated by `BUILD_ALL_AUTO_REFINE` env
+Exception: Step 9 (auto-refine) is gated by `BUILD_ALL_AUTO_REFINE` env
 var (default `true`) and capped at `MAX_REFINEMENTS` iterations
 (default `5`); see Step 9 configuration below for details.
 
@@ -179,23 +178,27 @@ scenario vectors and the assertions from the conformance tests' levels 1
 and 2. Their files in `context-analysis/` stay as a record and are not
 regenerated.
 
-#### Step 5 — IAB ad-template catalogue (live mirror)
+#### Step 5 — IAB ad-template catalogue (pinned mirror)
 
-This step regenerates `context-analysis/iab-ad-templates.md` from the live
-IAB ad-template catalogue (external Google Doc; see
-`prompts/1-pre-spec/analyze-iab-ad-templates.prompt` for the source link).
-**This step NEVER skips by mtime** — the source is a live external
-document that updates independently. Always invoke the prompt; the
-output file is overwritten in place.
+This step regenerates `context-analysis/iab-ad-templates.md` from the IAB
+guidelines v2.0 (`v2.0.md`), read at the commit pinned in
+`prompts/1-pre-spec/analyze-iab-ad-templates.prompt`, never at a branch.
+The pin is what lets it skip by the same rule as Steps 1 and 3, with the
+step `analyze-iab-ad-templates`:
 
-- Always invoke the instructions in
-  `prompts/1-pre-spec/analyze-iab-ad-templates.prompt` and log
-  `[BUILT] analyze-iab-ad-templates → context-analysis/iab-ad-templates.md`.
-  If the fetch fails inside the prompt (paywall, network, missing
-  tool), the prompt produces a file documenting the failure with an
-  empty table — that is NOT a build error, the pipeline continues.
-  Surface the prompt's `[GROUNDED_BY=iab-live-link]` or
-  `[GROUNDED_BY=spec-only]` log line so the run is auditable.
+- `python3 bin/step-inputs.py check analyze-iab-ad-templates` exit 0 →
+  log `[SKIPPED] analyze-iab-ad-templates → context-analysis/iab-ad-templates.md`
+  and continue.
+- exit 1 or 2 → invoke the instructions in
+  `prompts/1-pre-spec/analyze-iab-ad-templates.prompt`. If the prompt
+  logged `[GROUNDED_BY=iab-v2.0@<commit>]`, run
+  `python3 bin/step-inputs.py record analyze-iab-ad-templates`; if it
+  logged `[GROUNDED_BY=spec-only]` (the read failed and the file documents
+  it with an empty table), do NOT record, so the next build tries again.
+  Either way log
+  `[BUILT] analyze-iab-ad-templates → context-analysis/iab-ad-templates.md`
+  and surface the prompt's `[GROUNDED_BY=…]` line; a failed read is NOT a
+  build error, the pipeline continues.
 
 ### Stage 2 — Build (`2-build/`)
 
@@ -744,7 +747,7 @@ SGAI build summary (iteration v<N>, head v<N>.<M_final>, YYYY-MM-DD HH:MM):
   [OK|FAIL]       gates 0, 0.5, 0.6, 0.7
   [BUILT|SKIPPED] analyze-dash-gap                → context-analysis/dash-gap-analysis.md
   [BUILT|SKIPPED] build-error-semantics           → context-analysis/error-semantics.md
-  [BUILT]         analyze-iab-ad-templates        → context-analysis/iab-ad-templates.md
+  [BUILT|SKIPPED] analyze-iab-ad-templates        → context-analysis/iab-ad-templates.md
   [BUILT|SKIPPED] legacy cleanup                  → output-analysis/v<N>-delta-patch-0.json (<c> comments, <g> gaps sections, <s> status lines) | none left
   [BUILT|SKIPPED] apply-context-delta (major)     → output/v<N>-sgai-spec.md (base v<B>; <p> placed, <u> not placed; <S> sections, <F> artefact files; lint 0; scope IN_SCOPE)
   [BUILT|SKIPPED] emit-extension-xsd              → output/v<N>-sgai-extension.xsd (= spec-source/syntax/sgai-extension.xsd)

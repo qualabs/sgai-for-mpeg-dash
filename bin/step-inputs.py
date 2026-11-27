@@ -14,9 +14,10 @@ Usage:
   bin/step-inputs.py record <step>   write the manifest after building
   bin/step-inputs.py list            the steps and their inputs
 
-Steps: analyze-dash-gap, build-error-semantics. `analyze-iab-ad-templates`
-is not here on purpose: its source is a live external document, so it
-always runs.
+Steps: analyze-dash-gap, build-error-semantics, analyze-iab-ad-templates.
+The last reads an external document, IAB's `v2.0.md`, pinned to a commit
+written in its prompt: the prompt is the input that carries the pin, so
+moving the pin makes the step stale, and the same pin lets it skip.
 
 What a green says: the declared inputs and the step's own prompt are byte
 for byte what they were when the output was built. What it does not say:
@@ -44,6 +45,11 @@ STEPS = {
         "output": "context-analysis/error-semantics.md",
         "inputs": ["context/03-requirements.md", "context/05-dash-linear-interfaces.md",
                    "prompts/1-pre-spec/build-error-semantics.prompt"],
+    },
+    "analyze-iab-ad-templates": {
+        "output": "context-analysis/iab-ad-templates.md",
+        "inputs": ["context/03-requirements.md",
+                   "prompts/1-pre-spec/analyze-iab-ad-templates.prompt"],
     },
 }
 
