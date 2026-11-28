@@ -1,0 +1,7 @@
+# under 4 busy python loops (load generator, stopped by PID)
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-held-load4-3 --save-raw /run/user/1000/cto/t07b-202611281328-8348/held-load4-3.json --class D1 --vector spec-source/behaviour/R40.3-2.yaml
+ 13:50:14 up 15 days, 19:45,  0 users,  load average: 13.43, 11.70, 9.33
+4 PASS
+exit 0; wall 25.7 s; 1 note(s) in the log; full log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-held-load4-3/behaviour.log
+exit 0
+ 13:50:41 up 15 days, 19:46,  0 users,  load average: 13.42, 11.77, 9.41

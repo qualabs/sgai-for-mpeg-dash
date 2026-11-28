@@ -1,0 +1,6 @@
+PASS            R40.3-2 D1                   requests      2 request(s) as expected
+PASS            R40.3-2 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R40.3-2 D1                   presentation  3 segment(s) as expected; startup 910 before the first frame
+PASS            R40.3-2 D1                   beacons       1 beacon(s) as expected
+note: R40.3-2 D1: longest transition hold: 402 ms with nothing on screen at session 8159 ms, 402 ms held (1 transition(s))
+exit 0: PASS 4  FAIL 0  NOT_VERIFIABLE 0; wall 25.1 s; content 0.0 s (0 ffmpeg runs, 3 cuts from the cache), players 22.0 s

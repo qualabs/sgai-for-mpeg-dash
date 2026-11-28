@@ -402,3 +402,32 @@ Scoped mutations of the rule (`logs/unit-mutations-held.txt`), each red:
 
 Suite (`logs/suite-held.txt`, as `SETUP.md` runs it under `uv`): 30 files,
 0 non-zero; `test_behaviour_harness.py` 104 tests.
+
+### Step C — R40.3-2 D1 under the load that reproduced it
+
+4 busy loops, as `r403-base-load4-*` (load average 7–14 in these runs:
+others were also using the machine).
+
+| Run | Reference | Verdict | Transition held (`clock.holds`: wall start, session start, ms held, ms long) |
+|---|---|---|---|
+| `r403-held-load4-1` | HEAD | **4 PASS** | `[10255, 8158.7, 402, 402]` |
+| `r403-held-load4-2` | HEAD | **4 PASS** | `[10065, 8035.6, 293, 293]` |
+| `r403-held-load4-3` | HEAD | **4 PASS** | `[11002, 8066.9, 307, 307]` |
+| `r403-held-load4-mut-delay` | `m-delay` (execution 1 s late, the primary plays on) | **1 PASS, 3 FAIL** | `[12382, 8920.4, 296, 296]` |
+| `r403-held-load4-mut-hold` | `m-hold` (the switch 1 s longer: `go()` 1 s after dash.js is ready, the primary's frame held) | **2 PASS, 2 FAIL** | `[10370, 8109.5, 1000, 1297]` |
+
+```
+r403-held-load4-mut-delay:
+FAIL R40.3-2 D1 requests | … break expected at 8000 … observed … at 8915
+FAIL R40.3-2 D1 presentation | … a change at 8934 from none [primary] to linear [alternative …]
+FAIL R40.3-2 D1 beacons | … expected at 8000 | observed: observed at 8942
+r403-held-load4-mut-hold:
+FAIL R40.3-2 D1 presentation | … a change at 8413 from none [primary (paused)] to linear [alternative …]
+FAIL R40.3-2 D1 beacons | … expected at 8000 | observed: observed at 8415
+```
+
+`m-hold` is the rule's own edge: a switch that holds the frame longer is
+forgiven up to 1000 ms and no more (held 1000 of 1297 ms; the 297 past the
+bound plus what ran before the hold make it 413 ms late). A Player that
+holds the primary's frame up to 1 s while it starts the next presentation
+is on time by this rule, as one that shows black for up to 1 s already was.

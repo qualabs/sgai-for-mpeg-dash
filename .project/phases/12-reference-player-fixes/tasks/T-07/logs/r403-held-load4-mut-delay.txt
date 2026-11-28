@@ -1,0 +1,10 @@
+# under 4 busy python loops (load generator, stopped by PID)
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-held-load4-mut-delay --save-raw /run/user/1000/cto/t07b-202611281328-8348/mdelay.json --class D1 --vector spec-source/behaviour/R40.3-2.yaml --reference /run/user/1000/cto/t07b-202611281328-8348/m-delay
+ 13:50:46 up 15 days, 19:46,  0 users,  load average: 14.59, 12.04, 9.52
+1 PASS, 3 FAIL
+FAIL R40.3-2 D1 requests | expected: requests[1] https://aps.example.com/b/r40-3-2/break expected at 8000, query {}, answered_by behaviour/fixtures/R40.3/r40-3-2-alt.mpd | observed: observed https://aps.example.com/b/r40-3-2/break at 8915, query {}, answered_by behaviour/fixtures/R40.3/r40-3-2-alt.mpd; unexpected request https://aps.example.com/b/r40-3-2/break at 8915 (answere... | log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-held-load4-mut-delay/behaviour.log:1
+FAIL R40.3-2 D1 presentation | expected: observed a change at 8934 from none [primary] to linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd], which the vector does not have | observed: observed a change at 12893 from linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd] to none [primary], which the vector does not have; presentation[1] expected a change at 8000 to linear ... | log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-held-load4-mut-delay/behaviour.log:3
+FAIL R40.3-2 D1 beacons | expected: beacons[0] https://t.example.com/r40-3-2/imp (@id 1) expected at 8000 | observed: observed at 8942; unexpected beacon https://t.example.com/r40-3-2/imp at 8942 | log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-held-load4-mut-delay/behaviour.log:4
+exit 1; wall 26.1 s; 1 note(s) in the log; full log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-held-load4-mut-delay/behaviour.log
+exit 1
+ 13:51:13 up 15 days, 19:46,  0 users,  load average: 13.24, 12.00, 9.57
