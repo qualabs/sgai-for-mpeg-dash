@@ -2519,3 +2519,7 @@ Familia no lineal: R12.5-1 y R27.1 con los rectángulos; R36.1-1..3 y R36.8-1/-2
 ## 2026-11-28 — 12 T-03: la referencia sigue lo decidido
 
 Precarga de la pausa desde el inicio de la ventana (N-2), re-despacho en un seek interno sin pedir de nuevo (N-3), PRTA = PRT sin la tolerancia ad hoc (N-7), la alternativa en vivo con la demora del principal tal como se reproduce (N-9), marca `alternative` (N-10), y el `complete` del overlay sobre el slate de UC-14 (sus ventanas se resuelven mientras la alternativa se precarga). Targets: 119 PASS, 32 FAIL, 4 SHOULD_NOT_MET en HEAD → 155 PASS. Cada cambio revertido aparte vuelve a dar rojo sólo en sus tests. Regresión: los 6 legacy en PASS (UC-14 legacy también), 241 PASS y un inestable (UC-21 D3, a T-07), E1 y E3–E18 en PASS, suite de `bin/` 31 de 31. E2 retirado.
+
+## 2026-11-28 — 12 T-07: inestables
+
+Tres reglas del instrumento: un seek del principal es un stall (el reloj quieto, sin tope); el `delay` del APS corre en el reloj de sesión; el último cuadro del principal retenido mientras arranca otra presentación es una transición, con el tope de 1000 ms de un cambio en negro (decisión del coordinador bajo ADR 0103: lo que el Player retiene es implementación). UC-21 D3 y R40.3-2 D1 pasan 3 de 3 bajo la carga que los hacía fallar, y un atraso inyectado de 1 s sigue en rojo. UC-17 bajo carga extrema vence `@validFor` de verdad; R28.1-1, UC-08 y UC-12 no se reprodujeron. Suite de `bin/` 30 de 30, checks en 0.

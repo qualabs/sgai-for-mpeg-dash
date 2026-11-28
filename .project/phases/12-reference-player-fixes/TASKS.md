@@ -8,8 +8,8 @@
 | T-04 | La clase legacy es el dash.js fijado con el lineal de la 6ta                               | done | agent | —    | `tasks/T-04/README.md` |
 | T-05 | Los vectores mal escritos dicen lo que dicta el texto                                     | done | agent | —    | `tasks/T-05/README.md` |
 | T-06 | El formato dice capacidades por clase, la alternativa, los campos SHOULD y la media defectuosa | done | agent | —    | `tasks/T-06/README.md` |
-| T-07 | Los 3 jobs inestables dan el mismo veredicto cargados que solos                           | in-progress | agent | —    | —        |
-| T-08 | Los casos que tocó la fase y los controles lineales corrieron, con el antes y el después  | pending | agent | —    | —        |
+| T-07 | Los 3 jobs inestables dan el mismo veredicto cargados que solos                           | done | agent | —    | `tasks/T-07/README.md` |
+| T-08 | Los casos que tocó la fase y los controles lineales corrieron, con el antes y el después  | in-progress | agent | —    | —        |
 | T-09 | El proyecto lee la guía IAB de la v2.0 final, fijada a un commit                          | done | agent | —    | `tasks/T-09/README.md` |
 | T-10 | Cierre: REPORT.md (Mode D), LOG y validador                                               | pending | agent | —    | —        |
 
@@ -259,6 +259,15 @@ repo: se citan oraciones.
   la muestra de regresión igual.
 - **nivel de verificación:** alto. Un reloj que perdona demasiado esconde
   atrasos reales.
+- **post-ejecución:** 2026-11-28, arreglados en la causa: UC-21 D3 (un seek
+  del principal es un stall, no una transición) y R40.3-2 D1 (el último
+  cuadro del principal retenido mientras arranca la siguiente presentación es
+  una transición, con el mismo tope de 1000 ms; el `delay` del APS corre en el
+  reloj de sesión), los dos 3 de 3 bajo carga y el atraso de 1 s en rojo.
+  UC-17 bajo 8 loops: la máquina a 3,4× menos que tiempo real hace vencer
+  `@validFor` de verdad; la referencia hace bien. R28.1-1, UC-08 y UC-12 no se
+  reprodujeron con ninguna condición: los vuelve a juzgar T-08. R40.3-2.yaml
+  escribía la alternativa como `ad` (se le pasó a T-02): reescrito.
 
 ## T-08 — Los casos tocados y los controles
 
