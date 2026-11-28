@@ -107,11 +107,12 @@ class TestAsItIs(unittest.TestCase):
     def test_tree(self):
         out = cs.run(ROOT / "spec-source", ROOT / "context")
         self.assertEqual(out["cannot"], [])
-        # Part B wrote the 22 vectors: the tree is clean and nothing has run them.
+        # Part B wrote the 22 vectors, phase 12 T-02 (N-4) added UC-23: the
+        # tree is clean and nothing has run them.
         self.assertEqual(cs.exit_code(out), 0)
         self.assertEqual(out["missing"], [])
         self.assertEqual(out["findings"], [])
-        self.assertEqual(len(out["vectors"]), 22)
+        self.assertEqual(len(out["vectors"]), 23)
         for uc in ("UC-01", "UC-03"):
             self.assertEqual(out["vectors"][uc], {c: cs.NO_EXECUTOR for c in cs.CLASSES})
 

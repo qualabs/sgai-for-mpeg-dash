@@ -180,9 +180,12 @@ class TestPopulation(unittest.TestCase):
 
     def test_catalogue(self):
         pop = cb.load_population()
-        self.assertEqual(len(pop), 76)
+        # 76 and 59 until phase 12 T-01, whose N-5/N-6/N-7/N-9 sent R1.7,
+        # R1.8, R4.12 and R1.9 to level 3 and added R16.3 and R36.8 (N-12,
+        # N-2); the other 17 did not change.
+        self.assertEqual(len(pop), 82)
         player = {r.criterion for r in catalog.RULES if r.not_verifiable.startswith(catalog.PLAYER)}
-        self.assertEqual(len(player), 59)
+        self.assertEqual(len(player), 65)
         self.assertEqual(sorted(pop - player, key=cb.order), OTHERS)
         self.assertNotIn("R1.1", pop)          # its only level-3 mention is "level 3a"
         self.assertNotIn("R4.6", pop)          # a check, whose notes mention level 3
