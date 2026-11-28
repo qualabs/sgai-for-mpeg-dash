@@ -1,0 +1,9 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-rest-mut-delay  --class D1 --vector spec-source/behaviour/R40.3-2.yaml --reference /run/user/1000/cto/t07b-202611281328-8348/m-delay
+ 13:29:27 up 15 days, 19:24,  0 users,  load average: 2.73, 3.16, 3.73
+1 PASS, 3 FAIL
+FAIL R40.3-2 D1 requests | expected: requests[1] https://aps.example.com/b/r40-3-2/break expected at 8000, query {}, answered_by behaviour/fixtures/R40.3/r40-3-2-alt.mpd | observed: observed https://aps.example.com/b/r40-3-2/break at 9018, query {}, answered_by behaviour/fixtures/R40.3/r40-3-2-alt.mpd; unexpected request https://aps.example.com/b/r40-3-2/break at 9018 (answere... | log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-rest-mut-delay/behaviour.log:1
+FAIL R40.3-2 D1 presentation | expected: observed a change at 9093 from none [primary] to linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd], which the vector does not have | observed: observed a change at 13076 from linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd] to none [primary], which the vector does not have; presentation[1] expected a change at 8000 to linear ... | log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-rest-mut-delay/behaviour.log:3
+FAIL R40.3-2 D1 beacons | expected: beacons[0] https://t.example.com/r40-3-2/imp (@id 1) expected at 8000 | observed: observed at 9093; unexpected beacon https://t.example.com/r40-3-2/imp at 9093 | log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-rest-mut-delay/behaviour.log:4
+exit 1; wall 16.7 s; full log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-rest-mut-delay/behaviour.log
+exit 1
+ 13:29:44 up 15 days, 19:25,  0 users,  load average: 3.00, 3.18, 3.73

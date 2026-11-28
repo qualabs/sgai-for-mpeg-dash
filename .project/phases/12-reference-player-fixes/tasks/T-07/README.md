@@ -288,3 +288,36 @@ sessionDelay".
 - `bin/test_behaviour_harness.py` defines `PerClassCapabilities`,
   `RealDuration` and `RealDurationMedia` twice each (the later definition
   shadows the earlier); not touched.
+
+## Held frame and R40.3-2
+
+### Step A — R40.3-2 written as `alternative`
+
+`spec-source/behaviour/R40.3-2.yaml`: the alternative MPD is recorded as
+`{element: alternative, document: …r40-3-2-alt.mpd}` in `presentation` and
+`{document: …r40-3-2-alt.mpd, layout: linear}` in `selection` (as R40.6 and
+UC-14), with the header note R40.6 carries. Nothing else changed (hashes,
+times, fixtures). `bin/check-behaviour.py` and `bin/check-scenarios.py`:
+exit 0.
+
+Mutants are copies of `reference-player/src/` served with `--reference`
+(outside the repo): `m-ad` marks the alternative `ad` (`sgai-linear.js`,
+`element: 'ad'` for an alternative MPD that is not a List MPD); `m-delay`
+waits 1 s at the top of `execute()` (the primary plays on, the switch starts
+1 s late).
+
+```
+$ run.sh r403-rest --class D1 --vector spec-source/behaviour/R40.3-2.yaml
+4 PASS
+$ run.sh r403-rest-mut-ad … --reference $T/m-ad
+2 PASS, 2 FAIL
+FAIL R40.3-2 D1 selection | … expected linear alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd | observed: observed linear [ad behaviour/fixtures/R40.3/r40-3-2-alt.mpd:alt option null]
+FAIL R40.3-2 D1 presentation | … expected linear [alternative …] | observed: observed linear [ad …] from 8114 to 12089
+$ run.sh r403-rest-mut-delay … --reference $T/m-delay
+1 PASS, 3 FAIL
+FAIL R40.3-2 D1 requests | … break expected at 8000 … observed … at 9018
+FAIL R40.3-2 D1 presentation | … a change at 9093 from none [primary] to linear [alternative …]
+FAIL R40.3-2 D1 beacons | … expected at 8000 | observed: observed at 9093
+```
+
+(`logs/r403-rest*.txt`; load average 2.5–3.0.)

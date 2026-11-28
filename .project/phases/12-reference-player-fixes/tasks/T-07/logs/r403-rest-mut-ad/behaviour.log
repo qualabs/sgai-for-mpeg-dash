@@ -1,0 +1,5 @@
+PASS            R40.3-2 D1                   requests      2 request(s) as expected
+FAIL            R40.3-2 D1                   selection     selection[0] event 2 (urn:mpeg:dash:event:alternativeMPD:insert:2025) of behaviour/fixtures/R40.3/r40-3-2-main.mpd (presented): expected linear alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd; observed linear [ad behaviour/fixtures/R40.3/r40-3-2-alt.mpd:alt option null]
+FAIL            R40.3-2 D1                   presentation  presentation[1] 8000..12000 expected linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd]; observed linear [ad behaviour/fixtures/R40.3/r40-3-2-alt.mpd:alt option null] from 8114 to 12089 [startup 341; observed: 0..8114 none [primary] from 13; 8114..12089 linear [ad behaviour/fixtures/R40.3/r40-3-2-alt.mpd:alt option null]; 12089..14000 none [primary] from 8087]
+PASS            R40.3-2 D1                   beacons       1 beacon(s) as expected
+exit 1: PASS 2  FAIL 2  NOT_VERIFIABLE 0; wall 16.8 s; content 0.0 s (0 ffmpeg runs, 3 cuts from the cache), players 15.7 s

@@ -1,0 +1,6 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-rest  --class D1 --vector spec-source/behaviour/R40.3-2.yaml
+ 13:28:52 up 15 days, 19:24,  0 users,  load average: 2.40, 3.16, 3.76
+4 PASS
+exit 0; wall 16.8 s; full log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-rest/behaviour.log
+exit 0
+ 13:29:09 up 15 days, 19:24,  0 users,  load average: 2.50, 3.13, 3.73
