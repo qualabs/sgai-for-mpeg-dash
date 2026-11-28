@@ -243,7 +243,7 @@ class TransitionHold(unittest.TestCase):
     def test_the_longest_hold_is_a_note(self):
         obs = {"clock": {"holds": [[1000, 900, 300, 300], [5000, 4800, 1000, 1450], [9000, 8700, 50, 50]]}}
         self.assertEqual(behaviour.longest_hold(obs),
-                         "longest transition hold: 1450 ms with nothing on screen at session 4800 ms, "
+                         "longest transition hold: 1450 ms of transition at session 4800 ms, "
                          "1000 ms held (3 transition(s))")
         for none in (None, {}, {"clock": None}, {"clock": {"holds": []}}):
             self.assertIsNone(behaviour.longest_hold(none))
