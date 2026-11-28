@@ -1,0 +1,7 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-03/logs/after-regress --reference /run/user/1000/cto/t03-202611280129-20094/final --class D1,D2,D3,D4,D5 --only UC-01,UC-02,UC-05,UC-11,UC-21,UC-22,R16.3,R1.7,R4.5
+ 02:50:28 up 15 days,  8:45,  0 users,  load average: 2.41, 3.07, 3.27
+241 PASS, 1 FAIL, 12 NOT_VERIFIABLE
+FAIL UC-21 D3 presentation | expected: observed a change at 10342 from none [primary] to overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1], which the vector does not have; presentation[1] expected ... | observed: none observed within 250 (on screen: none [primary] from 0); presentation[1] 10000..20000 expected overlay-lower-third [primary from 600000, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #... | log: .project/phases/12-reference-player-fixes/tasks/T-03/logs/after-regress/behaviour.log:150
+exit 1; wall 18493.5 s; 14 note(s) in the log; full log: .project/phases/12-reference-player-fixes/tasks/T-03/logs/after-regress/behaviour.log
+exit 1
+ 07:58:42 up 15 days, 13:54,  0 users,  load average: 3.07, 2.53, 2.53
