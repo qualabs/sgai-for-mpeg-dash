@@ -186,7 +186,7 @@
   // start-up ends, and start-up is not presentation, but a wait that began
   // there has to end); wall time while there is no frame yet (`clock`
   // not started). `nowWall` is the wall time now. What an `aps` entry's
-  // `delay` is measured on (bin/players/behaviour.mjs, sessionDelay).
+  // `delay` is measured on (the runner's sessionDelay).
   function elapsedSince(clock, t, nowWall) {
     if (!clock || clock.origin === null) return nowWall - t;
     if (t <= clock.origin) return (clock.origin - t) + clock.now();

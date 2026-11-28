@@ -1,0 +1,4 @@
+suite done: 30 files
+Ran 96 tests in 5.518s
+
+OK

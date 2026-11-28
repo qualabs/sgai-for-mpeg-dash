@@ -1,6 +1,16 @@
 # T-07 — Sin inestables (D-4, ADR 0103)
 
-Work in progress; written as it goes.
+**Result.** Two harness causes found and fixed: an `aps` `delay` slept on
+wall time (R40.3-2's early break request) and a seek inside the primary
+taken for a transition (UC-21 D3 and its seek variants, 307–1550 ms late).
+UC-21: PASS 3/3 under the load that reproduced it, the 1 s mutant red.
+R40.3-2 still fails under load: what is left is the reference's switch to a
+late alternative with the primary held on screen, which the clock's contract
+counts (not fixed, not loosened; a decision for the contract). UC-17 D1/D3
+failed under 8 loops for a reason that is not the clock's (`@validFor` on
+real time, the machine 3.4× slow). R28.1-1 D1 [no-activation], UC-08 D1/D2
+and UC-12 D1 did not fail under any condition tried. Regression sample: same
+verdicts. Unit suite: 30 files, exit 0.
 
 ## Setup
 
@@ -228,3 +238,53 @@ why the overlay is ~500 ms late and not 1000.
 UC-21 D3's FAIL handed over by T-03 (the first overlay at 10 342, no seek
 involved) is a different failure from the one reproduced here; it did not
 recur in any run of this task (first overlay at 10 011 in `load8-1`).
+
+## Regression sample (after both fixes)
+
+Ambient load 2–7 from other users (`uptime` in each summary). Before: the
+verdicts of T-03's runs on the same reference (`../T-03/logs/after-regress`,
+`after-targets`).
+
+| Run | Jobs | After | Before |
+|---|---|---|---|
+| `regress-a` | UC-01, UC-02 (all classes and variants), R34.6 (-1 to -4) | 108 PASS | all PASS |
+| `regress-b` | D1 of UC-05, UC-11, UC-21, UC-14; R1.9-1 | 38 PASS, 3 NOT_VERIFIABLE (UC-21 `audio`) | all PASS, UC-21 `audio` NOT_VERIFIABLE |
+| `regress-c` | R16.3-1 (its only class is D4) | 4 PASS | 4 PASS |
+
+## Unit suite
+
+`logs/suite-after.txt`: the 30 `bin/test_*.py`, no FAIL;
+`test_behaviour_harness.py` 96 tests OK (16 new: `SessionDelay` 8,
+`SeekStall` 8). One finding on the way, fixed: `test_behaviour_opt_in.py`
+flagged a comment of `sgai-clock.js` that named the runner's file (the guard
+reads any mention as an invocation); the comment now says "the runner's
+sessionDelay".
+
+## Not verified
+
+- The phase-11 / T-05 FAILs of R28.1-1 D1 [no-activation], UC-08 D1/D2,
+  UC-12 D1 and UC-17 D1 (`complete` 660–2469 ms late), and T-03's UC-21 D3
+  (first overlay at 10 342): not reproduced at `--concurrency 1` under
+  throttle 4, throttle 8, 4 or 8 busy loops. The battery ran them at
+  concurrency 2 (two pages in one Chromium) with load 9–30; that condition
+  was not tried (the dispatch fixed `--concurrency 1`). Their cause is
+  unknown.
+- R40.3-2 is the vector rewritten as `alternative` in a draft outside the
+  repo; the committed vector stays red on HEAD with no load (`head-short-t1`).
+- UC-17's re-resolution was seen once (`load8-1`, D1 and D3); not repeated.
+- The regression sample ran once, under the ambient load of the moment.
+
+## Findings for others
+
+- `spec-source/behaviour/R40.3-2.yaml` writes the alternative MPD as an
+  `ad` candidate; since T-03 (N-10) the reference marks it `alternative`, so
+  `selection` and `presentation` FAIL with no load. A vector to rewrite.
+- The clock's contract: a primary frozen on screen while the Player switches
+  to an alternative counts as presented time ("the content held by the
+  Player"), a blank one does not (transition, ≤ 1000 ms). R40.3-2 under load
+  is decided by that line; whether a switch with the last frame held is a
+  transition is for whoever owns `spec-source/scenarios/README.md` and
+  `TransitionHold.test_something_shown_is_not_a_transition`.
+- `bin/test_behaviour_harness.py` defines `PerClassCapabilities`,
+  `RealDuration` and `RealDurationMedia` twice each (the later definition
+  shadows the earlier); not touched.

@@ -1,0 +1,42 @@
+PASS            UC-05 D1                     requests      3 request(s) as expected
+PASS            UC-05 D1                     selection     1 opportunit(y/ies) as expected
+PASS            UC-05 D1                     presentation  5 segment(s) as expected; startup 385 before the first frame
+PASS            UC-05 D1                     beacons       4 beacon(s) as expected
+PASS            UC-05 D1 [resume-at-734]     requests      2 request(s) as expected
+PASS            UC-05 D1 [resume-at-734]     selection     1 opportunit(y/ies) as expected
+PASS            UC-05 D1 [resume-at-734]     presentation  3 segment(s) as expected; startup 344 before the first frame
+PASS            UC-05 D1 [resume-at-734]     beacons       2 beacon(s) as expected
+PASS            UC-05 D1 [dismiss-at-734]    requests      2 request(s) as expected
+PASS            UC-05 D1 [dismiss-at-734]    selection     1 opportunit(y/ies) as expected
+PASS            UC-05 D1 [dismiss-at-734]    presentation  4 segment(s) as expected; startup 292 before the first frame
+PASS            UC-05 D1 [dismiss-at-734]    beacons       2 beacon(s) as expected
+PASS            UC-11 D1                     requests      3 request(s) as expected
+PASS            UC-11 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-11 D1                     presentation  5 segment(s) as expected; startup 325 before the first frame
+PASS            UC-11 D1                     beacons       3 beacon(s) as expected
+PASS            UC-11 D1                     clicks        2 click-tracking fire(s) as expected
+PASS            UC-11 D1                     destinations  2 destination(s) as expected
+PASS            UC-21 D1                     requests      2 request(s) as expected
+PASS            UC-21 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-21 D1                     presentation  10 segment(s) as expected; startup 201 before the first frame
+NOT_VERIFIABLE  UC-21 D1                     audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-21 D1                     beacons       18 beacon(s) as expected
+PASS            UC-21 D1 [seek-to-1015]      requests      1 request(s) as expected
+PASS            UC-21 D1 [seek-to-1015]      selection     1 opportunit(y/ies) as expected
+PASS            UC-21 D1 [seek-to-1015]      presentation  4 segment(s) as expected; startup 227 before the first frame
+NOT_VERIFIABLE  UC-21 D1 [seek-to-1015]      audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-21 D1 [seek-to-1015]      beacons       5 beacon(s) as expected
+PASS            UC-21 D1 [dismiss-then-rewind] requests      2 request(s) as expected
+PASS            UC-21 D1 [dismiss-then-rewind] selection     2 opportunit(y/ies) as expected
+PASS            UC-21 D1 [dismiss-then-rewind] presentation  8 segment(s) as expected; startup 249 before the first frame
+NOT_VERIFIABLE  UC-21 D1 [dismiss-then-rewind] audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-21 D1 [dismiss-then-rewind] beacons       11 beacon(s) as expected
+PASS            UC-14 D1                     requests      2 request(s) as expected
+PASS            UC-14 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-14 D1                     presentation  3 segment(s) as expected; startup 202 before the first frame
+PASS            UC-14 D1                     beacons       2 beacon(s) as expected
+PASS            R1.9-1 D1                    requests      2 request(s) as expected
+PASS            R1.9-1 D1                    selection     2 opportunit(y/ies) as expected
+PASS            R1.9-1 D1                    presentation  4 segment(s) as expected; startup 247 before the first frame
+PASS            R1.9-1 D1                    beacons       2 beacon(s) as expected
+exit 0: PASS 38  FAIL 0  NOT_VERIFIABLE 3; wall 3899.3 s; content 0.0 s (0 ffmpeg runs, 5 cuts from the cache), players 3897.5 s
