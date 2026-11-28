@@ -1,0 +1,58 @@
+PASS            R4.8 D1                      requests      1 request(s) as expected
+PASS            R4.8 D1                      selection     1 opportunit(y/ies) as expected
+PASS            R4.8 D1                      presentation  3 segment(s) as expected; startup 388 before the first frame
+PASS            R4.8 D1                      beacons       2 beacon(s) as expected
+PASS            R20.1-1 D4                   requests      2 request(s) as expected
+PASS            R20.1-1 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R20.1-1 D4                   presentation  3 segment(s) as expected; startup 277 before the first frame
+PASS            R20.1-1 D4                   beacons       1 beacon(s) as expected
+PASS            R20.1-2 D4                   requests      2 request(s) as expected
+PASS            R20.1-2 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R20.1-2 D4                   presentation  3 segment(s) as expected; startup 202 before the first frame
+PASS            R20.1-2 D4                   beacons       1 beacon(s) as expected
+PASS            R20.1-3 D4                   requests      2 request(s) as expected
+PASS            R20.1-3 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R20.1-3 D4                   presentation  3 segment(s) as expected; startup 213 before the first frame
+PASS            R20.1-3 D4                   beacons       1 beacon(s) as expected
+PASS            R20.1-4 D4                   requests      2 request(s) as expected
+PASS            R20.1-4 D4                   selection     2 opportunit(y/ies) as expected
+PASS            R20.1-4 D4                   presentation  3 segment(s) as expected; startup 236 before the first frame
+PASS            R20.1-4 D4                   beacons       1 beacon(s) as expected
+PASS            R20.1-5 D4                   requests      2 request(s) as expected
+PASS            R20.1-5 D4                   selection     2 opportunit(y/ies) as expected
+PASS            R20.1-5 D4                   presentation  3 segment(s) as expected; startup 267 before the first frame
+PASS            R20.1-5 D4                   beacons       1 beacon(s) as expected
+PASS            R20.1-6 D4                   requests      2 request(s) as expected
+PASS            R20.1-6 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R20.1-6 D4                   presentation  1 segment(s) as expected; startup 255 before the first frame
+PASS            R20.1-6 D4                   beacons       no beacon, as expected
+PASS            R20.1-7 D1                   requests      2 request(s) as expected
+PASS            R20.1-7 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R20.1-7 D1                   presentation  2 segment(s) as expected; startup 280 before the first frame
+PASS            R20.1-7 D1                   beacons       1 beacon(s) as expected
+PASS            R20.3-1 D4                   requests      1 request(s) as expected
+PASS            R20.3-1 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R20.3-1 D4                   presentation  3 segment(s) as expected; startup 224 before the first frame
+PASS            R20.3-1 D4                   beacons       1 beacon(s) as expected
+PASS            R20.3-2 D1                   requests      1 request(s) as expected
+PASS            R20.3-2 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R20.3-2 D1                   presentation  1 segment(s) as expected; startup 405 before the first frame
+PASS            R20.3-2 D1                   beacons       1 beacon(s) as expected
+PASS            R30.2 D1                     requests      2 request(s) as expected
+PASS            R30.2 D1                     selection     1 opportunit(y/ies) as expected
+PASS            R30.2 D1                     presentation  4 segment(s) as expected; startup 287 before the first frame
+PASS            R30.2 D1                     beacons       1 beacon(s) as expected
+PASS            R40.3-1 D1                   requests      2 request(s) as expected
+PASS            R40.3-1 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R40.3-1 D1                   presentation  3 segment(s) as expected; startup 322 before the first frame
+PASS            R40.3-1 D1                   beacons       1 beacon(s) as expected
+PASS            R40.3-2 D1                   requests      2 request(s) as expected
+PASS            R40.3-2 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R40.3-2 D1                   presentation  3 segment(s) as expected; startup 212 before the first frame
+PASS            R40.3-2 D1                   beacons       1 beacon(s) as expected
+note: R4.8 D1: longest transition hold: 3 ms of transition at session 1991 ms, 3 ms held (1 transition(s))
+note: R20.1-7 D1: longest transition hold: 3 ms of transition at session 1982 ms, 3 ms held (1 transition(s))
+note: R30.2 D1: longest transition hold: 101 ms of transition at session 6016 ms, 101 ms held (1 transition(s))
+note: R40.3-1 D1: longest transition hold: 16 ms of transition at session 6004 ms, 16 ms held (1 transition(s))
+note: R40.3-2 D1: longest transition hold: 110 ms of transition at session 8004 ms, 110 ms held (1 transition(s))
+exit 0: PASS 52  FAIL 0  NOT_VERIFIABLE 0; wall 152.6 s; content 0.1 s (0 ffmpeg runs, 3 cuts from the cache), players 151.5 s

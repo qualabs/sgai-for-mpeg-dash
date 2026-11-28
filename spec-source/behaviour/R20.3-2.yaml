@@ -4,6 +4,11 @@
 # starts (play_from). The queue takes the replacement (PRT 2 s) first; a Player in
 # document order starts the insertion. Observed for 3 s only: the replacement is
 # still playing (APDA = min(10, max(8 - 6 + 2, 0)) = 4 s, Table 57).
+#
+# r20-3-2-replace-alt.mpd is an alternative MPD that is not a List MPD: it is recorded as
+# `element: alternative` with its document (context/03 R40: whether an
+# alternative is an ad is not observable by a Player; ADR 0097), and in
+# `selection` as `{document, layout: linear}` for the main MPD's event 2.
 format: sgai-scenario/1
 criterion: R20.3
 criterion_sha256: be9de53fee730ca5889a9f80e7955cafec6fcf80eb308477466564f215e5157d
@@ -31,16 +36,12 @@ outcomes:
     - opportunity: {fixture: behaviour/fixtures/R20.3/r20-3-2-main.mpd, event_id: '2'}
       result: presented
       presented:
-      - candidate: &id001 {fixture: behaviour/fixtures/R20.3/r20-3-2-replace-alt.mpd, id: rep}
-        option: null
-        layout: linear
+      - {document: behaviour/fixtures/R20.3/r20-3-2-replace-alt.mpd, layout: linear}
     presentation:
     - start: 0
       end: 3000
       layout: linear
       shows:
-      - element: ad
-        candidate: *id001
-        option: null
+      - {element: alternative, document: behaviour/fixtures/R20.3/r20-3-2-replace-alt.mpd}
     beacons:
     - {at: 0, fixture: behaviour/fixtures/R20.3/r20-3-2-replace-alt.mpd, id: '1', url: 'https://t.example.com/r20-3-2/replace-imp'}

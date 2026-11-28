@@ -4,6 +4,11 @@
 # empty List MPD of §5.2.3 and its second with a 4 s alternative MPD. The viewer
 # seeks back to 0 at 4 s, so PRT is traversed again at 6 s. A Player that counts
 # the empty answer as the execution does not request again and shows no ad.
+#
+# alt.mpd is an alternative MPD that is not a List MPD: it is recorded as
+# `element: alternative` with its document (context/03 R40: whether an
+# alternative is an ad is not observable by a Player; ADR 0097), and in
+# `selection` as `{document, layout: linear}` for the main MPD's event 1.
 format: sgai-scenario/1
 criterion: R30.2
 criterion_sha256: d3516ac22ad57b77a3acc8d254f7968776d7ab0d60edf5a9155918f30799231c
@@ -36,9 +41,7 @@ outcomes:
     - opportunity: {fixture: behaviour/fixtures/R30.2/main.mpd, event_id: '1'}
       result: presented
       presented:
-      - candidate: &id001 {fixture: behaviour/fixtures/R30.2/alt.mpd, id: alt}
-        option: null
-        layout: linear
+      - {document: behaviour/fixtures/R30.2/alt.mpd, layout: linear}
     presentation:
     - start: 0
       end: 4000
@@ -55,9 +58,7 @@ outcomes:
       end: 10000
       layout: linear
       shows:
-      - element: ad
-        candidate: *id001
-        option: null
+      - {element: alternative, document: behaviour/fixtures/R30.2/alt.mpd}
     - start: 10000
       end: 12000
       layout: none
