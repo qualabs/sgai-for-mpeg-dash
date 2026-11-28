@@ -49,7 +49,12 @@ Checks, each a finding `<check>  <UC>  <detail>`:
              @trackingUris; a destination's candidate has one ClickThrough;
              an `alternative` (a shown element or a `presented` entry) names
              a fixture that is an MPD and not a List MPD (a List MPD's
-             entries are candidates, `ad`); a request's capability parameter
+             entries are candidates, `ad`), and the converse: an `ad` shown
+             element or a `presented` entry naming a `candidate` does not
+             have it in such an MPD (ADR 0097). A List MPD is a fixture
+             declared `list-mpd` or whose MPD@type is "list"; any other MPD
+             is an alternative MPD. A `background` and a beacon's
+             `candidate` are not judged by this; a request's capability parameter
              is one its class sends (`sends_capabilities`, one list or one
              per class)
   S-DOC      every document URL a fixture of the vector points to (an
@@ -410,6 +415,14 @@ def sends_of(v: dict, cls: str) -> list:
     return s.get(cls, []) if isinstance(s, dict) else s
 
 
+def is_alternative_mpd(d: "Doc") -> bool:
+    """An MPD that is not a List MPD. A List MPD is one declared `list-mpd`
+    or whose MPD@type is "list": the test bin/conformance/extract.py deduces
+    the class by, and the reference Player branches on."""
+    return (d.root is not None and _local(d.root) == "MPD" and getattr(d, "cls", None) != "list-mpd"
+            and d.root.get("type") != "list")
+
+
 def check_refs(v: dict, where: str, o: dict, docs: dict, find, cls: str = "") -> None:
     def doc(path, label):
         if path not in docs:
@@ -430,9 +443,16 @@ def check_refs(v: dict, where: str, o: dict, docs: dict, find, cls: str = "") ->
         d = doc(path, label)
         if d is None:
             return
-        if d.root is None or _local(d.root) != "MPD" or getattr(d, "cls", None) == "list-mpd":
+        if not is_alternative_mpd(d):
             find("S-REF", f"{where}.{label}: {path} is not an alternative MPD (an MPD that is not a List MPD; "
                           "a List MPD's entries are candidates, `ad`)")
+
+    def not_alt(ref, label):
+        d = docs.get(ref["fixture"])
+        if d is not None and is_alternative_mpd(d):
+            find("S-REF", f"{where}.{label}: a candidate of {ref['fixture']}, an alternative MPD that is not a "
+                          "List MPD; it is `{element: alternative, document}` in presentation and "
+                          "`{document, layout}` in selection (ADR 0097)")
 
     def opt(c, ref, label):
         if c is None or ref is None:
@@ -486,6 +506,7 @@ def check_refs(v: dict, where: str, o: dict, docs: dict, find, cls: str = "") ->
             if "document" in p:
                 alt(p["document"], f"selection[{i}].presented[{j}].document")
                 continue
+            not_alt(p["candidate"], f"selection[{i}].presented[{j}].candidate")
             opt(cand(p["candidate"], f"selection[{i}].presented[{j}]"), p["option"],
                 f"selection[{i}].presented[{j}].option")
     for i, seg in enumerate(o["presentation"]):
@@ -493,6 +514,8 @@ def check_refs(v: dict, where: str, o: dict, docs: dict, find, cls: str = "") ->
             if "document" in e:
                 alt(e["document"], f"presentation[{i}].shows[{j}].document")
             if "candidate" in e:
+                if e["element"] == "ad":
+                    not_alt(e["candidate"], f"presentation[{i}].shows[{j}].candidate")
                 opt(cand(e["candidate"], f"presentation[{i}].shows[{j}]"), e.get("option"),
                     f"presentation[{i}].shows[{j}].option")
     for f in ("clicks", "destinations"):

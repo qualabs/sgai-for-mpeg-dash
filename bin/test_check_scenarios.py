@@ -13,7 +13,9 @@ copy of spec-source/ and context/:
     fixture green / broken / with a contradicted class, a reference to a
     file that is not a fixture of the vector, a request that is not its .http;
   * S-REF: a candidate, an option, a beacon id, a beacon scope, a beacon url,
-    an opportunity's id, scheme and value;
+    an opportunity's id, scheme and value; an `ad` whose candidate is in an
+    alternative MPD that is not a List MPD (planted on UC-14, the real R4.8),
+    and not one in a List MPD or an OverlayList;
   * S-DOC: each document pointer unanswered / answered by a fixture / by an
     `aps` entry with no document; query subset both ways; another path, host
     or scheme; a relative URL; what is not a document (media, creatives,
@@ -764,6 +766,78 @@ class AlternativeElement(_Unit):
             v = self.vec("UC-14")
             v["outcomes"]["D1"]["selection"][0]["presented"] = [bad]
             self.assertTrue(self.valid(v), bad)
+
+
+class AdInAnAlternativeMpd(_Unit):
+    """S-REF, the converse of AlternativeElement: an `ad` (shown, or a
+    `presented` candidate) whose candidate is in an MPD that is not a List
+    MPD is a finding (ADR 0097); one in a List MPD or a resolution document
+    is not."""
+
+    MSG = "an alternative MPD that is not a List MPD"
+
+    def as_ad(self, v, doc, fixture=None, cand=None):
+        """`v` with every `alternative` naming `doc` written the pre-ADR-0097
+        way: an `ad` with a candidate of `fixture` (default `doc`)."""
+        cand = cand or {"fixture": fixture or doc, "index": 1}
+        for o in v["outcomes"].values():
+            for s in o["selection"]:
+                s["presented"] = [{"candidate": dict(cand), "option": None, "layout": p["layout"]}
+                                  if p.get("document") == doc else p for p in s["presented"]]
+            for seg in o["presentation"]:
+                seg["shows"] = [{"element": "ad", "candidate": dict(cand), "option": None}
+                                if e.get("document") == doc else e for e in seg["shows"]]
+        return v
+
+    def test_planted_on_uc14(self):
+        doc = "examples/annex-n/N.4-1.mpd"
+        v = self.vec("UC-14")
+        written = sum(1 for o in v["outcomes"].values() for s in o["selection"] for p in s["presented"]
+                      if p.get("document") == doc) + \
+            sum(1 for o in v["outcomes"].values() for sg in o["presentation"] for e in sg["shows"]
+                if e.get("document") == doc)
+        self.assertGreater(written, 1)
+        got = self.new(self.vec("UC-14"), self.as_ad(v, doc))
+        self.assertEqual([c for c, _ in got], ["S-REF"] * written, got)
+        self.assertTrue(all(self.MSG in d and doc in d for _, d in got), got)
+
+    def test_the_real_case_r48(self):
+        v = yaml.safe_load((ROOT / "spec-source" / "behaviour" / "R4.8.yaml").read_text())
+        self.assertEqual(self.findings(v), [])
+        got = self.new(v, self.as_ad(yaml.safe_load((ROOT / "spec-source" / "behaviour" / "R4.8.yaml").read_text()),
+                                     "behaviour/fixtures/R4.8/alt.mpd", cand={"fixture": "behaviour/fixtures/R4.8/alt.mpd",
+                                                                               "id": "alt"}))
+        self.assertEqual([c for c, _ in got], ["S-REF", "S-REF"], got)
+
+    def test_a_list_mpd_candidate_is_clean(self):
+        v = self.vec("UC-14")
+        v["fixtures"].append({"path": "examples/annex-a/A.3-1.mpd"})
+        before = [dict(f) for f in v["fixtures"]]
+        b = yaml.safe_load(yaml.safe_dump(v))
+        got = self.new(b, self.as_ad(v, "examples/annex-n/N.4-1.mpd", fixture="examples/annex-a/A.3-1.mpd"))
+        self.assertEqual([d for _, d in got if self.MSG in d], [], got)
+        self.assertEqual(v["fixtures"], before)
+
+    def test_a_resolution_document_candidate_is_clean(self):
+        # UC-14's own overlay `ad`s are candidates of an OverlayList.
+        self.assertEqual([d for _, d in self.findings(self.vec("UC-14")) if self.MSG in d], [])
+
+    def test_list_mpd_by_type_or_class(self):
+        from lxml import etree
+
+        class D:
+            pass
+
+        def doc(xml, cls=None):
+            d = D()
+            d.root, d.cls = etree.fromstring(xml), cls
+            return d
+        mpd = '<MPD xmlns="urn:mpeg:dash:schema:mpd:2011"%s/>'
+        self.assertTrue(cs.is_alternative_mpd(doc(mpd % "", "sps-mpd")))
+        self.assertTrue(cs.is_alternative_mpd(doc(mpd % ' type="static"', "publisher-mpd")))
+        self.assertFalse(cs.is_alternative_mpd(doc(mpd % ' type="list"')))
+        self.assertFalse(cs.is_alternative_mpd(doc(mpd % "", "list-mpd")))
+        self.assertFalse(cs.is_alternative_mpd(doc('<OverlayList/>', "overlay-list")))
 
 
 class DefectiveMedia(_Unit):

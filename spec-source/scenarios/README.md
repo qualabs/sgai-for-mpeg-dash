@@ -152,7 +152,11 @@ outcome for a class the UC does not state is a finding.
   names); the Player marks it `data-sgai-element="alternative"`. Which
   element a linear event's surface is: `alternative` for an alternative MPD
   that is not a List MPD, `ad` for a List MPD's candidate. Vectors that
-  write neither keep meaning what they meant.
+  write neither keep meaning what they meant. The check holds both ways
+  (S-REF): an `alternative` must name an MPD that is not a List MPD, and an
+  `ad` shown or a `presented` candidate must not be in one. A List MPD is a
+  fixture of class `list-mpd` or whose `MPD@type` is `list`; any other MPD
+  is an alternative MPD.
 - **`beacons`**: every beacon fired, with its time, its fixture and `@id`,
   `candidate` when the `@id` is scoped by the candidate, and its `url`
   (checked against the event's text).
