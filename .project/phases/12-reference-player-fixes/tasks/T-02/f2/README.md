@@ -213,3 +213,35 @@ R13.3 "up to and including that instant" → passes at 2, 32, 62 s, the third
 cut at 72 s after its 0 s beacon only; R16.3 "An ad's beacons are measured
 from the start of its stretch; the dismissal delay, from the start of the
 slot" → B's 2 s at 6000 + 2000, dismissible from 2000 + 7000.
+
+## End state
+
+```
+$ python3 bin/check-behaviour.py
+population 82 (from the level-2 catalogue): 66 with a test, 16 NOT_VERIFIABLE in index.yaml, 0 uncovered; 0 findings
+exit 0
+$ python3 bin/check-scenarios.py
+23 vectors of 23 use cases; 0 findings; without a vector: none
+exit 0
+$ for t in bin/test_*.py; do uv run … python3 "$t" || echo "FAIL $t"; done
+30 files, no FAIL
+```
+
+Count tests changed (e78247f): `test_check_behaviour.test_catalogue` 76 → 82
+(Player 59 → 65: T-01 sent R1.7, R1.8, R4.12, R1.9 to level 3 and added
+R16.3, R36.8); `test_check_scenarios.test_tree` 22 → 23 vectors (UC-23, f1).
+The 23 was seen failing when set back to 22 (`AssertionError: 23 != 22`).
+
+## What T-03 must make pass (failing on today's reference)
+
+- `scenarios/UC-08` D1 `presentation` (the pause preload, N-2; load-dependent
+  today, also T-07's).
+- `behaviour/R13.1-2` D4, `R13.1-3` D4 (requests, selection, beacons) and
+  `R34.6-4` D1/D4 main run (requests, selection, presentation, beacons): a
+  seek inside the window keeps the execution and re-dispatches (N-3).
+
+## Not verified
+
+- Each verdict is from one run; none was repeated.
+- The stand-ins (`preload`, `inner-seek-acc`) are not T-03's code: that the
+  tests pass on T-03's reference is for T-03 to show.
