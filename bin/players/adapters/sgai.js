@@ -108,13 +108,13 @@
   }
 
   // Shown: displayed, visible, opaque, with an area inside the viewport and,
-  // for a <video>, a frame.
-  function shownRect(el, box) {
+  // for a <video>, a frame (`frameless`: whether or not it has one).
+  function shownRect(el, box, frameless) {
     for (let e = el; e && e !== container.parentNode; e = e.parentElement) {
       const cs = getComputedStyle(e);
       if (cs.display === 'none' || cs.visibility !== 'visible' || Number(cs.opacity) === 0) return null;
     }
-    if (el.tagName === 'VIDEO' && el.readyState < 2) return null;
+    if (el.tagName === 'VIDEO' && el.readyState < 2 && !frameless) return null;
     if (el.tagName === 'IMG' && !(el.complete && el.naturalWidth > 0)) return null;
     const r = el.getBoundingClientRect();
     const x0 = Math.max(r.left, box.left);
@@ -162,8 +162,11 @@
       const role = el === primary ? 'primary'
         : (LINEAR_ROLES.includes(el.dataset.sgaiElement) ? 'ad' : null);
       if (!role) continue;
-      videos.push({ id: serial(el), role, shown: !!shownRect(el, box), paused: el.paused,
-        time: el.currentTime, rate: el.playbackRate, seeks: el === primary ? seeks : 0 });
+      const v = { id: serial(el), role, shown: !!shownRect(el, box), paused: el.paused,
+        time: el.currentTime, rate: el.playbackRate, seeks: el === primary ? seeks : 0 };
+      // the primary left in place with no frame (a seek): sgai-clock.js case 4
+      if (el === primary) v.visible = v.shown || !!shownRect(el, box, true);
+      videos.push(v);
     }
     let surfaces = 0;
     for (const el of container.querySelectorAll(

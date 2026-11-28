@@ -1,0 +1,110 @@
+PASS            R28.1-1 D1                   requests      1 request(s) as expected
+PASS            R28.1-1 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R28.1-1 D1                   presentation  3 segment(s) as expected; startup 3001 before the first frame
+PASS            R28.1-1 D1                   beacons       1 beacon(s) as expected
+PASS            R28.1-1 D1                   clicks        2 click-tracking fire(s) as expected
+PASS            R28.1-1 D1                   destinations  1 destination(s) as expected
+PASS            R28.1-1 D1 [no-activation]   requests      1 request(s) as expected
+PASS            R28.1-1 D1 [no-activation]   selection     1 opportunit(y/ies) as expected
+PASS            R28.1-1 D1 [no-activation]   presentation  3 segment(s) as expected; startup 2381 before the first frame
+PASS            R28.1-1 D1 [no-activation]   beacons       1 beacon(s) as expected
+PASS            R28.1-1 D1 [no-activation]   clicks        no click-tracking, as expected
+PASS            R28.1-1 D1 [no-activation]   destinations  no destination made available, as expected
+PASS            UC-08 D1                     requests      4 request(s) as expected
+PASS            UC-08 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D1                     presentation  6 segment(s) as expected; startup 2815 before the first frame
+PASS            UC-08 D1                     beacons       5 beacon(s) as expected
+PASS            UC-08 D2                     requests      4 request(s) as expected
+PASS            UC-08 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D2                     presentation  6 segment(s) as expected; startup 4143 before the first frame
+PASS            UC-08 D2                     beacons       5 beacon(s) as expected
+PASS            UC-08 D3                     requests      2 request(s) as expected
+PASS            UC-08 D3                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D3                     presentation  6 segment(s) as expected; startup 3512 before the first frame
+PASS            UC-08 D3                     beacons       5 beacon(s) as expected
+PASS            UC-12 D1                     requests      3 request(s) as expected
+PASS            UC-12 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-12 D1                     presentation  3 segment(s) as expected; startup 5233 before the first frame
+PASS            UC-12 D1                     beacons       2 beacon(s) as expected
+PASS            UC-12 D2                     requests      3 request(s) as expected
+PASS            UC-12 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-12 D2                     presentation  3 segment(s) as expected; startup 4619 before the first frame
+PASS            UC-12 D2                     beacons       2 beacon(s) as expected
+PASS            UC-12 D3                     requests      2 request(s) as expected
+PASS            UC-12 D3                     selection     2 opportunit(y/ies) as expected
+PASS            UC-12 D3                     presentation  3 segment(s) as expected; startup 3097 before the first frame
+PASS            UC-12 D3                     beacons       2 beacon(s) as expected
+PASS            UC-12 D1 [path-2-both-empty] requests      2 request(s) as expected
+PASS            UC-12 D1 [path-2-both-empty] selection     2 opportunit(y/ies) as expected
+PASS            UC-12 D1 [path-2-both-empty] presentation  1 segment(s) as expected; startup 2818 before the first frame
+PASS            UC-12 D1 [path-2-both-empty] beacons       no beacon, as expected
+PASS            UC-12 D2 [path-2-both-empty] requests      2 request(s) as expected
+PASS            UC-12 D2 [path-2-both-empty] selection     2 opportunit(y/ies) as expected
+PASS            UC-12 D2 [path-2-both-empty] presentation  1 segment(s) as expected; startup 4113 before the first frame
+PASS            UC-12 D2 [path-2-both-empty] beacons       no beacon, as expected
+PASS            UC-12 D3 [path-2-both-empty] requests      2 request(s) as expected
+PASS            UC-12 D3 [path-2-both-empty] selection     2 opportunit(y/ies) as expected
+PASS            UC-12 D3 [path-2-both-empty] presentation  1 segment(s) as expected; startup 2682 before the first frame
+PASS            UC-12 D3 [path-2-both-empty] beacons       no beacon, as expected
+PASS            UC-12 D3 [path-4-video-only-first] requests      2 request(s) as expected
+PASS            UC-12 D3 [path-4-video-only-first] selection     2 opportunit(y/ies) as expected
+PASS            UC-12 D3 [path-4-video-only-first] presentation  3 segment(s) as expected; startup 2782 before the first frame
+PASS            UC-12 D3 [path-4-video-only-first] beacons       2 beacon(s) as expected
+FAIL            UC-17 D1                     requests      unexpected request https://aps.example.com/nl/overlay?d=6&e=5&sgai-allowed-layouts=squeezeback-l-shape-upper-left%20overlay-lower-third at 69995 (answered_by examples/annex-q/Q.3-1.xml)
+PASS            UC-17 D1                     selection     1 opportunit(y/ies) as expected
+PASS            UC-17 D1                     presentation  3 segment(s) as expected; startup 4491 before the first frame
+FAIL            UC-17 D1                     beacons       beacons[2] https://t.example.com/complete?cr=1701 (@id 3) expected at 100000; observed at never
+PASS            UC-17 D2                     requests      4 request(s) as expected
+PASS            UC-17 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-17 D2                     presentation  4 segment(s) as expected; startup 2202 before the first frame
+PASS            UC-17 D2                     beacons       4 beacon(s) as expected
+FAIL            UC-17 D3                     requests      unexpected request https://aps.example.com/nl/overlay?d=6&e=5&sgai-allowed-layouts=squeezeback-l-shape-upper-left%20overlay-lower-third at 69978 (answered_by examples/annex-q/Q.3-1.xml)
+PASS            UC-17 D3                     selection     1 opportunit(y/ies) as expected
+PASS            UC-17 D3                     presentation  3 segment(s) as expected; startup 1925 before the first frame
+FAIL            UC-17 D3                     beacons       beacons[2] https://t.example.com/complete?cr=1701 (@id 3) expected at 100000; observed at never
+PASS            UC-21 D1                     requests      2 request(s) as expected
+PASS            UC-21 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-21 D1                     presentation  10 segment(s) as expected; startup 1806 before the first frame
+NOT_VERIFIABLE  UC-21 D1                     audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-21 D1                     beacons       18 beacon(s) as expected
+PASS            UC-21 D3                     requests      2 request(s) as expected
+PASS            UC-21 D3                     selection     2 opportunit(y/ies) as expected
+FAIL            UC-21 D3                     presentation  observed a change at 45314 from none [nothing] to none [primary], which the vector does not have; observed a change at 55361 from none [primary] to overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1], which the vector does not have; observed a change at 65366 from overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] to overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1], which the vector does not have; observed a change at 75393 from overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1] to overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#3 option #1], which the vector does not have; observed a change at 85313 from overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#3 option #1] to none [primary], which the vector does not have; presentation[6] expected a change at 55000 to overlay-lower-third [primary from 600000, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1]; none observed within 250 (on screen: none [primary] from 45314) (+8 more) [startup 3711; observed: 0..10011 none [primary] from 590006; 10011..20068 overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] from 600017; 20068..30032 overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1] from 610075; 30032..40031 overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#3 option #1] from 620038; 40031..45007 none [primary] from 630037; 45007..45314 none [nothing]; 45314..55361 none [primary] from 590001; 55361..65366 overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] from 600048]
+NOT_VERIFIABLE  UC-21 D3                     audio         the observation carries no audio state: what is heard is not measured
+FAIL            UC-21 D3                     beacons       beacons[9] https://t.example.com/imp?cr=2101 (@id 1) expected at 55000; observed at 55361; beacons[10] https://t.example.com/q1?cr=2101 (@id 2) expected at 57500; observed at 57857; beacons[11] https://t.example.com/complete?cr=2101 (@id 3) expected at 65000; observed at 65328; beacons[12] https://t.example.com/imp?cr=2102 (@id 1) expected at 65000; observed at 65330; beacons[13] https://t.example.com/q1?cr=2102 (@id 2) expected at 67500; observed at 67862; beacons[14] https://t.example.com/complete?cr=2102 (@id 3) expected at 75000; observed at 75322 (+12 more)
+PASS            UC-21 D2                     requests      2 request(s) as expected
+PASS            UC-21 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-21 D2                     presentation  2 segment(s) as expected; startup 2598 before the first frame
+PASS            UC-21 D2                     beacons       no beacon, as expected
+PASS            UC-21 D1 [seek-to-1015]      requests      1 request(s) as expected
+PASS            UC-21 D1 [seek-to-1015]      selection     1 opportunit(y/ies) as expected
+FAIL            UC-21 D1 [seek-to-1015]      presentation  observed a change at 5542 from overlay-lower-third [ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] to overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1], which the vector does not have; observed a change at 15567 from overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] to overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1], which the vector does not have; observed a change at 20578 from overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1] to none [primary], which the vector does not have; presentation[2] expected a change at 15000 to overlay-lower-third [primary from 625000, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1]; none observed within 250 (on screen: overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] from 5542); presentation[3] expected a change at 20000 to none [primary from 630000]; none observed within 250 (on screen: overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1] from 15567); presentation[1] 5000..15000 expected overlay-lower-third [primary from 615000, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1]; observed overlay-lower-third [ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] from 5135 to 5542 (+2 more) [startup 2406; observed: 0..5135 none [primary] from 590011; 5135..5542 overlay-lower-third [ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1]; 5542..15567 overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] from 615004; 15567..20578 overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1] from 625029; 20578..90000 none [primary] from 630040]
+NOT_VERIFIABLE  UC-21 D1 [seek-to-1015]      audio         the observation carries no audio state: what is heard is not measured
+FAIL            UC-21 D1 [seek-to-1015]      beacons       beacons[1] https://t.example.com/q1?cr=2101 (@id 2) expected at 7500; observed at 8064; beacons[2] https://t.example.com/complete?cr=2101 (@id 3) expected at 15000; observed at 15554; beacons[3] https://t.example.com/imp?cr=2102 (@id 1) expected at 15000; observed at 15575; beacons[4] https://t.example.com/q1?cr=2102 (@id 2) expected at 17500; observed at 18050; unexpected beacon https://t.example.com/q1?cr=2101 at 8064; unexpected beacon https://t.example.com/complete?cr=2101 at 15554 (+2 more)
+PASS            UC-21 D3 [seek-to-1015]      requests      1 request(s) as expected
+PASS            UC-21 D3 [seek-to-1015]      selection     1 opportunit(y/ies) as expected
+FAIL            UC-21 D3 [seek-to-1015]      presentation  observed a change at 5938 from overlay-lower-third [ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] to overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1], which the vector does not have; observed a change at 15984 from overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] to overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1], which the vector does not have; observed a change at 20930 from overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1] to none [primary], which the vector does not have; presentation[2] expected a change at 15000 to overlay-lower-third [primary from 625000, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1]; none observed within 250 (on screen: overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] from 5938); presentation[3] expected a change at 20000 to none [primary from 630000]; none observed within 250 (on screen: overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1] from 15984); presentation[1] 5000..15000 expected overlay-lower-third [primary from 615000, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1]; observed overlay-lower-third [ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] from 5132 to 5938 (+2 more) [startup 1799; observed: 0..5132 none [primary] from 590006; 5132..5938 overlay-lower-third [ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1]; 5938..15984 overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] from 615002; 15984..20930 overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1] from 625051; 20930..90000 none [primary] from 629997]
+NOT_VERIFIABLE  UC-21 D3 [seek-to-1015]      audio         the observation carries no audio state: what is heard is not measured
+FAIL            UC-21 D3 [seek-to-1015]      beacons       beacons[1] https://t.example.com/q1?cr=2101 (@id 2) expected at 7500; observed at 8493; beacons[2] https://t.example.com/complete?cr=2101 (@id 3) expected at 15000; observed at 15984; beacons[3] https://t.example.com/imp?cr=2102 (@id 1) expected at 15000; observed at 15985; beacons[4] https://t.example.com/q1?cr=2102 (@id 2) expected at 17500; observed at 18461; unexpected beacon https://t.example.com/q1?cr=2101 at 8493; unexpected beacon https://t.example.com/complete?cr=2101 at 15984 (+2 more)
+PASS            UC-21 D2 [seek-to-1015]      requests      1 request(s) as expected
+PASS            UC-21 D2 [seek-to-1015]      selection     1 opportunit(y/ies) as expected
+PASS            UC-21 D2 [seek-to-1015]      presentation  2 segment(s) as expected; startup 2696 before the first frame
+PASS            UC-21 D2 [seek-to-1015]      beacons       no beacon, as expected
+PASS            UC-21 D1 [dismiss-then-rewind] requests      2 request(s) as expected
+PASS            UC-21 D1 [dismiss-then-rewind] selection     2 opportunit(y/ies) as expected
+FAIL            UC-21 D1 [dismiss-then-rewind] presentation  observed a change at 46523 from none [nothing] to none [primary], which the vector does not have; observed a change at 56527 from none [primary] to overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1], which the vector does not have; observed a change at 66543 from overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] to overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1], which the vector does not have; observed a change at 76527 from overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1] to overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#3 option #1], which the vector does not have; observed a change at 86525 from overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#3 option #1] to none [primary], which the vector does not have; presentation[4] expected a change at 55000 to overlay-lower-third [primary from 600000, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1]; none observed within 250 (on screen: none [primary] from 46523) (+8 more) [startup 4585; observed: 0..10024 none [primary] from 590003; 10024..17045 overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] from 600027; 17045..45010 none [primary] from 607048; 45010..46523 none [nothing]; 46523..56527 none [primary] from 590012; 56527..66543 overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1] from 600017; 66543..76527 overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#2 option #1] from 610032; 76527..86525 overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#3 option #1] from 620016]
+NOT_VERIFIABLE  UC-21 D1 [dismiss-then-rewind] audio         the observation carries no audio state: what is heard is not measured
+FAIL            UC-21 D1 [dismiss-then-rewind] beacons       beacons[2] https://t.example.com/imp?cr=2101 (@id 1) expected at 55000; observed at 56556; beacons[3] https://t.example.com/q1?cr=2101 (@id 2) expected at 57500; observed at 59012; beacons[4] https://t.example.com/complete?cr=2101 (@id 3) expected at 65000; observed at 66543; beacons[5] https://t.example.com/imp?cr=2102 (@id 1) expected at 65000; observed at 66543; beacons[6] https://t.example.com/q1?cr=2102 (@id 2) expected at 67500; observed at 69060; beacons[7] https://t.example.com/complete?cr=2102 (@id 3) expected at 75000; observed at 76527 (+12 more)
+PASS            UC-21 D3 [dismiss-then-rewind] requests      2 request(s) as expected
+PASS            UC-21 D3 [dismiss-then-rewind] selection     2 opportunit(y/ies) as expected
+PASS            UC-21 D3 [dismiss-then-rewind] presentation  8 segment(s) as expected; startup 2297 before the first frame
+NOT_VERIFIABLE  UC-21 D3 [dismiss-then-rewind] audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-21 D3 [dismiss-then-rewind] beacons       11 beacon(s) as expected
+note: UC-21 D1: longest transition hold: 618 ms with nothing on screen at session 45020 ms, 618 ms held (1 transition(s))
+note: UC-21 D3: longest transition hold: 1306 ms with nothing on screen at session 45007 ms, 1000 ms held (1 transition(s))
+note: UC-21 D2: longest transition hold: 1012 ms with nothing on screen at session 45007 ms, 1000 ms held (1 transition(s))
+note: UC-21 D3 [seek-to-1015]: longest transition hold: 79 ms with nothing on screen at session 5029 ms, 79 ms held (1 transition(s))
+note: UC-21 D2 [seek-to-1015]: longest transition hold: 300 ms with nothing on screen at session 5018 ms, 300 ms held (1 transition(s))
+note: UC-21 D1 [dismiss-then-rewind]: longest transition hold: 2507 ms with nothing on screen at session 45010 ms, 1000 ms held (1 transition(s))
+note: UC-21 D3 [dismiss-then-rewind]: longest transition hold: 802 ms with nothing on screen at session 45013 ms, 802 ms held (1 transition(s))
+exit 1: PASS 84  FAIL 12  NOT_VERIFIABLE 6; wall 6011.8 s; content 0.8 s (0 ffmpeg runs, 8 cuts from the cache), players 5990.4 s

@@ -259,6 +259,72 @@ class TransitionHold(unittest.TestCase):
         self.assertEqual((out, holds), ([0, 1000, 1500, 2000], []))
 
 
+def seeking(visible=True, paused=False, t=45.0):
+    """The primary left in place by the Player with no frame to show (a
+    seek): not shown, but displayed (`visible`) unless the Player hid it."""
+    v = vid("primary", t, shown=False, paused=paused, seeks=1)
+    if visible is not None:
+        v["visible"] = visible
+    return {"videos": [v], "surfaces": 0}
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class SeekStall(unittest.TestCase):
+    """A viewer's seek inside the primary: Chromium shows no frame until the
+    primary lands, and no presentation ended, so it is a stall (the clock
+    stands still, with no bound), not a transition (held at most 1000 ms)."""
+    PLAY = [[0, primary_on(44.0)], [1000, primary_on(45.0)]]
+
+    def test_a_seek_blank_after_the_primary_stands_still(self):
+        out, holds = run_clock_holds("presentation", self.PLAY + [[1100, seeking()], [2400, seeking()],
+                                                                  [2500, primary_on(590.0)],
+                                                                  [2600, {"videos": [vid("primary", 590.1, seeks=1)],
+                                                                          "surfaces": 1}]])
+        self.assertEqual(out, [0, 1000, 1000, 1000, 1000, 1100])
+        self.assertEqual(holds, [])
+
+    def test_a_long_seek_is_still_a_stall(self):
+        out, _ = run_clock_holds("presentation", self.PLAY + [[1100, seeking()], [6000, seeking()]])
+        self.assertEqual(out, [0, 1000, 1000, 1000])
+
+    def test_the_primary_hidden_by_the_player_is_a_transition(self):
+        out, holds = run_clock_holds("presentation", self.PLAY + [[1100, seeking(visible=False)],
+                                                                  [2400, seeking(visible=False)]])
+        self.assertEqual(out, [0, 1000, 1000, 1400])
+        self.assertEqual(holds, [[1000, 1000, 1000, 1400]])
+
+    def test_after_a_linear_ad_it_is_a_transition(self):
+        # UC-02's return to the primary at RT: a presentation ended (the ad)
+        out, holds = run_clock_holds("presentation", [[0, ad_on(0)], [1000, ad_on(1.0)], [1500, seeking(t=20)],
+                                                      [2300, seeking(t=20)]])
+        self.assertEqual(out, [0, 1000, 1000, 1300])
+        self.assertEqual(holds, [[1000, 1000, 1000, 1300]])
+
+    def test_a_paused_primary_is_not_a_stall(self):
+        out, _ = run_clock_holds("presentation", self.PLAY + [[1100, seeking(paused=True)],
+                                                              [2400, seeking(paused=True)]])
+        self.assertEqual(out, [0, 1000, 1000, 1400])
+
+    def test_unknown_visibility_is_never_a_stall(self):
+        # a record of a page that does not report `visible`: as before
+        out, _ = run_clock_holds("presentation", self.PLAY + [[1100, seeking(visible=None)],
+                                                              [2400, seeking(visible=None)]])
+        self.assertEqual(out, [0, 1000, 1000, 1400])
+
+    def test_after_the_primary_held_by_the_player_it_is_a_transition(self):
+        held = {"videos": [vid("primary", 45.0, paused=True)], "surfaces": 1}
+        out, _ = run_clock_holds("presentation", self.PLAY + [[1500, held], [1600, seeking()],
+                                                              [2900, seeking()]])
+        self.assertEqual(out, [0, 1000, 1500, 1500, 1900])
+
+    def test_a_viewer_pause_keeps_what_was_presented(self):
+        # pause, seek while paused, resume: the primary was what was presented
+        paused = {"viewerPaused": True, "videos": [vid("primary", 45.0, paused=True)], "surfaces": 1}
+        out, _ = run_clock_holds("presentation", self.PLAY + [[1500, paused], [2000, paused], [2100, seeking()],
+                                                              [4000, seeking()]])
+        self.assertEqual(out, [0, 1000, 1500, 2000, 2000, 2000])
+
+
 # --------------------------------------------------------------------------- an `aps` delay, on the session clock
 
 def run_elapsed(ticks: list | None, queries: list) -> list:

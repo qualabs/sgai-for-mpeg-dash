@@ -13,16 +13,22 @@
 //      an `ad` <video> is shown and not paused; the first such one);
 //   3. else the media time the primary <video> advanced, divided by its rate,
 //      while it is shown and not paused;
-//   4. else, while nothing is on screen in place of the content (no `primary`
+//   4. else nothing, while the primary is left in place and not paused but
+//      has no frame to show (a seek or a rebuffer inside the primary's own
+//      presentation: Chromium reports no frame while it seeks), when what
+//      was presented before it was the primary itself: a stall, as in 3,
+//      with no bound, since no presentation ended (a seek's jump is not an
+//      advance, and the time it takes to land is not presented either);
+//   5. else, while nothing is on screen in place of the content (no `primary`
 //      and no `ad` surface shown: one presentation has ended and the next
 //      has not shown its first frame), nothing, for at most HOLD_MS of wall
 //      time per such transition, and the wall time that passed beyond it: the
 //      Player's switching latency is not presented time, as start-up is not,
 //      and a Player that shows nothing for longer still runs late;
-//   5. else the wall time that passed: an image or HTML takeover, the primary
+//   6. else the wall time that passed: an image or HTML takeover, the primary
 //      held paused by the Player.
 //
-// A transition is a run of consecutive ticks in case 4; a viewer pause, or
+// A transition is a run of consecutive ticks in case 5; a viewer pause, or
 // anything shown, ends it, and the next one has a bound of its own. Each one
 // is kept in `holds` as [wall ms at its start, session ms at its start, ms
 // held, ms long]. A state that does not say whether a surface is shown
@@ -48,11 +54,14 @@
   const HOLD_MS = 1000;        // a transition with nothing on screen holds the clock this long at most
 
   // Which source drives the clock now. `state`: { viewerPaused, videos: [{ id,
-  // role: 'primary' | 'ad', shown, paused, time (s), rate }], surfaces }:
-  // `surfaces`, how many `primary` or `ad` surfaces of any kind are shown.
-  // Returns { kind: 'wall', why }, { kind: 'hold', why } or
+  // role: 'primary' | 'ad', shown, visible, paused, time (s), rate }],
+  // surfaces }: `surfaces`, how many `primary` or `ad` surfaces of any kind
+  // are shown; `visible`, displayed and in the viewport whether or not it has
+  // a frame (absent: not known, never a stall). `prev`, what was presented
+  // before (the `why` of the last tick that presented something). Returns
+  // { kind: 'wall', why }, { kind: 'hold', why }, { kind: 'stall', why } or
   // { kind: 'media', id, why }.
-  function driverOf(state) {
+  function driverOf(state, prev) {
     if (state.viewerPaused) return { kind: 'wall', why: 'viewer-paused' };
     const videos = state.videos || [];
     const primary = videos.find((v) => v.role === 'primary');
@@ -61,6 +70,9 @@
       if (ad) return { kind: 'media', id: ad.id, why: 'linear-ad' };
     }
     if (primary && primary.shown && !primary.paused) return { kind: 'media', id: primary.id, why: 'primary' };
+    if (primary && primary.visible === true && !primary.shown && !primary.paused && prev === 'primary') {
+      return { kind: 'stall', why: 'primary-stall' };
+    }
     if (state.surfaces === 0) return { kind: 'hold', why: 'transition' };
     return { kind: 'wall', why: 'no-playing-video' };
   }
@@ -77,6 +89,7 @@
       this.switchedAt = null; // wall ms of the last change of driver after start()
       this.holds = [];        // [wall ms, session ms, ms held, ms long] per transition
       this.hold = null;       // the transition under way, or null
+      this.presented = null;  // what the last tick that presented something presented
     }
 
     // Starts the clock at the first frame (`wall`), with the videos as they
@@ -87,7 +100,9 @@
       this.last = wall;
       this.session = 0;
       this._remember(state);
-      this.why = this.mode === 'wall' ? 'wall' : driverOf(state).why;
+      const d0 = driverOf(state, null);
+      this.why = this.mode === 'wall' ? 'wall' : d0.why;
+      this.presented = d0.kind === 'media' ? d0.why : null;
       this.points.push([wall, 0, this.why]);
     }
 
@@ -99,8 +114,11 @@
       let step = dt;
       let why = 'wall';
       if (this.mode !== 'wall') {
-        const d = driverOf(state);
+        const d = driverOf(state, this.presented);
         why = d.why;
+        if (d.kind === 'media') this.presented = d.why;
+        else if (d.kind === 'wall' && d.why !== 'viewer-paused') this.presented = d.why;
+        if (d.kind === 'stall') step = 0;
         if (d.why !== (this.why || '').split(':')[0]) this.switchedAt = wall;
         if (d.kind === 'hold' && (this.hold || dt > 0)) {
           if (!this.hold) {

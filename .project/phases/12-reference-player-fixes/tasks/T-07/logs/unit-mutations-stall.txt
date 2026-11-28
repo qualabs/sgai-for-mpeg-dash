@@ -1,0 +1,28 @@
+== no-prev: '&& !primary.paused && prev === 'primary')' -> '&& !primary.paused)'
+FAIL: test_after_a_linear_ad_it_is_a_transition (__main__.SeekStall.test_after_a_linear_ad_it_is_a_transition)
+FAIL: test_after_the_primary_held_by_the_player_it_is_a_transition (__main__.SeekStall.test_after_the_primary_held_by_the_player_it_is_a_transition)
+Ran 38 tests in 2.414s
+FAILED (failures=2)
+== no-visible: 'primary.visible === true && ' -> ''
+FAIL: test_the_primary_hidden_by_the_player_is_a_transition (__main__.SeekStall.test_the_primary_hidden_by_the_player_is_a_transition)
+FAIL: test_unknown_visibility_is_never_a_stall (__main__.SeekStall.test_unknown_visibility_is_never_a_stall)
+Ran 38 tests in 3.024s
+FAILED (failures=2)
+== no-paused: '!primary.shown && !primary.paused && prev' -> '!primary.shown && prev'
+FAIL: test_a_paused_primary_is_not_a_stall (__main__.SeekStall.test_a_paused_primary_is_not_a_stall)
+Ran 38 tests in 2.474s
+FAILED (failures=1)
+== stall-runs-wall: 'if (d.kind === 'stall') step = 0;' -> ''
+FAIL: test_a_long_seek_is_still_a_stall (__main__.SeekStall.test_a_long_seek_is_still_a_stall)
+FAIL: test_a_seek_blank_after_the_primary_stands_still (__main__.SeekStall.test_a_seek_blank_after_the_primary_stands_still)
+FAIL: test_a_viewer_pause_keeps_what_was_presented (__main__.SeekStall.test_a_viewer_pause_keeps_what_was_presented)
+Ran 38 tests in 2.408s
+FAILED (failures=3)
+== pause-overwrites: 'else if (d.kind === 'wall' && d.why !== 'viewer-paused') this.presented = d.why;' -> 'else if (d.kind === 'wall') this.presented = d.why;'
+FAIL: test_a_viewer_pause_keeps_what_was_presented (__main__.SeekStall.test_a_viewer_pause_keeps_what_was_presented)
+Ran 38 tests in 2.184s
+FAILED (failures=1)
+== held-not-recorded: 'else if (d.kind === 'wall' && d.why !== 'viewer-paused') this.presented = d.why;' -> ''
+FAIL: test_after_the_primary_held_by_the_player_it_is_a_transition (__main__.SeekStall.test_after_the_primary_held_by_the_player_it_is_a_transition)
+Ran 38 tests in 2.254s
+FAILED (failures=1)
