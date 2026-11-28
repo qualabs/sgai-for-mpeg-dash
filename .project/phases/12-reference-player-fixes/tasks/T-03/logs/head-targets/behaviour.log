@@ -1,0 +1,173 @@
+PASS            R36.1-1 D1                   requests      1 request(s) as expected
+PASS            R36.1-1 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R36.1-1 D1                   presentation  1 segment(s) as expected; startup 200 before the first frame
+PASS            R36.1-1 D1                   beacons       no beacon, as expected
+PASS            R36.1-1 D4                   requests      1 request(s) as expected
+PASS            R36.1-1 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R36.1-1 D4                   presentation  1 segment(s) as expected; startup 149 before the first frame
+PASS            R36.1-1 D4                   beacons       no beacon, as expected
+PASS            R36.1-2 D1                   requests      1 request(s) as expected
+PASS            R36.1-2 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R36.1-2 D1                   presentation  1 segment(s) as expected; startup 127 before the first frame
+PASS            R36.1-2 D1                   beacons       no beacon, as expected
+PASS            R36.1-2 D4                   requests      1 request(s) as expected
+PASS            R36.1-2 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R36.1-2 D4                   presentation  1 segment(s) as expected; startup 162 before the first frame
+PASS            R36.1-2 D4                   beacons       no beacon, as expected
+PASS            R36.1-3 D1                   requests      1 request(s) as expected
+PASS            R36.1-3 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R36.1-3 D1                   presentation  2 segment(s) as expected; startup 173 before the first frame
+PASS            R36.1-3 D1                   beacons       no beacon, as expected
+PASS            R36.1-3 D4                   requests      1 request(s) as expected
+PASS            R36.1-3 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R36.1-3 D4                   presentation  2 segment(s) as expected; startup 227 before the first frame
+PASS            R36.1-3 D4                   beacons       no beacon, as expected
+PASS            R36.8-1 D4                   requests      1 request(s) as expected
+PASS            R36.8-1 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R36.8-1 D4                   presentation  4 segment(s) as expected; startup 144 before the first frame
+PASS            R36.8-1 D4                   beacons       no beacon, as expected
+NOT_APPLICABLE  R36.8-2 D4                   requests      requests not compared: R36.8 binds what is on screen; whether a Player that got no answer asks again within the pause is its own choice.
+PASS            R36.8-2 D4                   selection     no opportunity, as expected
+PASS            R36.8-2 D4                   presentation  3 segment(s) as expected; startup 191 before the first frame
+PASS            R36.8-2 D4                   beacons       no beacon, as expected
+PASS            UC-08 D1                     requests      4 request(s) as expected
+PASS            UC-08 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D1                     presentation  6 segment(s) as expected; startup 282 before the first frame
+PASS            UC-08 D1                     beacons       5 beacon(s) as expected
+PASS            UC-08 D2                     requests      4 request(s) as expected
+PASS            UC-08 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D2                     presentation  6 segment(s) as expected; startup 285 before the first frame
+PASS            UC-08 D2                     beacons       5 beacon(s) as expected
+PASS            UC-08 D3                     requests      2 request(s) as expected
+PASS            UC-08 D3                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D3                     presentation  6 segment(s) as expected; startup 178 before the first frame
+PASS            UC-08 D3                     beacons       5 beacon(s) as expected
+PASS            UC-08 D4                     requests      2 request(s) as expected
+PASS            UC-08 D4                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D4                     presentation  6 segment(s) as expected; startup 202 before the first frame
+PASS            UC-08 D4                     beacons       5 beacon(s) as expected
+PASS            UC-08 D5                     requests      2 request(s) as expected
+PASS            UC-08 D5                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D5                     presentation  3 segment(s) as expected; startup 204 before the first frame
+PASS            UC-08 D5                     beacons       no beacon, as expected
+FAIL            R13.1-2 D4                   requests      unexpected request https://aps.example.com/b/r13-1-seek/w?sgai-allowed-layouts=overlay-lower-third at 9004 (answered_by behaviour/fixtures/R13.1/r13-1-seek-list.xml)
+FAIL            R13.1-2 D4                   selection     selection[0] event 1 (urn:svta:dash:sgai-overlay:2026) of behaviour/fixtures/R13.1/r13-1-seek-main.mpd: 1 presentation(s) more than the vector lists: overlay-lower-third [ad behaviour/fixtures/R13.1/r13-1-seek-list.xml:#1 option #1]
+PASS            R13.1-2 D4                   presentation  4 segment(s) as expected; startup 146 before the first frame
+FAIL            R13.1-2 D4                   beacons       beacons[4] https://t.example.com/r13-1-seek/at-2s-for-2s (@id 2) expected at 9000 (its ad observed from 2005, written 2000); observed at 11095; beacons[5] https://t.example.com/r13-1-seek/at-5s-for-3s (@id 3) expected at 11000 (its ad observed from 2005, written 2000); observed at 14095; beacons[6] https://t.example.com/r13-1-seek/at-6s (@id 4) expected at 12000 (its ad observed from 2005, written 2000); observed at 15092; beacons[7] https://t.example.com/r13-1-seek/at-10s (@id 5) expected at 16000 (its ad observed from 2005, written 2000); observed at never; beacons[8] https://t.example.com/r13-1-seek/complete (@id 6) expected at 18000; observed at never; unexpected beacon https://t.example.com/r13-1-seek/imp at 9020 (+3 more)
+FAIL            R13.1-3 D4                   requests      unexpected request https://aps.example.com/b/r13-1-seek/w?sgai-allowed-layouts=overlay-lower-third at 5014 (answered_by behaviour/fixtures/R13.1/r13-1-seek-list.xml)
+FAIL            R13.1-3 D4                   selection     selection[0] event 1 (urn:svta:dash:sgai-overlay:2026) of behaviour/fixtures/R13.1/r13-1-seek-main.mpd: 1 presentation(s) more than the vector lists: overlay-lower-third [ad behaviour/fixtures/R13.1/r13-1-seek-list.xml:#1 option #1]
+PASS            R13.1-3 D4                   presentation  4 segment(s) as expected; startup 179 before the first frame
+FAIL            R13.1-3 D4                   beacons       beacons[2] https://t.example.com/r13-1-seek/at-5s-for-3s (@id 3) expected at 5000 (its ad observed from 2018, written 2000); observed at 10005; beacons[3] https://t.example.com/r13-1-seek/at-10s (@id 5) expected at 8000 (its ad observed from 2018, written 2000); observed at never; beacons[4] https://t.example.com/r13-1-seek/complete (@id 6) expected at 10000; observed at never; unexpected beacon https://t.example.com/r13-1-seek/imp at 5016; unexpected beacon https://t.example.com/r13-1-seek/at-2s-for-2s at 7023; unexpected beacon https://t.example.com/r13-1-seek/at-5s-for-3s at 10005
+PASS            R13.1 D4                     requests      1 request(s) as expected
+PASS            R13.1 D4                     selection     1 opportunit(y/ies) as expected
+PASS            R13.1 D4                     presentation  4 segment(s) as expected; startup 181 before the first frame
+PASS            R13.1 D4                     beacons       4 beacon(s) as expected
+PASS            R34.6-2 D1                   requests      2 request(s) as expected
+PASS            R34.6-2 D1                   selection     2 opportunit(y/ies) as expected
+PASS            R34.6-2 D1                   presentation  6 segment(s) as expected; startup 171 before the first frame
+PASS            R34.6-2 D1                   beacons       2 beacon(s) as expected
+PASS            R34.6-2 D3                   requests      2 request(s) as expected
+PASS            R34.6-2 D3                   selection     2 opportunit(y/ies) as expected
+PASS            R34.6-2 D3                   presentation  6 segment(s) as expected; startup 183 before the first frame
+PASS            R34.6-2 D3                   beacons       2 beacon(s) as expected
+PASS            R34.6-2 D4                   requests      2 request(s) as expected
+PASS            R34.6-2 D4                   selection     2 opportunit(y/ies) as expected
+PASS            R34.6-2 D4                   presentation  6 segment(s) as expected; startup 151 before the first frame
+PASS            R34.6-2 D4                   beacons       2 beacon(s) as expected
+PASS            R34.6-3 D1                   requests      2 request(s) as expected
+PASS            R34.6-3 D1                   selection     2 opportunit(y/ies) as expected
+PASS            R34.6-3 D1                   presentation  5 segment(s) as expected; startup 151 before the first frame
+PASS            R34.6-3 D1                   beacons       2 beacon(s) as expected
+PASS            R34.6-3 D4                   requests      2 request(s) as expected
+PASS            R34.6-3 D4                   selection     2 opportunit(y/ies) as expected
+PASS            R34.6-3 D4                   presentation  5 segment(s) as expected; startup 174 before the first frame
+PASS            R34.6-3 D4                   beacons       2 beacon(s) as expected
+FAIL            R34.6-4 D1                   requests      unexpected request https://aps.example.com/behaviour/r34-6?w=4 at 8001 (answered_by behaviour/fixtures/R34.6/second-4.xml)
+FAIL            R34.6-4 D1                   selection     selection[0] event 1 (urn:svta:dash:sgai-overlay:2026) of behaviour/fixtures/R34.6/main-4.mpd: 1 presentation(s) more than the vector lists: overlay-lower-third [ad behaviour/fixtures/R34.6/second-4.xml:#1 option #1]
+FAIL            R34.6-4 D1                   presentation  presentation[2] 8000..12000 expected overlay-lower-third [primary from 6000, ad behaviour/fixtures/R34.6/first-4.xml:#1 option #1]; observed overlay-lower-third [primary, ad behaviour/fixtures/R34.6/second-4.xml:#1 option #1] from 8068 to 12068 [startup 252; observed: 0..5007 none [primary] from 15; 5007..8068 overlay-lower-third [primary, ad behaviour/fixtures/R34.6/first-4.xml:#1 option #1] from 5021; 8068..12068 overlay-lower-third [primary, ad behaviour/fixtures/R34.6/second-4.xml:#1 option #1] from 6000; 12068..17000 none [primary] from 10002]
+FAIL            R34.6-4 D1                   beacons       unexpected beacon https://t.example.com/imp?cr=346d at 8013
+FAIL            R34.6-4 D4                   requests      unexpected request https://aps.example.com/behaviour/r34-6?w=4 at 8010 (answered_by behaviour/fixtures/R34.6/second-4.xml)
+FAIL            R34.6-4 D4                   selection     selection[0] event 1 (urn:svta:dash:sgai-overlay:2026) of behaviour/fixtures/R34.6/main-4.mpd: 1 presentation(s) more than the vector lists: overlay-lower-third [ad behaviour/fixtures/R34.6/second-4.xml:#1 option #1]
+FAIL            R34.6-4 D4                   presentation  presentation[2] 8000..12000 expected overlay-lower-third [primary from 6000, ad behaviour/fixtures/R34.6/first-4.xml:#1 option #1]; observed overlay-lower-third [primary, ad behaviour/fixtures/R34.6/second-4.xml:#1 option #1] from 8036 to 12028 [startup 170; observed: 0..5042 none [primary] from 7; 5042..8036 overlay-lower-third [primary, ad behaviour/fixtures/R34.6/first-4.xml:#1 option #1] from 5048; 8036..12028 overlay-lower-third [primary, ad behaviour/fixtures/R34.6/second-4.xml:#1 option #1] from 6001; 12028..17000 none [primary] from 9993]
+FAIL            R34.6-4 D4                   beacons       unexpected beacon https://t.example.com/imp?cr=346d at 8019
+PASS            R34.6-4 D1 [from-beyond-end] requests      2 request(s) as expected
+PASS            R34.6-4 D1 [from-beyond-end] selection     2 opportunit(y/ies) as expected
+PASS            R34.6-4 D1 [from-beyond-end] presentation  5 segment(s) as expected; startup 186 before the first frame
+PASS            R34.6-4 D1 [from-beyond-end] beacons       2 beacon(s) as expected
+PASS            R34.6-4 D4 [from-beyond-end] requests      2 request(s) as expected
+PASS            R34.6-4 D4 [from-beyond-end] selection     2 opportunit(y/ies) as expected
+PASS            R34.6-4 D4 [from-beyond-end] presentation  5 segment(s) as expected; startup 148 before the first frame
+PASS            R34.6-4 D4 [from-beyond-end] beacons       2 beacon(s) as expected
+PASS            R34.6 D1                     requests      2 request(s) as expected
+PASS            R34.6 D1                     selection     2 opportunit(y/ies) as expected
+PASS            R34.6 D1                     presentation  6 segment(s) as expected; startup 158 before the first frame
+PASS            R34.6 D1                     beacons       2 beacon(s) as expected
+PASS            R34.6 D3                     requests      2 request(s) as expected
+PASS            R34.6 D3                     selection     2 opportunit(y/ies) as expected
+PASS            R34.6 D3                     presentation  6 segment(s) as expected; startup 191 before the first frame
+PASS            R34.6 D3                     beacons       2 beacon(s) as expected
+PASS            R34.6 D4                     requests      2 request(s) as expected
+PASS            R34.6 D4                     selection     2 opportunit(y/ies) as expected
+PASS            R34.6 D4                     presentation  6 segment(s) as expected; startup 193 before the first frame
+PASS            R34.6 D4                     beacons       2 beacon(s) as expected
+PASS            R4.12-1 D1                   requests      2 request(s) as expected
+PASS            R4.12-1 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R4.12-1 D1                   presentation  3 segment(s) as expected; startup 142 before the first frame
+PASS            R4.12-1 D1                   beacons       2 beacon(s) as expected
+PASS            R1.8-1 D1                    requests      2 request(s) as expected
+PASS            R1.8-1 D1                    selection     1 opportunit(y/ies) as expected
+PASS            R1.8-1 D1                    presentation  3 segment(s) as expected; startup 178 before the first frame
+PASS            R1.8-1 D1                    beacons       2 beacon(s) as expected
+PASS            R1.9-1 D1                    requests      2 request(s) as expected
+FAIL            R1.9-1 D1                    selection     selection[0] event 1 (urn:mpeg:dash:event:alternativeMPD:replace:2025) of behaviour/fixtures/R1.9/main.mpd (presented): expected linear alternative behaviour/fixtures/R1.9/alt.mpd; observed linear [ad behaviour/fixtures/R1.9/alt.mpd:alt option null]
+FAIL            R1.9-1 D1                    presentation  [should] observed a change at 73819 from linear [ad behaviour/fixtures/R1.9/alt.mpd:alt option null] to overlay-lower-third [ad behaviour/fixtures/R1.9/alt.mpd:alt option null, ad behaviour/fixtures/R1.9/overlay.xml:#1 option #1], which the vector does not have; [should] observed a change at 83811 from overlay-lower-third [ad behaviour/fixtures/R1.9/alt.mpd:alt option null, ad behaviour/fixtures/R1.9/overlay.xml:#1 option #1] to linear [ad behaviour/fixtures/R1.9/alt.mpd:alt option null], which the vector does not have; [should] presentation[2] expected a change at 80000 to overlay-lower-third [alternative behaviour/fixtures/R1.9/alt.mpd, ad behaviour/fixtures/R1.9/overlay.xml:#1 option #1]; none observed within 2000 (on screen: overlay-lower-third [ad behaviour/fixtures/R1.9/alt.mpd:alt option null, ad behaviour/fixtures/R1.9/overlay.xml:#1 option #1] from 73819); [should] presentation[3] expected a change at 90000 to linear [alternative behaviour/fixtures/R1.9/alt.mpd]; none observed within 2000 (on screen: linear [ad behaviour/fixtures/R1.9/alt.mpd:alt option null] from 83811); presentation[1] 60000..80000 expected linear [alternative behaviour/fixtures/R1.9/alt.mpd]; observed linear [ad behaviour/fixtures/R1.9/alt.mpd:alt option null] from 60018 to 73819; [should] presentation[2] 80000..90000 expected overlay-lower-third [alternative behaviour/fixtures/R1.9/alt.mpd, ad behaviour/fixtures/R1.9/overlay.xml:#1 option #1]; observed overlay-lower-third [ad behaviour/fixtures/R1.9/alt.mpd:alt option null, ad behaviour/fixtures/R1.9/overlay.xml:#1 option #1] from 73819 to 83811 (+1 more) [startup 259; observed: 0..60018 none [primary] from 2640010; 60018..73819 linear [ad behaviour/fixtures/R1.9/alt.mpd:alt option null]; 73819..83811 overlay-lower-third [ad behaviour/fixtures/R1.9/alt.mpd:alt option null, ad behaviour/fixtures/R1.9/overlay.xml:#1 option #1]; 83811..95000 linear [ad behaviour/fixtures/R1.9/alt.mpd:alt option null]]
+SHOULD_NOT_MET  R1.9-1 D1                    beacons       beacons[0] https://t.example.com/r1-9/imp (@id 1) expected at 80000; observed at 73841; beacons[1] https://t.example.com/r1-9/complete (@id 2) expected at 90000; observed at 83795; unexpected beacon https://t.example.com/r1-9/imp at 73841; unexpected beacon https://t.example.com/r1-9/complete at 83795
+PASS            R40.6 D1                     requests      2 request(s) as expected
+FAIL            R40.6 D1                     selection     selection[0] event 1 (urn:mpeg:dash:event:alternativeMPD:insert:2025) of behaviour/fixtures/R40.6/main.mpd (presented): expected linear alternative behaviour/fixtures/R40.6/alt.mpd; observed linear [ad behaviour/fixtures/R40.6/alt.mpd:main option null]
+FAIL            R40.6 D1                     presentation  presentation[1] 2000..4000 expected linear [alternative behaviour/fixtures/R40.6/alt.mpd]; observed linear [ad behaviour/fixtures/R40.6/alt.mpd:main option null] from 1997 to 4003; presentation[2] 4000..8000 expected overlay-lower-third [alternative behaviour/fixtures/R40.6/alt.mpd, ad behaviour/fixtures/R40.6/overlay.xml:#1 option #1]; observed overlay-lower-third [ad behaviour/fixtures/R40.6/alt.mpd:main option null, ad behaviour/fixtures/R40.6/overlay.xml:#1 option #1] from 4003 to 7982; presentation[3] 8000..12000 expected linear [alternative behaviour/fixtures/R40.6/alt.mpd]; observed linear [ad behaviour/fixtures/R40.6/alt.mpd:main option null] from 7982 to 11972 [startup 738; observed: 0..1997 none [primary] from 15; 1997..4003 linear [ad behaviour/fixtures/R40.6/alt.mpd:main option null]; 4003..7982 overlay-lower-third [ad behaviour/fixtures/R40.6/alt.mpd:main option null, ad behaviour/fixtures/R40.6/overlay.xml:#1 option #1]; 7982..11972 linear [ad behaviour/fixtures/R40.6/alt.mpd:main option null]; 11972..14000 none [primary] from 2003]
+PASS            R40.6 D1                     beacons       2 beacon(s) as expected
+PASS            R40.6 D4                     requests      2 request(s) as expected
+FAIL            R40.6 D4                     selection     selection[0] event 1 (urn:mpeg:dash:event:alternativeMPD:insert:2025) of behaviour/fixtures/R40.6/main.mpd (presented): expected linear alternative behaviour/fixtures/R40.6/alt.mpd; observed linear [ad behaviour/fixtures/R40.6/alt.mpd:main option null]
+FAIL            R40.6 D4                     presentation  presentation[1] 2000..4000 expected linear [alternative behaviour/fixtures/R40.6/alt.mpd]; observed linear [ad behaviour/fixtures/R40.6/alt.mpd:main option null] from 1999 to 4005; presentation[2] 4000..8000 expected overlay-lower-third [alternative behaviour/fixtures/R40.6/alt.mpd, ad behaviour/fixtures/R40.6/overlay.xml:#1 option #1]; observed overlay-lower-third [ad behaviour/fixtures/R40.6/alt.mpd:main option null, ad behaviour/fixtures/R40.6/overlay.xml:#1 option #1] from 4005 to 7980; presentation[3] 8000..12000 expected linear [alternative behaviour/fixtures/R40.6/alt.mpd]; observed linear [ad behaviour/fixtures/R40.6/alt.mpd:main option null] from 7980 to 11965 [startup 300; observed: 0..1999 none [primary] from 13; 1999..4005 linear [ad behaviour/fixtures/R40.6/alt.mpd:main option null]; 4005..7980 overlay-lower-third [ad behaviour/fixtures/R40.6/alt.mpd:main option null, ad behaviour/fixtures/R40.6/overlay.xml:#1 option #1]; 7980..11965 linear [ad behaviour/fixtures/R40.6/alt.mpd:main option null]; 11965..14000 none [primary] from 2001]
+PASS            R40.6 D4                     beacons       2 beacon(s) as expected
+PASS            UC-14 D1                     requests      2 request(s) as expected
+FAIL            UC-14 D1                     selection     selection[0] event 31 (urn:mpeg:dash:event:alternativeMPD:replace:2025) of examples/annex-n/N.2-1.mpd (presented): expected linear alternative examples/annex-n/N.4-1.mpd; observed linear [ad examples/annex-n/N.4-1.mpd:slate option null]
+FAIL            UC-14 D1                     presentation  [should] observed a change at 73997 from overlay-lower-third [ad examples/annex-n/N.4-1.mpd:slate option null, ad examples/annex-n/N.3-2.xml:#1 option #1] to linear [ad examples/annex-n/N.4-1.mpd:slate option null], which the vector does not have; [should] presentation[2] expected a change at 80000 to linear [alternative examples/annex-n/N.4-1.mpd]; none observed within 2000 (on screen: linear [ad examples/annex-n/N.4-1.mpd:slate option null] from 73997); presentation[1] 60000..80000 expected overlay-lower-third [alternative examples/annex-n/N.4-1.mpd, ad examples/annex-n/N.3-2.xml:#1 option #1]; observed overlay-lower-third [ad examples/annex-n/N.4-1.mpd:slate option null, ad examples/annex-n/N.3-2.xml:#1 option #1] from 60066 to 73997; [should] presentation[2] 80000..90000 expected linear [alternative examples/annex-n/N.4-1.mpd]; observed linear [ad examples/annex-n/N.4-1.mpd:slate option null] from 73997 to 90000 [startup 450; observed: 0..60066 none [primary] from 2640017; 60066..73997 overlay-lower-third [ad examples/annex-n/N.4-1.mpd:slate option null, ad examples/annex-n/N.3-2.xml:#1 option #1]; 73997..90000 linear [ad examples/annex-n/N.4-1.mpd:slate option null]]
+SHOULD_NOT_MET  UC-14 D1                     beacons       beacons[1] https://t.example.com/complete?cr=1401 (@id 2) expected at 80000; observed at never
+PASS            UC-14 D2                     requests      2 request(s) as expected
+FAIL            UC-14 D2                     selection     selection[0] event 31 (urn:mpeg:dash:event:alternativeMPD:replace:2025) of examples/annex-n/N.2-1.mpd (presented): expected linear alternative examples/annex-n/N.4-1.mpd; observed linear [ad examples/annex-n/N.4-1.mpd:slate option null]
+FAIL            UC-14 D2                     presentation  presentation[1] 60000..90000 expected linear [alternative examples/annex-n/N.4-1.mpd]; observed linear [ad examples/annex-n/N.4-1.mpd:slate option null] from 60010 to 90000 [startup 278; observed: 0..60010 none [primary] from 2640012; 60010..90000 linear [ad examples/annex-n/N.4-1.mpd:slate option null]]
+PASS            UC-14 D2                     beacons       no beacon, as expected
+PASS            UC-14 D3                     requests      2 request(s) as expected
+FAIL            UC-14 D3                     selection     selection[0] event 31 (urn:mpeg:dash:event:alternativeMPD:replace:2025) of examples/annex-n/N.2-1.mpd (presented): expected linear alternative examples/annex-n/N.4-1.mpd; observed linear [ad examples/annex-n/N.4-1.mpd:slate option null]
+FAIL            UC-14 D3                     presentation  [should] observed a change at 73881 from overlay-lower-third [ad examples/annex-n/N.4-1.mpd:slate option null, ad examples/annex-n/N.3-2.xml:#1 option #1] to linear [ad examples/annex-n/N.4-1.mpd:slate option null], which the vector does not have; [should] presentation[2] expected a change at 80000 to linear [alternative examples/annex-n/N.4-1.mpd]; none observed within 2000 (on screen: linear [ad examples/annex-n/N.4-1.mpd:slate option null] from 73881); presentation[1] 60000..80000 expected overlay-lower-third [alternative examples/annex-n/N.4-1.mpd, ad examples/annex-n/N.3-2.xml:#1 option #1]; observed overlay-lower-third [ad examples/annex-n/N.4-1.mpd:slate option null, ad examples/annex-n/N.3-2.xml:#1 option #1] from 60007 to 73881; [should] presentation[2] 80000..90000 expected linear [alternative examples/annex-n/N.4-1.mpd]; observed linear [ad examples/annex-n/N.4-1.mpd:slate option null] from 73881 to 90000 [startup 226; observed: 0..60007 none [primary] from 2640017; 60007..73881 overlay-lower-third [ad examples/annex-n/N.4-1.mpd:slate option null, ad examples/annex-n/N.3-2.xml:#1 option #1]; 73881..90000 linear [ad examples/annex-n/N.4-1.mpd:slate option null]]
+SHOULD_NOT_MET  UC-14 D3                     beacons       beacons[1] https://t.example.com/complete?cr=1401 (@id 2) expected at 80000; observed at never
+PASS            UC-14 D4                     requests      2 request(s) as expected
+FAIL            UC-14 D4                     selection     selection[0] event 31 (urn:mpeg:dash:event:alternativeMPD:replace:2025) of examples/annex-n/N.2-1.mpd (presented): expected linear alternative examples/annex-n/N.4-1.mpd; observed linear [ad examples/annex-n/N.4-1.mpd:slate option null]
+FAIL            UC-14 D4                     presentation  [should] observed a change at 73931 from overlay-lower-third [ad examples/annex-n/N.4-1.mpd:slate option null, ad examples/annex-n/N.3-2.xml:#1 option #2] to linear [ad examples/annex-n/N.4-1.mpd:slate option null], which the vector does not have; [should] presentation[2] expected a change at 80000 to linear [alternative examples/annex-n/N.4-1.mpd]; none observed within 2000 (on screen: linear [ad examples/annex-n/N.4-1.mpd:slate option null] from 73931); presentation[1] 60000..80000 expected overlay-lower-third [alternative examples/annex-n/N.4-1.mpd, ad examples/annex-n/N.3-2.xml:#1 option #2]; observed overlay-lower-third [ad examples/annex-n/N.4-1.mpd:slate option null, ad examples/annex-n/N.3-2.xml:#1 option #2] from 60025 to 73931; [should] presentation[2] 80000..90000 expected linear [alternative examples/annex-n/N.4-1.mpd]; observed linear [ad examples/annex-n/N.4-1.mpd:slate option null] from 73931 to 90000 [startup 191; observed: 0..60025 none [primary] from 2640010; 60025..73931 overlay-lower-third [ad examples/annex-n/N.4-1.mpd:slate option null, ad examples/annex-n/N.3-2.xml:#1 option #2]; 73931..90000 linear [ad examples/annex-n/N.4-1.mpd:slate option null]]
+SHOULD_NOT_MET  UC-14 D4                     beacons       beacons[1] https://t.example.com/complete?cr=1401 (@id 2) expected at 80000; observed at never
+PASS            UC-14 D5                     requests      2 request(s) as expected
+FAIL            UC-14 D5                     selection     selection[0] event 31 (urn:mpeg:dash:event:alternativeMPD:replace:2025) of examples/annex-n/N.2-1.mpd (presented): expected linear alternative examples/annex-n/N.4-1.mpd; observed linear [ad examples/annex-n/N.4-1.mpd:slate option null]
+FAIL            UC-14 D5                     presentation  presentation[1] 60000..90000 expected linear [alternative examples/annex-n/N.4-1.mpd]; observed linear [ad examples/annex-n/N.4-1.mpd:slate option null] from 60015 to 90000 [startup 197; observed: 0..60015 none [primary] from 2640011; 60015..90000 linear [ad examples/annex-n/N.4-1.mpd:slate option null]]
+PASS            UC-14 D5                     beacons       no beacon, as expected
+PASS            UC-14 legacy                 requests      1 request(s) as expected
+FAIL            UC-14 legacy                 selection     selection[0] event 31 (urn:mpeg:dash:event:alternativeMPD:replace:2025) of examples/annex-n/N.2-1.mpd (presented): expected linear alternative examples/annex-n/N.4-1.mpd; observed linear [ad examples/annex-n/N.4-1.mpd:slate option null]
+FAIL            UC-14 legacy                 presentation  presentation[1] 60000..90000 expected linear [alternative examples/annex-n/N.4-1.mpd]; observed linear [ad examples/annex-n/N.4-1.mpd:slate option null] from 60008 to 90000 [startup 190; observed: 0..60008 none [primary] from 2640012; 60008..90000 linear [ad examples/annex-n/N.4-1.mpd:slate option null]]
+PASS            UC-14 legacy                 beacons       no beacon, as expected
+note: R36.1-3 D1: longest transition hold: 59 ms with nothing on screen at session 2002 ms, 59 ms held (1 transition(s))
+note: R36.1-3 D4: longest transition hold: 52 ms with nothing on screen at session 2004 ms, 52 ms held (1 transition(s))
+note: R13.1-2 D4: longest transition hold: 45 ms with nothing on screen at session 9004 ms, 45 ms held (1 transition(s))
+note: R13.1-3 D4: longest transition hold: 18 ms with nothing on screen at session 5014 ms, 18 ms held (1 transition(s))
+note: R34.6-2 D1: longest transition hold: 93 ms with nothing on screen at session 12001 ms, 93 ms held (1 transition(s))
+note: R34.6-2 D3: longest transition hold: 64 ms with nothing on screen at session 12015 ms, 64 ms held (1 transition(s))
+note: R34.6-2 D4: longest transition hold: 24 ms with nothing on screen at session 12007 ms, 24 ms held (1 transition(s))
+note: R34.6-3 D1: longest transition hold: 28 ms with nothing on screen at session 12019 ms, 28 ms held (1 transition(s))
+note: R34.6-3 D4: longest transition hold: 30 ms with nothing on screen at session 12008 ms, 30 ms held (1 transition(s))
+note: R34.6-4 D1: longest transition hold: 46 ms with nothing on screen at session 8001 ms, 46 ms held (1 transition(s))
+note: R34.6-4 D4: longest transition hold: 1 ms with nothing on screen at session 8006 ms, 1 ms held (1 transition(s))
+note: R34.6-4 D1 [from-beyond-end]: longest transition hold: 1 ms with nothing on screen at session 12003 ms, 1 ms held (1 transition(s))
+note: R34.6-4 D4 [from-beyond-end]: longest transition hold: 20 ms with nothing on screen at session 12011 ms, 20 ms held (1 transition(s))
+note: R34.6 D1: longest transition hold: 30 ms with nothing on screen at session 12016 ms, 30 ms held (1 transition(s))
+note: R34.6 D3: longest transition hold: 28 ms with nothing on screen at session 12001 ms, 28 ms held (1 transition(s))
+note: R34.6 D4: longest transition hold: 30 ms with nothing on screen at session 12015 ms, 30 ms held (1 transition(s))
+exit 1: PASS 119  FAIL 32  SHOULD_NOT_MET 4  NOT_VERIFIABLE 0; wall 1635.6 s; content 0.0 s (0 ffmpeg runs, 8 cuts from the cache), players 1634.2 s

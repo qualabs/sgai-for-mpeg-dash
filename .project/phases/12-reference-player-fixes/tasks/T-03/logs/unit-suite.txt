@@ -1,0 +1,33 @@
+ 01:46:03 up 15 days,  7:41,  0 users,  load average: 3.72, 3.92, 3.91
+657d9b2 12 T-03: edges: E2 removed, redundant with R1.7-1
+0 bin/test_apply_spec_patch.py OK
+0 bin/test_assemble_spec.py OK
+0 bin/test_behaviour_compare.py OK
+0 bin/test_behaviour_harness.py OK
+0 bin/test_behaviour_opt_in.py OK
+0 bin/test_behaviour_summary.py OK
+0 bin/test_check_behaviour.py OK
+0 bin/test_check_context_interfaces.py OK
+0 bin/test_check_incremental.py OK
+0 bin/test_check_promotable_conformance.py OK
+0 bin/test_check_promotable_flags.py OK
+0 bin/test_check_scenarios.py OK
+0 bin/test_check_trace.py OK
+0 bin/test_compare_candidates.py OK
+0 bin/test_conformance_core.py OK
+0 bin/test_conformance_dash.py OK
+0 bin/test_conformance_players.py   P-INSERT-shaka PASS xml#39 (line 5189) broken: InsertPresentation at 900 s; ad-cue-points-changed cue starts seen [900]; insert-scheme timeline regions 1; ad events none
+0 bin/test_conformance_source.py OK
+0 bin/test_conformance_spec.py OK
+0 bin/test_gen_syntax_tables.py OK
+0 bin/test_lint_spec.py OK
+0 bin/test_measure_run.py OK
+0 bin/test_name_candidates.py OK
+0 bin/test_promote.py OK
+0 bin/test_reference_legacy.py OK
+0 bin/test_step_inputs.py OK
+0 bin/test_strip_legacy_annotations.py OK
+0 bin/test_validate.py OK
+0 bin/test_validation_summary.py OK
+0 bin/test_walk_batches.py OK
+ 01:50:33 up 15 days,  7:45,  0 users,  load average: 6.08, 5.25, 4.47
