@@ -11,7 +11,7 @@
 | T-07 | Los 3 jobs inestables dan el mismo veredicto cargados que solos                           | done | agent | —    | `tasks/T-07/README.md` |
 | T-08 | Los casos que tocó la fase y los controles lineales corrieron, con el antes y el después  | done | agent | —    | `tasks/T-08/battery.md`, `tasks/T-08/followup/README.md` |
 | T-09 | El proyecto lee la guía IAB de la v2.0 final, fijada a un commit                          | done | agent | —    | `tasks/T-09/README.md` |
-| T-10 | Cierre: REPORT.md (Mode D), LOG y validador                                               | in-progress | agent | —    | —        |
+| T-10 | Cierre: REPORT.md (Mode D), LOG y validador                                               | done | agent | —    | `REPORT.md` |
 
 Lo común a todas: las decisiones están en `PHASE.md`, en `DESIGN.md` (N-1 a
 N-12, Y-1 a Y-5, D-1 a D-7) y en sus ADR. El texto exacto de cada criterio

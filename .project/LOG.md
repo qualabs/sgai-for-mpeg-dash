@@ -2527,3 +2527,7 @@ Tres reglas del instrumento: un seek del principal es un stall (el reloj quieto,
 ## 2026-11-28 — 12 T-08: la medición
 
 166 jobs sobre el código final, concurrencia 2, 3 h 28 min: 676 PASS, 2 FAIL, 13 NOT_VERIFIABLE (audio). De los 142 jobs que ya existían en la fase 11: 505 PASS / 49 FAIL / 32 NV → 581 / 2 / 13. Ningún FAIL de la referencia ni inestable. Los 2 FAIL eran el vector de R4.8 con la alternativa escrita como `ad`; un barrido encontró cuatro más. Corregidos los cinco (52 PASS) y una regla nueva en S-REF que lo detecta, vista encontrar los cinco antes del arreglo. Con eso: cero FAIL en lo medido.
+
+## 2026-11-28 — Fase 12 cerrada
+
+`reference-player-fixes`, las 10 tasks hechas. `context/` dice las doce decisiones de norma del líder (8 criterios nuevos, 12 cambiados, R13.7 retirado), cada una con su test visto fallar; la referencia las sigue; la guía IAB se lee de la v2.0 fijada; la batería quedó sin ruido (legacy como Player de la 6ta, formato con `alternative`, `should`, capacidades por clase y media defectuosa, vectores corregidos, el reloj sin contar seeks ni cuadros retenidos como presentado). Medido sobre lo que la fase tocó más controles: 166 jobs, 0 FAIL después de corregir cinco vectores con la marca vieja de N-10, que ahora detecta S-REF. `roadmap/major-build-v13` lista lo que recibe. REPORT escrito; nada pusheado.

@@ -1,6 +1,6 @@
 ---
 title: Fixes de lo aprendido en la referencia
-description: "Antes del v13: las 12 decisiones de norma que dejó la fase 11 escritas en context/ con su test, y la batería de conducta sin ruido (legacy como Player de la 6ta, la guía IAB v2.0 final, vectores corregidos, formato por clase, sin inestables), para que sirva de juicio."
+description: "Antes del v13: las 12 decisiones de norma del líder escritas en context/ (8 criterios nuevos, 12 cambiados, R13.7 retirado) con su test visto fallar, la referencia siguiéndolas, la guía IAB v2.0 fijada, y la batería sin ruido: legacy como Player de la 6ta, vectores y formato corregidos, inestables arreglados en el reloj. Lo medido: 166 jobs, 0 FAIL después de corregir 5 vectores que una regla nueva ahora detecta."
 started: 2026-11-26
 origin: "el líder del proyecto, 2026-11-26, vía el coordinador: fase de fixes con lo aprendido en la 11, antes del v13; la parte de norma la decide él"
 category: fix
