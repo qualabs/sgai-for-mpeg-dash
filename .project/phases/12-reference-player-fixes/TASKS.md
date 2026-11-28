@@ -3,8 +3,8 @@
 | id   | brief                                                                                     | status  | who   | plan | evidence |
 | ---- | ----------------------------------------------------------------------------------------- | ------- | ----- | ---- | -------- |
 | T-01 | `context/` dice lo que el líder decidió en N-1 a N-12, con las citas y hashes al día       | done | agent | —    | `tasks/T-01/README.md` |
-| T-02 | Cada decisión tiene el test o vector que la cubre, visto fallar                           | in-progress | agent | —    | —        |
-| T-03 | La referencia toma la lectura decidida en cada punto                                       | pending | agent | —    | —        |
+| T-02 | Cada decisión tiene el test o vector que la cubre, visto fallar                           | done | agent | —    | `tasks/T-02/f1/README.md`, `tasks/T-02/f2/README.md` |
+| T-03 | La referencia toma la lectura decidida en cada punto                                       | in-progress | agent | —    | —        |
 | T-04 | La clase legacy es el dash.js fijado con el lineal de la 6ta                               | done | agent | —    | `tasks/T-04/README.md` |
 | T-05 | Los vectores mal escritos dicen lo que dicta el texto                                     | done | agent | —    | `tasks/T-05/README.md` |
 | T-06 | El formato dice capacidades por clase, la alternativa, los campos SHOULD y la media defectuosa | done | agent | —    | `tasks/T-06/README.md` |
@@ -130,6 +130,10 @@ repo: se citan oraciones.
   Salidas en `tasks/T-02/`.
 - **nivel de verificación:** alto. Un test que no puede fallar aprueba
   cualquier Player.
+- **post-ejecución:** 2026-11-28, la variante `repeat` de UC-05 no se puede
+  escribir en el formato (una variante no cambia lo que sirve el APS); la
+  cubre R16.3-2 con los mismos números. La familia 2 se cortó por el límite de
+  5 h de la cuenta y se retomó del árbol.
 
 ## T-03 — La referencia sigue lo decidido
 

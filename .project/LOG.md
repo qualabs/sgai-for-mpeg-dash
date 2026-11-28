@@ -2511,3 +2511,7 @@ UC-08 `mid` del overlay restaurado en 75 000 (de H.4-1 y UC-08), los clicks del 
 ## 2026-11-27 — 12 T-02, familia lineal
 
 Tests nuevos R1.7-1, R1.8-1, R1.9-1, R4.5-1/-2, R4.12-1 y el vector de UC-23; UC-07 sólo legacy; UC-14 y R40.6 con `element: alternative` y los campos `should`. Cada uno visto fallar con un mutante (o contra la referencia actual donde todavía no cumple) y pasar donde cumple. Lo que T-03 tiene que hacer pasar: marcar `alternative` (R40.6, UC-14, R1.9-1), alinear el vivo, y el `complete` del overlay sobre el slate de UC-14.
+
+## 2026-11-28 — 12 T-02 cerrada: un test por decisión
+
+Familia no lineal: R12.5-1 y R27.1 con los rectángulos; R36.1-1..3 y R36.8-1/-2; UC-08 con el pedido desde el inicio; R13.1-2/-3 (seek dentro del overlay), R13.3-4 (el borde), R34.6-4 (seek desde adentro y desde más allá del fin); R6.8 como regla de documento del nivel 2 con su negativo; S-REF valida el `scheme`; R16.3-1..3 (el reloj del slot de pausa, `repeat` por pasada, la secuencia). Cada test visto fallar con un mutante o contra la referencia actual. Estado final: `check-behaviour` (población 82, 0 sin cubrir) y `check-scenarios` (23 vectores) en 0; la suite de `bin/`, 30 de 30. Para T-03: UC-08 D1 (precarga de la pausa), R13.1-2/-3 y R34.6-4 (re-despacho en un seek interno), más lo de la familia lineal (marcar `alternative`, alinear el vivo, el `complete` de UC-14). Se cortó una vez por el límite de 5 h y se retomó del árbol.
