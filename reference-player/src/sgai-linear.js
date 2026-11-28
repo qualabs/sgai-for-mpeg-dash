@@ -47,9 +47,11 @@
 //   segment when the primary is not live.
 //
 // Observation contract (sgai-reference.js): the <video> of the alternative is
-// `data-sgai-element="ad"` with `data-sgai-doc` (the alternative MPD, or the
-// List MPD), `data-sgai-candidate-id` (its Period@id, the Linked Period's for
-// a List), the opportunity (main MPD URL, Event@id) and
+// `data-sgai-element="ad"` when it is a candidate of a List MPD and
+// `data-sgai-element="alternative"` when the alternative MPD is not a List
+// MPD (ADR 0097: whether that is an ad is not observable), with
+// `data-sgai-doc` (the alternative MPD, or the List MPD),
+// `data-sgai-candidate-id` (its Period@id, the Linked Period's for a List), the opportunity (main MPD URL, Event@id) and
 // `data-sgai-presentation`, stamped on the Part's first frame and kept across
 // a suspension (R17.5: a pause and its resume are one presentation); the
 // primary <video> is hidden while it shows, and the viewport's layout is `linear`.
@@ -191,8 +193,9 @@
   // Period, or a Linked Period of a List MPD. `start` and `duration` are on
   // the alternative's timeline, in seconds.
   class Part {
-    constructor(family, { id, doc, importedUri, ert, duration, click, live = false }) {
+    constructor(family, { id, doc, importedUri, ert, duration, click, live = false, element = 'ad' }) {
       this.family = family;
+      this.element = element;       // data-sgai-element: 'ad' (a List MPD's candidate) or 'alternative'
       this.live = live;             // MPD@type "dynamic": played from its live edge
       this.origin = 0;              // s on its own timeline where it started playing
       this.click = click;           // its <svta:ClickThrough> (SgaiClick.parse), or null
@@ -250,7 +253,7 @@
       v.playsInline = true;
       v.muted = f.main.muted;
       v.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;visibility:hidden';
-      v.dataset.sgaiElement = 'ad';
+      v.dataset.sgaiElement = this.element;
       v.dataset.sgaiDoc = this.doc;
       v.dataset.sgaiCandidateId = this.id;
       f.ref.container.appendChild(v);
@@ -560,7 +563,11 @@
         // Table 57: APD is the duration the alternative MPD defines; a live
         // one that defines none has no end the MPD knows of.
         if (live && !isFinite(duration)) duration = Infinity;
-        const part = new Part(this, { id: periods[0].getAttribute('id'), doc: E.uri, importedUri: null, ert: 0, duration, live });
+        // An alternative MPD that is not a List MPD may be an ad, a slate or
+        // anything else: the Player cannot tell (ADR 0012), so it is marked
+        // neutral (ADR 0097).
+        const part = new Part(this, { id: periods[0].getAttribute('id'), doc: E.uri, importedUri: null, ert: 0, duration, live,
+          element: 'alternative' });
         part.ready(r.doc, E.uri);
         return { ok: true, parts: [part] };
       })().catch((e) => ({ ok: false, reason: String(e && e.message || e) }));

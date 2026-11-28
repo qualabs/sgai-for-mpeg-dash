@@ -14,7 +14,10 @@
 //   percent of it. Its `data-sgai-layout` is the R12.2 token of what is on
 //   screen, or `none` when only the primary content is.
 // - Every surface that shows something carries `data-sgai-element`:
-//   `primary`, `ad` or `background`. An `ad` or `background` surface also
+//   `primary`, `ad`, `alternative` or `background`. `alternative` is what an
+//   inherited linear event executes when its alternative MPD is not a List
+//   MPD (an ad, a slate, anything: the Player cannot tell, ADR 0097); a List
+//   MPD's candidate is `ad`. An `ad`, `alternative` or `background` surface also
 //   carries `data-sgai-doc` (the URL of the resolution document its candidate
 //   came from), `data-sgai-candidate-id` or `data-sgai-candidate-index`
 //   (1-based document order), `data-sgai-option-id` or
@@ -24,7 +27,8 @@
 //   `data-sgai-opportunity-scheme` (the @schemeIdUri of the EventStream that
 //   carries that Event) and `data-sgai-opportunity-value` (its @value; absent
 //   when the EventStream has none).
-// - An `ad` or `background` surface also carries `data-sgai-presentation`: a
+// - An `ad`, `alternative` or `background` surface also carries
+//   `data-sgai-presentation`: a
 //   serial (`ref.nextPresentation()`, unique in the session) stamped each
 //   time the surface starts a new presentation of its candidate and option,
 //   even on the same DOM element (a still image shown again by a repeat).
