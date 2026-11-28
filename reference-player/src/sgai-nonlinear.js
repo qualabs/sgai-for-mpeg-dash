@@ -20,11 +20,13 @@
 // click are T-08's.
 //
 // With T-08, the beacons (§5.5.2): each candidate's <svta:Tracking> callback
-// events, fired on the candidate's own presentation (time 0 when it begins
-// rendering, whichever option rendered, R13.1, R13.6), de-duplicated within
-// one presentation of the candidate by @id and by URL at one time (R6.5), and
-// never past the end of that presentation: its shown duration when the cap
-// trims it, the dismissal, the resume from a pause ad (R13.3). Elements and
+// events, dispatched as the base dispatches callback events (R13.1, ADR
+// 0090) on the candidate's own presentation (time 0 when it begins
+// rendering, whichever option rendered, R13.6), seeks included (§5.10.2.4:
+// innerSeek), de-duplicated within one presentation of the candidate by @id
+// and by URL at one time, and up to and including the end of that
+// presentation: its shown duration when the cap trims it, the dismissal, the
+// resume from a pause ad (R13.3). Elements and
 // attributes of other namespaces inside the carrier are not read (R6.4).
 // The click (§4.5.16, §5.6): a candidate's <svta:ClickThrough> is armed on its
 // ad surface; the viewer's activation of that surface fires each URL of
@@ -64,8 +66,16 @@
 // - a document that declares no @validFor is usable for the execution it was
 //   obtained for and no other (R36.4): once the playhead has been in the
 //   window's range with it held (an execution, also one that presents
-//   nothing), the viewer's seek drops it, and the new execution resolves anew
-//   (R34.6), ahead by the window's offset like a first one;
+//   nothing), a viewer's seek that enters the range anew drops it, and the
+//   new execution resolves anew (R34.6), ahead by the window's offset like a
+//   first one;
+// - a viewer's seek whose origin and destination both lie in a window's
+//   range is not an entry (R34.6): the execution goes on, its slot timeline
+//   moved by the seek, nothing is requested, and the candidates' callback
+//   events are dispatched again as after any time shift (§5.10.2.4, R13.1):
+//   at once those whose @duration holds the landing point, as reached those
+//   after it; landing in another candidate of the sequence presents that one
+//   anew, from the landing point;
 // - a pause window is resolved ahead of its first pause, from PT − offset:
 //   with an offset of zero, from the window's start (R36.1: the offset bounds
 //   only how early a resolution may be requested; ADR 0089), so the document
@@ -192,7 +202,8 @@
   // §5.5.2: a candidate's <svta:Tracking>, an EventStreamType of the
   // callback scheme with @value 1 (Table 47), its DASH Events' values the
   // URLs; @presentationTimeOffset subtracted, as the base. Returned as
-  // [{ id, at (s on the candidate's presentation), url }], in time order,
+  // [{ id, at (s on the candidate's presentation), dur (its @duration, s),
+  // url }], in time order,
   // document order kept between equal times (the first of two events sharing
   // an @id is the one that fires, §5.10.2.4).
   function trackingOf(ad) {
@@ -204,7 +215,8 @@
       for (const ev of children(es, 'Event', DASH)) {
         const url = (ev.textContent || ev.getAttribute('messageData') || '').trim();
         if (!url) continue;
-        out.push({ id: ev.getAttribute('id'), at: (num(ev.getAttribute('presentationTime'), 0) - pto) / ts, url });
+        out.push({ id: ev.getAttribute('id'), at: (num(ev.getAttribute('presentationTime'), 0) - pto) / ts,
+          dur: num(ev.getAttribute('duration'), 0) / ts, url });
       }
     }
     return out.map((b, i) => [b, i]).sort((a, b) => a[0].at - b[0].at || a[1] - b[1]).map((e) => e[0]);
@@ -353,18 +365,55 @@
       tl.chains[family] = chains;
     }
 
-    // The viewer's seek of the primary ends the executions of its windows and
-    // starts a new entry of every span (R34.6: a seek back is a new execution).
+    // The viewer's seek of the primary. One whose origin and destination both
+    // lie inside a window's range is not an entry of it (R34.6): its
+    // execution goes on (innerSeek) and nothing is requested. Any other ends
+    // the executions of its windows and starts a new entry of every span
+    // (R34.6: a seek back from beyond the end is a new execution).
     onSeek(to) {
-      for (const x of this.execs.slice()) if (x.w.tl.main) this.endExec(x, 'seek');
+      const from = this.main.currentTime;
+      const inside = (w) => from >= w.PT - 1e-6 && from < w.end && to >= w.PT - 1e-6 && to < w.end;
+      for (const x of this.execs.slice()) {
+        if (!x.w.tl.main) continue;
+        if (inside(x.w)) this.innerSeek(x, from, to); else this.endExec(x, 'seek');
+      }
       for (const w of this.windows.values()) {
-        if (!w.tl.main) continue;
+        if (!w.tl.main || inside(w)) continue;
         w.resetEntry();
         // R36.4: a document with no @validFor was usable for the execution
         // that used it only; the next one resolves anew (R34.6).
         if (w.doc && w.doc.validFor === null && w.doc.served) { w.doc = null; this.log('nonlinear:dropped', { key: w.key, why: 'no @validFor: usable for the execution it served only (R36.4)' }); }
       }
-      this.log('nonlinear:seek', { from: this.main.currentTime, to });
+      this.log('nonlinear:seek', { from, to });
+    }
+
+    // R34.6, R13.1: a seek inside the window's range moves the slot timeline
+    // with the content (brought up to the seek's origin first), and the
+    // candidates' callback events are dispatched as the base dispatches them
+    // after a time shift (§5.10.2.4: "as if it was encountered for the first
+    // time"): those at or after the landing point as the presentation reaches
+    // them, at once those whose @duration holds it, none of those wholly
+    // before it. The candidate on screen stays one presentation when the
+    // landing point is inside it; landing in another candidate of the
+    // sequence presents that one anew.
+    innerSeek(x, from, to) {
+      x.slotT += this.accrue(x);
+      x.slotT = Math.max(0, x.slotT + to - from);
+      const land = x.plan.findIndex((p) => x.slotT >= p.start - 1e-6 && x.slotT < p.start + p.shown - 1e-6);
+      x.plan.forEach((p, i) => {
+        if (i !== land) { p.beacons = null; return; }
+        const t = x.slotT - p.start;
+        const skip = new Set();
+        (p.c.beacons || []).forEach((b, j) => { if (b.at + b.dur < t - 1e-6) skip.add(j); });
+        p.beacons = { next: 0, seen: new Set(), skip };
+      });
+      // A video form goes to the landing point of its own media.
+      const off = land >= 0 ? x.slotT - x.plan[land].start : 0;
+      if (land !== x.k) { this.removeSurface(x); x.k = -1; x.seekTo = off; } else if (x.el && x.el.sgaiPlayer && x.started) {
+        x.el.sgaiPlayer.seek(off);
+        x.stall = { t: now(), at: off, php: to };
+      }
+      this.log('nonlinear:inner-seek', { key: x.w.key, from, to, slotT: x.slotT, candidate: land });
     }
 
     // ------------------------------------------------------------------ resolution
@@ -834,11 +883,14 @@
         x.heldMain = true;
       } else if (c.layout !== 'linear') this.releaseMain(x);
       x.h = this.ref.compositor.present(el, c.layout, { kind: 'overlay', rect: c.rect, background: bg, content: () => this.contentOf(x) });
+      const seekTo = x.seekTo || 0;   // a landing point inside it (innerSeek)
+      x.seekTo = 0;
       if (el.sgaiPlayer) {
         const v = el;
         const start = () => {
           if (x.el !== v) return;
           x.started = true;
+          if (seekTo > 0) v.sgaiPlayer.seek(seekTo);
           v.sgaiPlayer.setPlaybackRate((this.contentOf(x) || this.main).playbackRate || 1);
           v.sgaiPlayer.play();
         };
@@ -923,7 +975,9 @@
       const st = p.beacons;
       const limit = Math.min(upTo, p.shown) + 1e-6;
       while (st.next < bs.length && bs[st.next].at <= limit) {
-        const b = bs[st.next++];
+        const i = st.next++;
+        const b = bs[i];
+        if (st.skip && st.skip.has(i)) continue;   // jumped by a seek (innerSeek)
         const keys = [`url|${b.at.toFixed(6)}|${b.url}`];
         if (b.id !== null) keys.push(`id|${b.id}`);
         if (keys.some((k) => st.seen.has(k))) { this.log('nonlinear:beacon-ignored', { key, candidate: p.c.index, id: b.id, at: b.at, url: b.url }); continue; }
