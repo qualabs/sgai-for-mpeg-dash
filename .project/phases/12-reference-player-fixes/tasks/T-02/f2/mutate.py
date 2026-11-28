@@ -108,6 +108,14 @@ MUTANTS = {
     ],
 }
 
+# N-3: `inner-seek` with the slot clock brought up to the seek's origin
+# before the shift (`inner-seek` loses the time since its last tick, so
+# the slot never reaches an event at the span's end).
+MUTANTS["inner-seek-acc"] = MUTANTS["inner-seek"] + [
+    (N, "          kept.add(w);\n          x.slotT += to - from;",
+        "          kept.add(w);\n          x.slotT += this.accrue(x);\n          x.slotT += to - from;"),
+]
+
 def main(out, name):
     src = Path(__file__).resolve().parents[6] / "reference-player" / "src"
     dst = Path(out) / name

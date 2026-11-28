@@ -1,0 +1,5 @@
+PASS            R6.5-1 D4                    requests      1 request(s) as expected
+PASS            R6.5-1 D4                    selection     1 opportunit(y/ies) as expected
+PASS            R6.5-1 D4                    presentation  4 segment(s) as expected; startup 218 before the first frame
+FAIL            R6.5-1 D4                    beacons       unexpected beacon https://t.example.com/r6-5-1/c1-mid-again at 5007
+exit 1: PASS 3  FAIL 1  NOT_VERIFIABLE 0; wall 14.1 s; content 0.0 s (0 ffmpeg runs, 2 cuts from the cache), players 13.3 s

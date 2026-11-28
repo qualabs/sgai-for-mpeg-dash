@@ -1,0 +1,7 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N3-inner-seek --reference /run/user/1000/cto/t02f2-20261127194846-21689/mut/inner-seek --only R13.1,R34.6
+ 01:00:58 up 15 days,  6:56,  0 users,  load average: 3.43, 3.59, 4.22
+58 PASS, 2 FAIL
+FAIL R13.1-2 D4 beacons | expected: beacons[8] https://t.example.com/r13-1-seek/complete (@id 6) expected at 18000 | observed: observed at never | log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N3-inner-seek/behaviour.log:4
+FAIL R13.1-3 D4 beacons | expected: beacons[4] https://t.example.com/r13-1-seek/complete (@id 6) expected at 10000 | observed: observed at never | log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N3-inner-seek/behaviour.log:8
+exit 1; wall 286.0 s; 10 note(s) in the log; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N3-inner-seek/behaviour.log
+exit 1

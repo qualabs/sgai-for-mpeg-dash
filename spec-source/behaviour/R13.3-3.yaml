@@ -21,8 +21,8 @@ actions:
 - {at: 7000, do: resume}
 outcomes:
   D4:
-    summary: 'R13.3: "A beacon whose time falls after the presentation of its ad has ended — ... or removed on resume from a pause (R16.1)
-      — MUST NOT be fired." The pause ad from 3 s to 7 s: the beacons at 0 and 2 s fire, those at 6 and 10 s do not; the primary content
+    summary: 'R13.3: "A trim, a dismissal or a resume ends the ad''s presentation timeline at that instant; its events are dispatched under
+      R13.1 up to and including that instant." The pause ad from 3 s to 7 s: the beacons at 0 and 2 s fire, those at 6 and 10 s do not; the primary content
       resumes from 3 s.'
     requests:
     - at: {from: 0, to: 3000}

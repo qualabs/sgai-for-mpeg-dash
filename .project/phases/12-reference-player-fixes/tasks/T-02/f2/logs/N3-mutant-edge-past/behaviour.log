@@ -1,0 +1,5 @@
+PASS            R13.3-4 D4                   requests      1 request(s) as expected
+PASS            R13.3-4 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R13.3-4 D4                   presentation  3 segment(s) as expected; startup 556 before the first frame
+FAIL            R13.3-4 D4                   beacons       unexpected beacon https://t.example.com/r13-3-4/past-trim at 5987
+exit 1: PASS 3  FAIL 1  NOT_VERIFIABLE 0; wall 12.0 s; content 0.0 s (0 ffmpeg runs, 2 cuts from the cache), players 11.2 s

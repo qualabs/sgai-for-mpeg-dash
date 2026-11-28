@@ -1,5 +1,6 @@
-# R13.1, the part that binds the Player: beacons fire when the presentation of
-# their candidate reaches their time. Loaded: an overlay window at 4 s
+# R13.1, the part that binds the Player: times "relative to the presentation of
+# the candidate that hosts them", dispatched as the base specification
+# dispatches callback events. Loaded: an overlay window at 4 s
 # (@earliestResolutionTimeOffset 4 s), a 3 s image candidate then a 4 s image
 # candidate with beacons at 0, 2 and 4 s of its own presentation. A Player that
 # times them against the window or the Period fires them at 4/6/8 s or 0/2/4 s.
@@ -20,8 +21,8 @@ sends_capabilities: []
 actions: []
 outcomes:
   D4:
-    summary: 'R13.1: "Their times are relative to **the presentation of the candidate that hosts them** ... Each beacon MUST fire when
-      the presentation of its ad reaches its time". Candidate 2 begins at 7 s: its beacons at 7, 9 and 11 s, not at 0, 2 and 4 s of
+    summary: 'R13.1: "Their times are relative to **the presentation of the candidate that hosts them** ... The Player dispatches
+      them as the base specification dispatches callback events (DASH §5.10, §5.10.4.5)". Candidate 2 begins at 7 s: its beacons at 7, 9 and 11 s, not at 0, 2 and 4 s of
       the window or of the Period.'
     requests:
     - at: {from: 0, to: 4000}

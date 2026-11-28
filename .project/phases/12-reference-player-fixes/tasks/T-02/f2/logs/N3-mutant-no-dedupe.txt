@@ -1,0 +1,6 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N3-mutant-no-dedupe --reference /run/user/1000/cto/t02f2-20261127194846-21689/mut/no-dedupe --vector spec-source/behaviour/R6.5-1.yaml
+ 01:00:43 up 15 days,  6:56,  0 users,  load average: 4.32, 3.76, 4.29
+3 PASS, 1 FAIL
+FAIL R6.5-1 D4 beacons | expected: (see log) | observed: unexpected beacon https://t.example.com/r6-5-1/c1-mid-again at 5007 | log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N3-mutant-no-dedupe/behaviour.log:4
+exit 1; wall 14.1 s; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N3-mutant-no-dedupe/behaviour.log
+exit 1

@@ -1,0 +1,5 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N3-inner-seek-acc --reference /run/user/1000/cto/t02f2-20261127194846-21689/mut/inner-seek-acc --only R13.1,R34.6
+ 01:14:35 up 15 days,  7:09,  0 users,  load average: 5.15, 4.06, 3.97
+60 PASS
+exit 0; wall 286.9 s; 10 note(s) in the log; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N3-inner-seek-acc/behaviour.log
+exit 0

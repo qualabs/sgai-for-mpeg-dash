@@ -1,0 +1,99 @@
+FAIL            R13.1-2 D4                   requests      unexpected request https://aps.example.com/b/r13-1-seek/w?sgai-allowed-layouts=overlay-lower-third at 9011 (answered_by behaviour/fixtures/R13.1/r13-1-seek-list.xml)
+FAIL            R13.1-2 D4                   selection     selection[0] event 1 (urn:svta:dash:sgai-overlay:2026) of behaviour/fixtures/R13.1/r13-1-seek-main.mpd: 1 presentation(s) more than the vector lists: overlay-lower-third [ad behaviour/fixtures/R13.1/r13-1-seek-list.xml:#1 option #1]
+PASS            R13.1-2 D4                   presentation  4 segment(s) as expected; startup 284 before the first frame
+FAIL            R13.1-2 D4                   beacons       beacons[4] https://t.example.com/r13-1-seek/at-2s-for-2s (@id 2) expected at 9000 (the action made at 9011); observed at 11014; beacons[5] https://t.example.com/r13-1-seek/at-5s-for-3s (@id 3) expected at 11000; observed at 14012; beacons[6] https://t.example.com/r13-1-seek/at-6s (@id 4) expected at 12000; observed at 15011; beacons[7] https://t.example.com/r13-1-seek/at-10s (@id 5) expected at 16000; observed at never; beacons[8] https://t.example.com/r13-1-seek/complete (@id 6) expected at 18000; observed at never; unexpected beacon https://t.example.com/r13-1-seek/imp at 9011 (+3 more)
+FAIL            R13.1-3 D4                   requests      unexpected request https://aps.example.com/b/r13-1-seek/w?sgai-allowed-layouts=overlay-lower-third at 5012 (answered_by behaviour/fixtures/R13.1/r13-1-seek-list.xml)
+FAIL            R13.1-3 D4                   selection     selection[0] event 1 (urn:svta:dash:sgai-overlay:2026) of behaviour/fixtures/R13.1/r13-1-seek-main.mpd: 1 presentation(s) more than the vector lists: overlay-lower-third [ad behaviour/fixtures/R13.1/r13-1-seek-list.xml:#1 option #1]
+PASS            R13.1-3 D4                   presentation  4 segment(s) as expected; startup 169 before the first frame
+FAIL            R13.1-3 D4                   beacons       beacons[2] https://t.example.com/r13-1-seek/at-5s-for-3s (@id 3) expected at 5000 (the action made at 5010); observed at 10015; beacons[3] https://t.example.com/r13-1-seek/at-10s (@id 5) expected at 8000; observed at never; beacons[4] https://t.example.com/r13-1-seek/complete (@id 6) expected at 10000; observed at never; unexpected beacon https://t.example.com/r13-1-seek/imp at 5022; unexpected beacon https://t.example.com/r13-1-seek/at-2s-for-2s at 7035; unexpected beacon https://t.example.com/r13-1-seek/at-5s-for-3s at 10015
+PASS            R13.1 D4                     requests      1 request(s) as expected
+PASS            R13.1 D4                     selection     1 opportunit(y/ies) as expected
+PASS            R13.1 D4                     presentation  4 segment(s) as expected; startup 213 before the first frame
+PASS            R13.1 D4                     beacons       4 beacon(s) as expected
+PASS            R13.3-1 D4                   requests      1 request(s) as expected
+PASS            R13.3-1 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R13.3-1 D4                   presentation  3 segment(s) as expected; startup 151 before the first frame
+PASS            R13.3-1 D4                   beacons       2 beacon(s) as expected
+PASS            R13.3-2 D4                   requests      1 request(s) as expected
+PASS            R13.3-2 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R13.3-2 D4                   presentation  3 segment(s) as expected; startup 130 before the first frame
+PASS            R13.3-2 D4                   beacons       2 beacon(s) as expected
+PASS            R13.3-3 D4                   requests      1 request(s) as expected
+PASS            R13.3-3 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R13.3-3 D4                   presentation  3 segment(s) as expected; startup 165 before the first frame
+PASS            R13.3-3 D4                   beacons       2 beacon(s) as expected
+PASS            R13.3-4 D4                   requests      1 request(s) as expected
+PASS            R13.3-4 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R13.3-4 D4                   presentation  3 segment(s) as expected; startup 147 before the first frame
+PASS            R13.3-4 D4                   beacons       2 beacon(s) as expected
+PASS            R34.6-2 D1                   requests      2 request(s) as expected
+PASS            R34.6-2 D1                   selection     2 opportunit(y/ies) as expected
+PASS            R34.6-2 D1                   presentation  6 segment(s) as expected; startup 142 before the first frame
+PASS            R34.6-2 D1                   beacons       2 beacon(s) as expected
+PASS            R34.6-2 D3                   requests      2 request(s) as expected
+PASS            R34.6-2 D3                   selection     2 opportunit(y/ies) as expected
+PASS            R34.6-2 D3                   presentation  6 segment(s) as expected; startup 151 before the first frame
+PASS            R34.6-2 D3                   beacons       2 beacon(s) as expected
+PASS            R34.6-2 D4                   requests      2 request(s) as expected
+PASS            R34.6-2 D4                   selection     2 opportunit(y/ies) as expected
+PASS            R34.6-2 D4                   presentation  6 segment(s) as expected; startup 149 before the first frame
+PASS            R34.6-2 D4                   beacons       2 beacon(s) as expected
+PASS            R34.6-3 D1                   requests      2 request(s) as expected
+PASS            R34.6-3 D1                   selection     2 opportunit(y/ies) as expected
+PASS            R34.6-3 D1                   presentation  5 segment(s) as expected; startup 130 before the first frame
+PASS            R34.6-3 D1                   beacons       2 beacon(s) as expected
+PASS            R34.6-3 D4                   requests      2 request(s) as expected
+PASS            R34.6-3 D4                   selection     2 opportunit(y/ies) as expected
+PASS            R34.6-3 D4                   presentation  5 segment(s) as expected; startup 119 before the first frame
+PASS            R34.6-3 D4                   beacons       2 beacon(s) as expected
+FAIL            R34.6-4 D1                   requests      unexpected request https://aps.example.com/behaviour/r34-6?w=4 at 8002 (answered_by behaviour/fixtures/R34.6/second-4.xml)
+FAIL            R34.6-4 D1                   selection     selection[0] event 1 (urn:svta:dash:sgai-overlay:2026) of behaviour/fixtures/R34.6/main-4.mpd: 1 presentation(s) more than the vector lists: overlay-lower-third [ad behaviour/fixtures/R34.6/second-4.xml:#1 option #1]
+FAIL            R34.6-4 D1                   presentation  presentation[2] 8000..12000 expected overlay-lower-third [primary from 6000, ad behaviour/fixtures/R34.6/first-4.xml:#1 option #1]; observed overlay-lower-third [primary, ad behaviour/fixtures/R34.6/second-4.xml:#1 option #1] from 8013 to 12002 [startup 148; observed: 0..5011 none [primary] from 7; 5011..8013 overlay-lower-third [primary, ad behaviour/fixtures/R34.6/first-4.xml:#1 option #1] from 5019; 8013..12002 overlay-lower-third [primary, ad behaviour/fixtures/R34.6/second-4.xml:#1 option #1] from 6001; 12002..17000 none [primary] from 9991]
+FAIL            R34.6-4 D1                   beacons       unexpected beacon https://t.example.com/imp?cr=346d at 8010
+FAIL            R34.6-4 D4                   requests      unexpected request https://aps.example.com/behaviour/r34-6?w=4 at 8014 (answered_by behaviour/fixtures/R34.6/second-4.xml)
+FAIL            R34.6-4 D4                   selection     selection[0] event 1 (urn:svta:dash:sgai-overlay:2026) of behaviour/fixtures/R34.6/main-4.mpd: 1 presentation(s) more than the vector lists: overlay-lower-third [ad behaviour/fixtures/R34.6/second-4.xml:#1 option #1]
+FAIL            R34.6-4 D4                   presentation  presentation[2] 8000..12000 expected overlay-lower-third [primary from 6000, ad behaviour/fixtures/R34.6/first-4.xml:#1 option #1]; observed overlay-lower-third [primary, ad behaviour/fixtures/R34.6/second-4.xml:#1 option #1] from 8016 to 12010 [startup 203; observed: 0..5007 none [primary] from 13; 5007..8016 overlay-lower-third [primary, ad behaviour/fixtures/R34.6/first-4.xml:#1 option #1] from 5019; 8016..12010 overlay-lower-third [primary, ad behaviour/fixtures/R34.6/second-4.xml:#1 option #1] from 6000; 12010..17000 none [primary] from 9997]
+FAIL            R34.6-4 D4                   beacons       unexpected beacon https://t.example.com/imp?cr=346d at 8016
+PASS            R34.6-4 D1 [from-beyond-end] requests      2 request(s) as expected
+PASS            R34.6-4 D1 [from-beyond-end] selection     2 opportunit(y/ies) as expected
+PASS            R34.6-4 D1 [from-beyond-end] presentation  5 segment(s) as expected; startup 129 before the first frame
+PASS            R34.6-4 D1 [from-beyond-end] beacons       2 beacon(s) as expected
+PASS            R34.6-4 D4 [from-beyond-end] requests      2 request(s) as expected
+PASS            R34.6-4 D4 [from-beyond-end] selection     2 opportunit(y/ies) as expected
+PASS            R34.6-4 D4 [from-beyond-end] presentation  5 segment(s) as expected; startup 199 before the first frame
+PASS            R34.6-4 D4 [from-beyond-end] beacons       2 beacon(s) as expected
+PASS            R34.6 D1                     requests      2 request(s) as expected
+PASS            R34.6 D1                     selection     2 opportunit(y/ies) as expected
+PASS            R34.6 D1                     presentation  6 segment(s) as expected; startup 148 before the first frame
+PASS            R34.6 D1                     beacons       2 beacon(s) as expected
+PASS            R34.6 D3                     requests      2 request(s) as expected
+PASS            R34.6 D3                     selection     2 opportunit(y/ies) as expected
+PASS            R34.6 D3                     presentation  6 segment(s) as expected; startup 141 before the first frame
+PASS            R34.6 D3                     beacons       2 beacon(s) as expected
+PASS            R34.6 D4                     requests      2 request(s) as expected
+PASS            R34.6 D4                     selection     2 opportunit(y/ies) as expected
+PASS            R34.6 D4                     presentation  6 segment(s) as expected; startup 140 before the first frame
+PASS            R34.6 D4                     beacons       2 beacon(s) as expected
+PASS            R6.5-1 D4                    requests      1 request(s) as expected
+PASS            R6.5-1 D4                    selection     1 opportunit(y/ies) as expected
+PASS            R6.5-1 D4                    presentation  4 segment(s) as expected; startup 159 before the first frame
+PASS            R6.5-1 D4                    beacons       4 beacon(s) as expected
+PASS            R6.5-2 D1                    requests      3 request(s) as expected
+PASS            R6.5-2 D1                    selection     1 opportunit(y/ies) as expected
+PASS            R6.5-2 D1                    presentation  4 segment(s) as expected; startup 178 before the first frame
+PASS            R6.5-2 D1                    beacons       2 beacon(s) as expected
+note: R13.1-2 D4: longest transition hold: 18 ms with nothing on screen at session 9011 ms, 18 ms held (1 transition(s))
+note: R13.1-3 D4: longest transition hold: 5 ms with nothing on screen at session 5010 ms, 5 ms held (1 transition(s))
+note: R34.6-2 D1: longest transition hold: 92 ms with nothing on screen at session 12011 ms, 92 ms held (1 transition(s))
+note: R34.6-2 D3: longest transition hold: 33 ms with nothing on screen at session 12002 ms, 33 ms held (1 transition(s))
+note: R34.6-2 D4: longest transition hold: 23 ms with nothing on screen at session 12015 ms, 23 ms held (1 transition(s))
+note: R34.6-3 D1: longest transition hold: 2 ms with nothing on screen at session 12012 ms, 2 ms held (1 transition(s))
+note: R34.6-3 D4: longest transition hold: 20 ms with nothing on screen at session 12004 ms, 20 ms held (1 transition(s))
+note: R34.6-4 D1: longest transition hold: 37 ms with nothing on screen at session 8002 ms, 37 ms held (1 transition(s))
+note: R34.6-4 D4: longest transition hold: 16 ms with nothing on screen at session 8014 ms, 16 ms held (1 transition(s))
+note: R34.6-4 D1 [from-beyond-end]: longest transition hold: 22 ms with nothing on screen at session 12005 ms, 22 ms held (1 transition(s))
+note: R34.6-4 D4 [from-beyond-end]: longest transition hold: 23 ms with nothing on screen at session 12012 ms, 23 ms held (1 transition(s))
+note: R34.6 D1: longest transition hold: 45 ms with nothing on screen at session 12004 ms, 45 ms held (1 transition(s))
+note: R34.6 D3: longest transition hold: 44 ms with nothing on screen at session 12006 ms, 44 ms held (1 transition(s))
+note: R34.6 D4: longest transition hold: 47 ms with nothing on screen at session 12005 ms, 47 ms held (1 transition(s))
+exit 1: PASS 70  FAIL 14  NOT_VERIFIABLE 0; wall 348.9 s; content 0.0 s (0 ffmpeg runs, 3 cuts from the cache), players 347.8 s

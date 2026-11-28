@@ -1,5 +1,5 @@
 # R34.6 — "every entry of the playhead into the window's range ... a seek
-# back to a point before its end — is a new execution of the window. Each
+# back from beyond its end — is a new execution of the window. Each
 # execution resolves the opportunity anew ... and MUST be presented as the
 # first, with ... its own beacons". An overlay window 5-10 s resolved when it
 # fires (fixtures/R34.6/main.mpd). The first document (candidate A) is

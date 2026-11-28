@@ -1,0 +1,9 @@
+PASS            R6.5-1 D4                    requests      1 request(s) as expected
+PASS            R6.5-1 D4                    selection     1 opportunit(y/ies) as expected
+PASS            R6.5-1 D4                    presentation  4 segment(s) as expected; startup 224 before the first frame
+FAIL            R6.5-1 D4                    beacons       beacons[3] https://t.example.com/r6-5-1/c2-imp (@id 1) expected at 6000 (its ad observed from 6010, written 6000); observed at never
+PASS            R6.5-2 D1                    requests      3 request(s) as expected
+PASS            R6.5-2 D1                    selection     1 opportunit(y/ies) as expected
+PASS            R6.5-2 D1                    presentation  4 segment(s) as expected; startup 167 before the first frame
+PASS            R6.5-2 D1                    beacons       2 beacon(s) as expected
+exit 1: PASS 7  FAIL 1  NOT_VERIFIABLE 0; wall 26.9 s; content 0.0 s (0 ffmpeg runs, 3 cuts from the cache), players 26.1 s

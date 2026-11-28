@@ -1,0 +1,6 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N3-mutant-edge-strict --reference /run/user/1000/cto/t02f2-20261127194846-21689/mut/edge-strict --vector spec-source/behaviour/R13.3-4.yaml
+ 00:59:52 up 15 days,  6:55,  0 users,  load average: 3.47, 3.45, 4.22
+3 PASS, 1 FAIL
+FAIL R13.3-4 D4 beacons | expected: beacons[1] https://t.example.com/r13-3-4/at-trim (@id 2) expected at 6000 | observed: observed at never | log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N3-mutant-edge-strict/behaviour.log:4
+exit 1; wall 11.4 s; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N3-mutant-edge-strict/behaviour.log
+exit 1

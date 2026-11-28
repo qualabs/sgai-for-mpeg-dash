@@ -1,0 +1,70 @@
+# R13.1 — "The Player dispatches them as the base specification dispatches
+# callback events (DASH §5.10, §5.10.4.5), seeks included." A seek back inside
+# an overlay, against the base specification: §5.10.2.4 "A previously
+# processed event will be dispatched as if it was encountered for the first
+# time in case it is encountered due to a time-shift (seek) operation", and an
+# on-start event is dispatched at its time or, when playback starts inside its
+# @duration, at once (Annex A.13.7). And R34.6: "A seek whose origin and
+# destination both lie inside the window's range is not an entry: the
+# execution continues with the ad being presented, and no new resolution is
+# requested."
+#
+# An overlay window 2 s to 14 s (fixtures/R13.1/r13-1-seek-main.mpd), one 12 s
+# image whose callback events (fixtures/R13.1/r13-1-seek-list.xml) are, in ad
+# time: 1 at 0 (duration 0), 2 at 2 s for 2 s, 3 at 5 s for 3 s, 4 at 6 s, 5
+# at 10 s, 6 (complete) at 12 s. At session 9 s (ad 7 s) the viewer seeks back
+# to 5 s of the programme (ad 3 s): 2 is dispatched again at once (3 s is in
+# its interval), 3 and 4 again when the ad reaches them, 1 not (its interval
+# ended at 0). No new request, and the same execution goes on to the window's
+# end. A Player that does not dispatch again misses the second 2, 3 and 4;
+# one that takes the seek as a new execution requests again and starts over.
+format: sgai-scenario/1
+criterion: R13.1
+criterion_sha256: c4d4fa241a92847f5fd43dc155012a890c24b4375aa426313d3e1f95c04ab8dd
+timescale: 1000
+tolerance: 250
+play_from: 0
+observe_until: 20000
+entry: behaviour/fixtures/R13.1/r13-1-seek-main.mpd
+fixtures:
+  - {path: behaviour/fixtures/R13.1/r13-1-seek-main.mpd, class: publisher-mpd}
+  - {path: behaviour/fixtures/R13.1/r13-1-seek-list.xml, url: "https://aps.example.com/b/r13-1-seek/w", class: overlay-list}
+player_capabilities:
+  D4: {sgai-video-decoders: 1, sgai-image-over-video: 1, sgai-html-over-video: 0, sgai-custom-layout: 0, sgai-ad-audio: 0}
+sends_capabilities: []
+actions:
+  - {at: 9000, do: seek, to: 5000}
+
+outcomes:
+  D4:
+    summary: >-
+      Decides R13.1's "dispatches them as the base specification dispatches
+      callback events ..., seeks included" on a seek back inside the overlay:
+      the events already dispatched at or after the landing point (2, 3, 4)
+      are dispatched again, 2 at once; with R34.6, no new request and the ad
+      presented on from 3 s to the window's end.
+    requests:
+      - at: {from: 0, to: 2000}
+        url: https://aps.example.com/b/r13-1-seek/w
+        query: {sgai-allowed-layouts: overlay-lower-third}
+        answered_by: behaviour/fixtures/R13.1/r13-1-seek-list.xml
+    selection:
+      - opportunity: {fixture: behaviour/fixtures/R13.1/r13-1-seek-main.mpd, event_id: "1"}
+        result: presented
+        presented:
+          - {candidate: &c1 {fixture: behaviour/fixtures/R13.1/r13-1-seek-list.xml, index: 1}, option: {index: 1}, layout: overlay-lower-third}
+    presentation:
+      - {start: 0, end: 2000, layout: none, shows: [{element: primary, from: 0}]}
+      - {start: 2000, end: 9000, layout: overlay-lower-third, shows: [{element: primary, from: 2000}, {element: ad, candidate: *c1, option: {index: 1}}]}
+      - {start: 9000, end: 18000, layout: overlay-lower-third, shows: [{element: primary, from: 5000}, {element: ad, candidate: *c1, option: {index: 1}}], note: "the same execution, the ad from 3 s"}
+      - {start: 18000, end: 20000, layout: none, shows: [{element: primary, from: 14000}]}
+    beacons:
+      - {at: 2000, fixture: behaviour/fixtures/R13.1/r13-1-seek-list.xml, candidate: *c1, id: "1", url: "https://t.example.com/r13-1-seek/imp"}
+      - {at: 4000, fixture: behaviour/fixtures/R13.1/r13-1-seek-list.xml, candidate: *c1, id: "2", url: "https://t.example.com/r13-1-seek/at-2s-for-2s"}
+      - {at: 7000, fixture: behaviour/fixtures/R13.1/r13-1-seek-list.xml, candidate: *c1, id: "3", url: "https://t.example.com/r13-1-seek/at-5s-for-3s"}
+      - {at: 8000, fixture: behaviour/fixtures/R13.1/r13-1-seek-list.xml, candidate: *c1, id: "4", url: "https://t.example.com/r13-1-seek/at-6s"}
+      - {at: 9000, fixture: behaviour/fixtures/R13.1/r13-1-seek-list.xml, candidate: *c1, id: "2", url: "https://t.example.com/r13-1-seek/at-2s-for-2s"}
+      - {at: 11000, fixture: behaviour/fixtures/R13.1/r13-1-seek-list.xml, candidate: *c1, id: "3", url: "https://t.example.com/r13-1-seek/at-5s-for-3s"}
+      - {at: 12000, fixture: behaviour/fixtures/R13.1/r13-1-seek-list.xml, candidate: *c1, id: "4", url: "https://t.example.com/r13-1-seek/at-6s"}
+      - {at: 16000, fixture: behaviour/fixtures/R13.1/r13-1-seek-list.xml, candidate: *c1, id: "5", url: "https://t.example.com/r13-1-seek/at-10s"}
+      - {at: 18000, fixture: behaviour/fixtures/R13.1/r13-1-seek-list.xml, candidate: *c1, id: "6", url: "https://t.example.com/r13-1-seek/complete"}

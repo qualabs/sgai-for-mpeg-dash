@@ -2,14 +2,11 @@
 # one 8 s image candidate whose Tracking has @presentationTimeOffset 1000 and
 # beacons at 1000 (0 s of the ad), 5000 (4 s: exactly at the trim) and 5300
 # (4.3 s: 300 ms past it). A Player that does not subtract the offset fires each
-# beacon 1 s late; one that keeps the schedule after the trim fires the last.
-# The beacon exactly at the trim is expected to fire: R13.3 forbids a beacon
-# whose time falls "after" the presentation has ended, and the spec's §5.5.2
-# speaks of beacons "after a trim boundary"; neither says whether a beacon at
-# the boundary itself fires. That reading is this test's, not the standard's.
+# beacon 1 s late; one that keeps the schedule after the trim fires the last;
+# one that stops strictly before the trim misses the second.
 format: sgai-scenario/1
 criterion: R13.3
-criterion_sha256: e4f44c899c676e4a7e6628bbf67f86dabe69832b3ac5d0de182625b9c029e4a6
+criterion_sha256: 053894d19cbd3f416212b3319f441d630aa189ccfd24e717d836b72501283822
 timescale: 1000
 tolerance: 250
 play_from: 0
@@ -24,10 +21,9 @@ sends_capabilities: []
 actions: []
 outcomes:
   D4:
-    summary: 'R13.3: "A beacon whose time falls after the presentation of its ad has ended — trimmed by the cap (R4) ... — MUST NOT
-      be fired." Trimmed at 4 s of the ad (6 s), @presentationTimeOffset 1000 subtracted: the beacons at 0 s and at
-      the trim (4 s) fire, the one 300 ms past the trim does not. That a beacon exactly at the trim fires is a reading
-      the standard leaves open.'
+    summary: 'R13.3: "A trim, a dismissal or a resume ends the ad''s presentation timeline at that instant; its events
+      are dispatched under R13.1 up to and including that instant." Trimmed at 4 s of the ad (6 s), @presentationTimeOffset
+      1000 subtracted: the beacons at 0 s and at the trim (4 s) fire, the one 300 ms past the trim does not.'
     requests:
     - at: {from: 0, to: 2000}
       url: https://aps.example.com/b/r13-3-4/w

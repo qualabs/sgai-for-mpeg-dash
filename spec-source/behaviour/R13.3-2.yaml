@@ -20,8 +20,8 @@ actions:
 - {at: 5000, do: dismiss}
 outcomes:
   D4:
-    summary: 'R13.3: "A beacon whose time falls after the presentation of its ad has ended — ... dismissed by the viewer (R35) ... —
-      MUST NOT be fired." Dismissed at 5 s (3 s into the ad): the beacons at 0 and 2 s fire, those at 6 and 10 s do not.'
+    summary: 'R13.3: "A trim, a dismissal or a resume ends the ad''s presentation timeline at that instant; its events are dispatched under
+      R13.1 up to and including that instant." Dismissed at 5 s (3 s into the ad): the beacons at 0 and 2 s fire, those at 6 and 10 s do not.'
     requests:
     - at: {from: 0, to: 2000}
       url: https://aps.example.com/b/r13-3-2/w

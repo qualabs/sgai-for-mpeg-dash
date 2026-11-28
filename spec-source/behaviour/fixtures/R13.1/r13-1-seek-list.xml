@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svta:OverlayList xmlns="urn:mpeg:dash:schema:mpd:2011"
+                  xmlns:svta="urn:svta:dash:sgai:2026"
+                  family="overlay"
+                  dismissAfter="never">
+  <svta:Ad>
+    <svta:RenderableAsset src="https://ads-cdn.example.com/b/r13-1-seek/c1.png"
+                          mimeType="image/png" duration="PT12S" layout="overlay-lower-third"/>
+    <!-- Callback events with a declared @duration: the interval in which an
+         on-start event is dispatched, also when a seek lands in it (DASH
+         Annex A.13.7). A @duration of 0 is dispatched only at its time. -->
+    <svta:Tracking schemeIdUri="urn:mpeg:dash:event:callback:2015" value="1"
+                   timescale="1000">
+      <Event presentationTime="0" duration="0" id="1">https://t.example.com/r13-1-seek/imp</Event>
+      <Event presentationTime="2000" duration="2000" id="2">https://t.example.com/r13-1-seek/at-2s-for-2s</Event>
+      <Event presentationTime="5000" duration="3000" id="3">https://t.example.com/r13-1-seek/at-5s-for-3s</Event>
+      <Event presentationTime="6000" duration="0" id="4">https://t.example.com/r13-1-seek/at-6s</Event>
+      <Event presentationTime="10000" duration="0" id="5">https://t.example.com/r13-1-seek/at-10s</Event>
+      <Event presentationTime="12000" duration="0" id="6">https://t.example.com/r13-1-seek/complete</Event>
+    </svta:Tracking>
+  </svta:Ad>
+</svta:OverlayList>

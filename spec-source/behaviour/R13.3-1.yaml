@@ -18,8 +18,8 @@ sends_capabilities: []
 actions: []
 outcomes:
   D4:
-    summary: 'R13.3: "A beacon whose time falls after the presentation of its ad has ended — trimmed by the cap (R4) ... — MUST NOT
-      be fired." Trimmed at 4 s of the ad (6 s): the beacons at 0 and 3 s fire, those at 5 and 8 s do not.'
+    summary: 'R13.3: "A trim, a dismissal or a resume ends the ad''s presentation timeline at that instant; its events are dispatched under
+      R13.1 up to and including that instant." Trimmed at 4 s of the ad (6 s): the beacons at 0 and 3 s fire, those at 5 and 8 s do not.'
     requests:
     - at: {from: 0, to: 2000}
       url: https://aps.example.com/b/r13-3-1/w
