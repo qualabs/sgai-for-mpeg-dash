@@ -1,0 +1,41 @@
+PASS            UC-11 D1                     requests      3 request(s) as expected
+PASS            UC-11 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-11 D1                     presentation  5 segment(s) as expected; startup 483 before the first frame
+PASS            UC-11 D1                     beacons       3 beacon(s) as expected
+PASS            UC-11 D1                     clicks        2 click-tracking fire(s) as expected
+PASS            UC-11 D1                     destinations  2 destination(s) as expected
+PASS            UC-11 D2                     requests      3 request(s) as expected
+PASS            UC-11 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-11 D2                     presentation  3 segment(s) as expected; startup 602 before the first frame
+PASS            UC-11 D2                     beacons       2 beacon(s) as expected
+PASS            UC-11 D2                     clicks        2 click-tracking fire(s) as expected
+PASS            UC-11 D2                     destinations  1 destination(s) as expected
+PASS            UC-11 D3                     requests      3 request(s) as expected
+PASS            UC-11 D3                     selection     2 opportunit(y/ies) as expected
+PASS            UC-11 D3                     presentation  5 segment(s) as expected; startup 503 before the first frame
+PASS            UC-11 D3                     beacons       3 beacon(s) as expected
+PASS            UC-11 D3                     clicks        2 click-tracking fire(s) as expected
+PASS            UC-11 D3                     destinations  2 destination(s) as expected
+PASS            UC-11 D4                     requests      3 request(s) as expected
+PASS            UC-11 D4                     selection     2 opportunit(y/ies) as expected
+PASS            UC-11 D4                     presentation  5 segment(s) as expected; startup 482 before the first frame
+PASS            UC-11 D4                     beacons       3 beacon(s) as expected
+PASS            UC-11 D4                     clicks        2 click-tracking fire(s) as expected
+PASS            UC-11 D4                     destinations  2 destination(s) as expected
+PASS            UC-11 D5                     requests      3 request(s) as expected
+PASS            UC-11 D5                     selection     2 opportunit(y/ies) as expected
+PASS            UC-11 D5                     presentation  3 segment(s) as expected; startup 476 before the first frame
+PASS            UC-11 D5                     beacons       2 beacon(s) as expected
+PASS            UC-11 D5                     clicks        2 click-tracking fire(s) as expected
+PASS            UC-11 D5                     destinations  1 destination(s) as expected
+PASS            UC-11 legacy                 requests      2 request(s) as expected
+PASS            UC-11 legacy                 selection     2 opportunit(y/ies) as expected
+PASS            UC-11 legacy                 presentation  3 segment(s) as expected; startup 577 before the first frame
+PASS            UC-11 legacy                 beacons       2 beacon(s) as expected
+note: UC-11 D1: longest transition hold: 4 ms of transition at session 59977 ms, 4 ms held (1 transition(s))
+note: UC-11 D2: longest transition hold: 19 ms of transition at session 59975 ms, 19 ms held (1 transition(s))
+note: UC-11 D3: longest transition hold: 5 ms of transition at session 59984 ms, 5 ms held (1 transition(s))
+note: UC-11 D4: longest transition hold: 3 ms of transition at session 59990 ms, 3 ms held (1 transition(s))
+note: UC-11 D5: longest transition hold: 6 ms of transition at session 59992 ms, 6 ms held (1 transition(s))
+note: UC-11 legacy: longest transition hold: 14 ms of transition at session 59988 ms, 14 ms held (1 transition(s))
+exit 0: PASS 34  FAIL 0  NOT_VERIFIABLE 0; wall 3070.4 s; content 0.0 s (0 ffmpeg runs, 4 cuts from the cache), players 3068.5 s

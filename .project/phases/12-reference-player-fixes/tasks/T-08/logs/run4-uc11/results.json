@@ -1,0 +1,257 @@
+{
+ "results": [
+  {
+   "rule": "requests",
+   "outcome": "PASS",
+   "subject": "UC-11 D1",
+   "xpath": "",
+   "detail": "3 request(s) as expected"
+  },
+  {
+   "rule": "selection",
+   "outcome": "PASS",
+   "subject": "UC-11 D1",
+   "xpath": "",
+   "detail": "2 opportunit(y/ies) as expected"
+  },
+  {
+   "rule": "presentation",
+   "outcome": "PASS",
+   "subject": "UC-11 D1",
+   "xpath": "",
+   "detail": "5 segment(s) as expected; startup 483 before the first frame"
+  },
+  {
+   "rule": "beacons",
+   "outcome": "PASS",
+   "subject": "UC-11 D1",
+   "xpath": "",
+   "detail": "3 beacon(s) as expected"
+  },
+  {
+   "rule": "clicks",
+   "outcome": "PASS",
+   "subject": "UC-11 D1",
+   "xpath": "",
+   "detail": "2 click-tracking fire(s) as expected"
+  },
+  {
+   "rule": "destinations",
+   "outcome": "PASS",
+   "subject": "UC-11 D1",
+   "xpath": "",
+   "detail": "2 destination(s) as expected"
+  },
+  {
+   "rule": "requests",
+   "outcome": "PASS",
+   "subject": "UC-11 D2",
+   "xpath": "",
+   "detail": "3 request(s) as expected"
+  },
+  {
+   "rule": "selection",
+   "outcome": "PASS",
+   "subject": "UC-11 D2",
+   "xpath": "",
+   "detail": "2 opportunit(y/ies) as expected"
+  },
+  {
+   "rule": "presentation",
+   "outcome": "PASS",
+   "subject": "UC-11 D2",
+   "xpath": "",
+   "detail": "3 segment(s) as expected; startup 602 before the first frame"
+  },
+  {
+   "rule": "beacons",
+   "outcome": "PASS",
+   "subject": "UC-11 D2",
+   "xpath": "",
+   "detail": "2 beacon(s) as expected"
+  },
+  {
+   "rule": "clicks",
+   "outcome": "PASS",
+   "subject": "UC-11 D2",
+   "xpath": "",
+   "detail": "2 click-tracking fire(s) as expected"
+  },
+  {
+   "rule": "destinations",
+   "outcome": "PASS",
+   "subject": "UC-11 D2",
+   "xpath": "",
+   "detail": "1 destination(s) as expected"
+  },
+  {
+   "rule": "requests",
+   "outcome": "PASS",
+   "subject": "UC-11 D3",
+   "xpath": "",
+   "detail": "3 request(s) as expected"
+  },
+  {
+   "rule": "selection",
+   "outcome": "PASS",
+   "subject": "UC-11 D3",
+   "xpath": "",
+   "detail": "2 opportunit(y/ies) as expected"
+  },
+  {
+   "rule": "presentation",
+   "outcome": "PASS",
+   "subject": "UC-11 D3",
+   "xpath": "",
+   "detail": "5 segment(s) as expected; startup 503 before the first frame"
+  },
+  {
+   "rule": "beacons",
+   "outcome": "PASS",
+   "subject": "UC-11 D3",
+   "xpath": "",
+   "detail": "3 beacon(s) as expected"
+  },
+  {
+   "rule": "clicks",
+   "outcome": "PASS",
+   "subject": "UC-11 D3",
+   "xpath": "",
+   "detail": "2 click-tracking fire(s) as expected"
+  },
+  {
+   "rule": "destinations",
+   "outcome": "PASS",
+   "subject": "UC-11 D3",
+   "xpath": "",
+   "detail": "2 destination(s) as expected"
+  },
+  {
+   "rule": "requests",
+   "outcome": "PASS",
+   "subject": "UC-11 D4",
+   "xpath": "",
+   "detail": "3 request(s) as expected"
+  },
+  {
+   "rule": "selection",
+   "outcome": "PASS",
+   "subject": "UC-11 D4",
+   "xpath": "",
+   "detail": "2 opportunit(y/ies) as expected"
+  },
+  {
+   "rule": "presentation",
+   "outcome": "PASS",
+   "subject": "UC-11 D4",
+   "xpath": "",
+   "detail": "5 segment(s) as expected; startup 482 before the first frame"
+  },
+  {
+   "rule": "beacons",
+   "outcome": "PASS",
+   "subject": "UC-11 D4",
+   "xpath": "",
+   "detail": "3 beacon(s) as expected"
+  },
+  {
+   "rule": "clicks",
+   "outcome": "PASS",
+   "subject": "UC-11 D4",
+   "xpath": "",
+   "detail": "2 click-tracking fire(s) as expected"
+  },
+  {
+   "rule": "destinations",
+   "outcome": "PASS",
+   "subject": "UC-11 D4",
+   "xpath": "",
+   "detail": "2 destination(s) as expected"
+  },
+  {
+   "rule": "requests",
+   "outcome": "PASS",
+   "subject": "UC-11 D5",
+   "xpath": "",
+   "detail": "3 request(s) as expected"
+  },
+  {
+   "rule": "selection",
+   "outcome": "PASS",
+   "subject": "UC-11 D5",
+   "xpath": "",
+   "detail": "2 opportunit(y/ies) as expected"
+  },
+  {
+   "rule": "presentation",
+   "outcome": "PASS",
+   "subject": "UC-11 D5",
+   "xpath": "",
+   "detail": "3 segment(s) as expected; startup 476 before the first frame"
+  },
+  {
+   "rule": "beacons",
+   "outcome": "PASS",
+   "subject": "UC-11 D5",
+   "xpath": "",
+   "detail": "2 beacon(s) as expected"
+  },
+  {
+   "rule": "clicks",
+   "outcome": "PASS",
+   "subject": "UC-11 D5",
+   "xpath": "",
+   "detail": "2 click-tracking fire(s) as expected"
+  },
+  {
+   "rule": "destinations",
+   "outcome": "PASS",
+   "subject": "UC-11 D5",
+   "xpath": "",
+   "detail": "1 destination(s) as expected"
+  },
+  {
+   "rule": "requests",
+   "outcome": "PASS",
+   "subject": "UC-11 legacy",
+   "xpath": "",
+   "detail": "2 request(s) as expected"
+  },
+  {
+   "rule": "selection",
+   "outcome": "PASS",
+   "subject": "UC-11 legacy",
+   "xpath": "",
+   "detail": "2 opportunit(y/ies) as expected"
+  },
+  {
+   "rule": "presentation",
+   "outcome": "PASS",
+   "subject": "UC-11 legacy",
+   "xpath": "",
+   "detail": "3 segment(s) as expected; startup 577 before the first frame"
+  },
+  {
+   "rule": "beacons",
+   "outcome": "PASS",
+   "subject": "UC-11 legacy",
+   "xpath": "",
+   "detail": "2 beacon(s) as expected"
+  }
+ ],
+ "cannot": [],
+ "notes": [
+  "UC-11 D1: longest transition hold: 4 ms of transition at session 59977 ms, 4 ms held (1 transition(s))",
+  "UC-11 D2: longest transition hold: 19 ms of transition at session 59975 ms, 19 ms held (1 transition(s))",
+  "UC-11 D3: longest transition hold: 5 ms of transition at session 59984 ms, 5 ms held (1 transition(s))",
+  "UC-11 D4: longest transition hold: 3 ms of transition at session 59990 ms, 3 ms held (1 transition(s))",
+  "UC-11 D5: longest transition hold: 6 ms of transition at session 59992 ms, 6 ms held (1 transition(s))",
+  "UC-11 legacy: longest transition hold: 14 ms of transition at session 59988 ms, 14 ms held (1 transition(s))"
+ ],
+ "wall_seconds": 3070.4,
+ "timings": {
+  "content_seconds": 0.0,
+  "run_seconds": 3068.5,
+  "browser": "chromium 149.0.7827.55"
+ }
+}

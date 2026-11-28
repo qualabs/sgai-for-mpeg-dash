@@ -1,0 +1,3 @@
+34 PASS
+exit 0; wall 3070.4 s; 6 note(s) in the log; full log: .project/phases/12-reference-player-fixes/tasks/T-08/logs/run4-uc11/behaviour.log
+exit 0
