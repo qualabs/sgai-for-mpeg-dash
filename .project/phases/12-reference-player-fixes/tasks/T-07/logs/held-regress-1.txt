@@ -1,0 +1,6 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-07/logs/held-regress-1  --class D1 --only UC-02,UC-14,UC-21,R34.6 --vector spec-source/behaviour/R1.9-1.yaml
+ 13:52:21 up 15 days, 19:47,  0 users,  load average: 10.83, 11.58, 9.60
+48 PASS, 3 NOT_VERIFIABLE
+exit 0; wall 704.8 s; 4 note(s) in the log; full log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/held-regress-1/behaviour.log
+exit 0
+ 14:04:06 up 15 days, 19:59,  0 users,  load average: 3.48, 5.02, 6.76

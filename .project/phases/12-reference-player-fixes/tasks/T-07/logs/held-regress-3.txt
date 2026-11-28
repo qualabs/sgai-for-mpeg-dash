@@ -1,0 +1,6 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-07/logs/held-regress-3  --only UC-01
+ 14:05:05 up 15 days, 20:00,  0 users,  load average: 8.85, 6.48, 7.16
+20 PASS
+exit 0; wall 183.1 s; full log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/held-regress-3/behaviour.log
+exit 0
+ 14:08:08 up 15 days, 20:03,  0 users,  load average: 3.95, 5.60, 6.72

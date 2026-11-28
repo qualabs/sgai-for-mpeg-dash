@@ -431,3 +431,34 @@ forgiven up to 1000 ms and no more (held 1000 of 1297 ms; the 297 past the
 bound plus what ran before the hold make it 413 ms late). A Player that
 holds the primary's frame up to 1 s while it starts the next presentation
 is on time by this rule, as one that shows black for up to 1 s already was.
+
+### Step D — regression sample, after the held-frame rule
+
+Ambient load 3–11 (`uptime` in each summary), no load generator. Before:
+this task's `regress-a`/`-b`/`-c` (the same reference, before the
+held-frame rule) and, for R40.6 and R36.8-1, T-03's `after-targets`.
+
+| Run | Jobs | After | Before |
+|---|---|---|---|
+| `held-regress-1` | D1 of UC-02, UC-14, UC-21, R34.6 (-1 to -4), R1.9-1 | 48 PASS, 3 NOT_VERIFIABLE (UC-21 `audio`) | all PASS, UC-21 `audio` NOT_VERIFIABLE |
+| `held-regress-2` | R40.6 (D1, D4), R16.3-1 (D4), R36.8-1 (D4) | 16 PASS | all PASS |
+| `held-regress-3` | UC-01 (D1–D5) | 20 PASS | all PASS |
+
+### Not verified
+
+- A held frame whose next presentation is put on the page and dropped
+  before its first frame: covered by unit tests only (counted as a
+  transition, by decision); no reference case does it.
+- Vectors outside the sample where a switch now has its held frame
+  forgiven (any mid-content linear or nonlinear `linear`-layout video
+  takeover): not run here; T-08's run is where they show.
+- R40.3-2 at throttle 8 and under 8 loops: not run after the rule (the
+  dispatch's condition was `load4`).
+
+### Findings for others
+
+- `bin/conformance/behaviour.py` (lines ~38 and 716–724) still describes a
+  transition hold as "nothing on screen" and cites `sgai-clock.js` "case
+  4"; the run note now reads "with nothing on screen" for a held frame too
+  (`r403-held-load4-1`: "402 ms with nothing on screen"). Its words, not
+  its numbers; not touched.
