@@ -115,3 +115,81 @@ presentation has ended and the next has not shown its first frame" vs "the
 content held by the Player"). Hiding the primary during the switch in the
 reference would pass the job by changing what the viewer sees to suit the
 instrument; not done.
+
+## Step 1, continued — 8 busy loops (load 6–11)
+
+`load8-1` (UC-08, UC-12, UC-17, UC-21 in D1–D3 with their variants, and
+R28.1-1 D1; 23 jobs, 6012 s): 84 PASS, 12 FAIL, 6 NOT_VERIFIABLE.
+
+| Job | Verdict under 8 loops |
+|---|---|
+| R28.1-1 D1 (both variants) | PASS |
+| UC-08 D1, D2, D3 | PASS |
+| UC-12 D1–D3 and its variants | PASS |
+| UC-17 D1, D3 | **FAIL** `requests` (a second resolution at 69 995) and `beacons` (`complete` never) |
+| UC-21 D3; [seek-to-1015] D1, D3; [dismiss-then-rewind] D1 | **FAIL** `presentation`, `beacons`: everything after the viewer's seek 307–1550 ms late |
+
+So, across throttle 4, throttle 8, 4 loops and 8 loops, **R28.1-1 D1
+[no-activation], UC-08 D1/D2 and UC-12 D1 never failed**; their phase-11 /
+T-05 FAILs were not reproduced (see "Not reproduced", below).
+
+## Cause 3 (harness): a seek inside the primary was a transition — fixed
+
+UC-21 D3, `load8-1`, around the viewer's seek at 45 000 (wall ms since load,
+session ms, what drove the clock):
+
+```
+S 111195 45007 action:seek  primary 635013
+S 111217 45007 seeking {from 635013, to 590000}   elements: []
+PT 112194 45007.1 transition
+PT 112201 45013.1 transition:over      ← the 1000 ms bound is spent
+PT 112501 45313.1 transition:over
+S 112519 45314 seeked       primary 590001
+holds [[111195, 45007.1, 1000, 1306]]
+```
+
+While the primary seeks, Chromium reports no frame (`readyState` < 2), so
+the adapter saw nothing shown, and the clock took it for a **transition**
+(one presentation ended, the next not yet on screen), held 1000 ms and ran
+wall time after. Under load the seek took 1306 ms (UC-21 D2), 1012 and
+2507 ms ([dismiss-then-rewind] D1), and the 306–1507 ms past the bound
+moved everything after the seek late. But no presentation ended: it is the
+primary waiting for data inside its own presentation, which the README
+calls a stall ("A stall stands it still, and a seek's jump is not an
+advance").
+
+Fix (`sgai-clock.js` case 4, `sgai.js` reports `visible` for the primary):
+the primary left in place (displayed, in the viewport), not paused, with no
+frame, when what was presented before was the primary itself, is a stall —
+the clock stands still, with no bound. After a linear ad (UC-02's return to
+RT), after the primary held by the Player, or with the primary hidden by the
+Player, it stays a transition with its bound; a record with no `visible` is
+never a stall. Unit tests: `SeekStall` (8). Scoped mutations
+(`logs/unit-mutations-stall.txt`), each red: the "presented before" condition
+dropped (2), `visible` dropped (2), `paused` dropped (1), the stall on wall
+time (3), a viewer pause overwriting what was presented (1), the held primary
+not recorded (1).
+
+## Cause 4 (UC-17 D1/D3): `@validFor` runs on real time — not the clock's, not fixed
+
+UC-17 D1, `load8-1`:
+
+```
+  39607 st=10133  nonlinear:resolved  validFor 120     (resolved ahead, from 14:00)
+ 242082 st=70052  nonlinear:request   …overlay?d=6&e=5  ← 202 s of wall later: expired
+ 242386 st=70017  nonlinear:execute   PRTA 900.037     ← the slot starts 37 ms after PT
+ 332986 st=100031 nonlinear:end  "the span ended"  slotT 29.952  → `complete` (at 30 s) never
+```
+
+The machine ran 3.4× slower than real time (60 s of session in 202 s of
+wall). The reference measures `@validFor` from receipt on the wall clock
+(`usable()`, `performance.now()`), which is what §5.2.5's "valid for … from
+receipt" means for a real Player: the document did expire, the reference
+requested again at the opportunity (PLY-9) and started the slot on the tick
+after, so the 30 s candidate ends at the span's end 48 ms short and its
+`complete` is not reached. Neither wall time leaking into the session clock
+nor a Player latency: the vector's premise (a 120 s document resolved 60 s
+ahead stays usable) holds only when the session runs at real speed. Making
+`@validFor` run on presented time would make the reference wrong to pass the
+job; not done. The T-05 FAIL of the same job (`complete` 660–2469 ms late)
+did not recur in any condition here.
