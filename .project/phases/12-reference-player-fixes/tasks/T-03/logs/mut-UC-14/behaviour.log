@@ -1,0 +1,5 @@
+PASS            UC-14 D1                     requests      2 request(s) as expected
+PASS            UC-14 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-14 D1                     presentation  3 segment(s) as expected; startup 292 before the first frame
+SHOULD_NOT_MET  UC-14 D1                     beacons       beacons[1] https://t.example.com/complete?cr=1401 (@id 2) expected at 80000; observed at never
+exit 0: PASS 3  FAIL 0  SHOULD_NOT_MET 1  NOT_VERIFIABLE 0; wall 93.5 s; content 0.0 s (0 ffmpeg runs, 3 cuts from the cache), players 92.4 s

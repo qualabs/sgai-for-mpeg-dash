@@ -6,7 +6,7 @@ overlay over the slate never firing its `complete`) was the reference's, in
 two places (the slate's start and the window's resolution), and is fixed.
 E2 is gone. On the targets: HEAD 119 PASS, 32 FAIL, 4 SHOULD_NOT_MET; after
 **155 PASS**. The 6 legacy jobs: **24 PASS**. Unit suite: 31 files, exit 0.
-(Regression set, edges and mutations: sections below, filled as they ran.)
+Regression set: 241 PASS, 1 FAIL (UC-21 D3, unstable: passes alone), 12 NOT_VERIFIABLE; edges E1, E3–E18: 67 PASS; each scoped mutation turns only its tests red (or SHOULD_NOT_MET where the field is `should`).
 
 Runs: `run.sh NAME [--reference DIR] [--class C] SELECTOR`, one at a time,
 `--concurrency 1`, summary in `logs/NAME.txt` (with `uptime` before and
@@ -142,3 +142,90 @@ Not seen failing on HEAD, and why:
   mutant; the plain revert of N-7 (the tolerance back) is expected green.
 - **R36.1-*, R36.8-*** accept both readings by design (each request window
   runs from the floor to the end; R36.8 binds the screen, not the request).
+
+## N-2: what changes, seen in the module log
+
+No test of the battery separates the two readings on a quiet machine (the
+R36.1 request windows run from the floor to the end; UC-08 accepts the
+request from 0 to 30000; R36.8 binds the screen). What N-2 changes is when
+the pause document arrives, so the evidence is the module log of UC-08 D1
+(`--save-raw`), final against the N-2 mutant (the `if (!(w.ERT > 0))
+return;` put back), both `4 PASS` (`logs/raw-UC-08-final.txt`,
+`logs/raw-UC-08-mutN2.txt`):
+
+```
+final:   {"t": 161,   "type": "nonlinear:request", … "pause-trigger … "why": "early" …}
+         {"t": 30535, "type": "nonlinear:pause", …}
+         {"t": 30536, "type": "nonlinear:pause-show", …}          (1 ms after the pause)
+mutant:  {"t": 30501, "type": "nonlinear:pause", …}
+         {"t": 30501, "type": "nonlinear:request", … "pause-trigger …}
+         {"t": 30540, "type": "nonlinear:resolved", …}
+         {"t": 30541, "type": "nonlinear:pause-show", …}          (40 ms after the pause)
+```
+
+The 40 ms here is the local fixture server; under load it was 364 ms in
+T-02, the UC-08 D1 FAIL that T-05 handed to T-07. With the preload it is
+the time from the pause to the next tick.
+
+## Scoped mutations
+
+Each mutant is `final` with one change reversed; it runs that change's tests.
+
+| Mutant | Selector | Verdict | Log |
+|---|---|---|---|
+| N-3 reversed | R13.1, R34.6 | **46 PASS, 14 FAIL**: R13.1-2 D4 and R13.1-3 D4 (requests, selection, beacons), R34.6-4 D1 and D4 main run (requests, selection, presentation, beacons). R34.6, -2, -3, R13.1-1 and R34.6-4 `from-beyond-end` stay PASS | `mut-N-3` |
+| N-7: PRTA = php, tolerance still gone (`N-7-prta`) | R4.12, R1.8 | **7 PASS, 1 FAIL**: `R4.12-1 D1 beacons … complete (@id 2) expected at 10000 \| observed: observed at never`; R1.8-1 PASS | `mut-N-7-prta` |
+| N-7 reversed (the tolerance back) | R4.12, R1.8 | 8 PASS (expected: the tolerance hides it, as on HEAD) | `mut-N-7` |
+| N-9 reversed | R1.9 | **2 PASS, 2 SHOULD_NOT_MET** (presentation: image at 73794 instead of 80000; beacons `imp` at 73782, `complete` at 83763) | `mut-N-9` |
+| N-9 reversed | UC-14 D1 | **2 PASS, 2 SHOULD_NOT_MET** (overlay ends at 73886; `complete` never) | `mut-N-9-UC14` |
+| N-10 reversed | R40.6, R1.9 | **6 PASS, 6 FAIL**: R40.6 D1/D4 and R1.9-1 D1 selection and presentation (`observed linear [ad …alt.mpd…]`, expected `alternative`) | `mut-N-10` |
+| UC-14 fix reversed | UC-14 D1 | **3 PASS, 1 SHOULD_NOT_MET** (`complete … observed at never`) | `mut-UC-14` |
+| N-2 reversed | UC-08 D1 | 4 PASS (see N-2 above: the difference is in the request time) | `raw-UC-08-mutN2` |
+
+A deviation in UC-14's and R1.9-1's alignment fields is `SHOULD_NOT_MET`
+by design (R1.9 is a SHOULD, ADR 0096), not FAIL: those mutants are red in
+the only colour those fields have.
+
+## Regression set
+
+| Run | Result | Log |
+|---|---|---|
+| 6 legacy jobs (UC-07, UC-07 [pause-requests-nothing], UC-11, UC-14, UC-17, UC-22, `--class legacy`) | **24 PASS**, exit 0 (UC-14 legacy: 2 FAIL on HEAD in `head-targets`, now PASS) | `after-legacy` |
+| UC-01, UC-02, UC-05, UC-11, UC-21, UC-22 (D1–D5), R16.3-*, R1.7-1, R4.5-1/-2 | **241 PASS, 1 FAIL, 12 NOT_VERIFIABLE** (the NV: `audio`, "the observation carries no audio state") | `after-regress` |
+| UC-21 D3 alone, final | 12 PASS, 3 NOT_VERIFIABLE | `rerun-UC-21-D3-final` |
+| UC-21 D3 alone, HEAD | 12 PASS, 3 NOT_VERIFIABLE | `rerun-UC-21-D3-head` |
+| Edge vectors E1, E3–E18 | **67 PASS** (+ E7 requests NOT_APPLICABLE by its own vector), exit 0 | `after-edges` |
+| `bin/test_*.py` | 31 files, all exit 0 | `unit-suite.txt` |
+
+Per test in `after-regress`: UC-01 20 PASS, UC-02 40, UC-05 52, UC-11 30,
+UC-21 51 PASS + 1 FAIL + 9 NV, UC-22 20 PASS + 3 NV, R16.3 16, R1.7 4, R4.5 8.
+
+The one FAIL, **unstable (for T-07)**:
+
+```
+FAIL UC-21 D3 presentation | observed a change at 10342 from none [primary] to overlay-lower-third [primary, ad scenarios/fixtures/UC-21/overlay-list.xml:#1 option #1], which the vector does not have; presentation[1] expected a change at 10000 …
+```
+
+342 ms late against a 250 ms tolerance, in a 5.1 h run (`wall 18493.5 s`;
+`uptime` 02:50 load 2.41, 3.07, 3.27 → 07:58 load 3.07, 2.53, 2.53, with
+other users' processes). Alone it passes on both final and HEAD (load
+2.4–2.8). The window is on the primary's timeline, which none of T-03's
+changes touch on that path.
+
+## Not verified
+
+- One run per verdict, except UC-21 D3 (three).
+- No HEAD baseline for the regression set and the 5 other legacy jobs:
+  dropped for time, since after T-03 they are all PASS but the unstable
+  UC-21 D3, which passes alone on HEAD too.
+- The mutants ran each change's own tests, not the whole target set.
+- An inner seek that lands in another candidate of a sequence, and one with
+  a video form: written (N-3) but no test exercises them.
+
+## Out of scope, found
+
+- The behaviour battery's regression set takes ~5 h at `--concurrency 1`
+  on this machine (UC-21 and UC-05 alone are most of it).
+- `R4.12-1` cannot fail on a Player that keeps a tolerance of its own at
+  the end of the ad (HEAD passed it): it judges the `complete`, not the
+  @clip arithmetic.

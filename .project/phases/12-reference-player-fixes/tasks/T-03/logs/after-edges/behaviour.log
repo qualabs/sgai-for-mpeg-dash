@@ -1,0 +1,70 @@
+PASS            E1-execute-once-after-success D1 requests      1 request(s) as expected
+PASS            E1-execute-once-after-success D1 selection     1 opportunit(y/ies) as expected
+PASS            E1-execute-once-after-success D1 presentation  4 segment(s) as expected; startup 372 before the first frame
+PASS            E1-execute-once-after-success D1 beacons       2 beacon(s) as expected
+PASS            E3-replace-late-clip D1      requests      1 request(s) as expected
+PASS            E3-replace-late-clip D1      selection     1 opportunit(y/ies) as expected
+PASS            E3-replace-late-clip D1      presentation  2 segment(s) as expected; startup 251 before the first frame
+PASS            E3-replace-late-clip D1      beacons       2 beacon(s) as expected
+PASS            E4-replace-late-noclip D1    requests      1 request(s) as expected
+PASS            E4-replace-late-noclip D1    selection     1 opportunit(y/ies) as expected
+PASS            E4-replace-late-noclip D1    presentation  2 segment(s) as expected; startup 251 before the first frame
+PASS            E4-replace-late-noclip D1    beacons       3 beacon(s) as expected
+PASS            E5-replace-start-with-offset D1 requests      1 request(s) as expected
+PASS            E5-replace-start-with-offset D1 selection     1 opportunit(y/ies) as expected
+PASS            E5-replace-start-with-offset D1 presentation  2 segment(s) as expected; startup 263 before the first frame
+PASS            E5-replace-start-with-offset D1 beacons       2 beacon(s) as expected
+PASS            E6-replace-return-offset D1  requests      1 request(s) as expected
+PASS            E6-replace-return-offset D1  selection     1 opportunit(y/ies) as expected
+PASS            E6-replace-return-offset D1  presentation  3 segment(s) as expected; startup 192 before the first frame
+PASS            E6-replace-return-offset D1  beacons       2 beacon(s) as expected
+NOT_APPLICABLE  E7-replace-apda-zero D1      requests      requests not compared: A.14.5 resolves the event before it checks APDA; the base does not bind whether a zero APDA is found before the request
+PASS            E7-replace-apda-zero D1      selection     no opportunity, as expected
+PASS            E7-replace-apda-zero D1      presentation  1 segment(s) as expected; startup 193 before the first frame
+PASS            E7-replace-apda-zero D1      beacons       no beacon, as expected
+PASS            E8-list-linked-period-fails D1 requests      4 request(s) as expected
+PASS            E8-list-linked-period-fails D1 selection     1 opportunit(y/ies) as expected
+PASS            E8-list-linked-period-fails D1 presentation  4 segment(s) as expected; startup 132 before the first frame
+PASS            E8-list-linked-period-fails D1 beacons       2 beacon(s) as expected
+PASS            E9-insert-late-join D1       requests      1 request(s) as expected
+PASS            E9-insert-late-join D1       selection     1 opportunit(y/ies) as expected
+PASS            E9-insert-late-join D1       presentation  2 segment(s) as expected; startup 282 before the first frame
+PASS            E9-insert-late-join D1       beacons       2 beacon(s) as expected
+PASS            E10-join-after-eap D1        requests      no document request, as expected
+PASS            E10-join-after-eap D1        selection     no opportunity, as expected
+PASS            E10-join-after-eap D1        presentation  1 segment(s) as expected; startup 158 before the first frame
+PASS            E10-join-after-eap D1        beacons       no beacon, as expected
+PASS            E11-pause-during-linear-ad D1 requests      1 request(s) as expected
+PASS            E11-pause-during-linear-ad D1 selection     1 opportunit(y/ies) as expected
+PASS            E11-pause-during-linear-ad D1 presentation  3 segment(s) as expected; startup 175 before the first frame
+PASS            E11-pause-during-linear-ad D1 beacons       2 beacon(s) as expected
+PASS            E12-replace-end-callback-on-time D1 requests      1 request(s) as expected
+PASS            E12-replace-end-callback-on-time D1 selection     1 opportunit(y/ies) as expected
+PASS            E12-replace-end-callback-on-time D1 presentation  3 segment(s) as expected; startup 180 before the first frame
+PASS            E12-replace-end-callback-on-time D1 beacons       2 beacon(s) as expected
+PASS            E13-replace-late-join-no-end-callback D1 requests      1 request(s) as expected
+PASS            E13-replace-late-join-no-end-callback D1 selection     1 opportunit(y/ies) as expected
+PASS            E13-replace-late-join-no-end-callback D1 presentation  2 segment(s) as expected; startup 258 before the first frame
+PASS            E13-replace-late-join-no-end-callback D1 beacons       1 beacon(s) as expected
+PASS            E14-replace-end-callback-on-time-2x D1 requests      1 request(s) as expected
+PASS            E14-replace-end-callback-on-time-2x D1 selection     1 opportunit(y/ies) as expected
+PASS            E14-replace-end-callback-on-time-2x D1 presentation  3 segment(s) as expected; startup 171 before the first frame
+PASS            E14-replace-end-callback-on-time-2x D1 beacons       2 beacon(s) as expected
+PASS            E15-replace-live-alternative D1 requests      1 request(s) as expected
+PASS            E15-replace-live-alternative D1 selection     1 opportunit(y/ies) as expected
+PASS            E15-replace-live-alternative D1 presentation  3 segment(s) as expected; startup 228 before the first frame
+PASS            E15-replace-live-alternative D1 beacons       no beacon, as expected
+PASS            E16-replace-live-start-with-offset D1 requests      1 request(s) as expected
+PASS            E16-replace-live-start-with-offset D1 selection     1 opportunit(y/ies) as expected
+PASS            E16-replace-live-start-with-offset D1 presentation  2 segment(s) as expected; startup 235 before the first frame
+PASS            E16-replace-live-start-with-offset D1 beacons       no beacon, as expected
+PASS            E17-replace-live-no-max-duration D1 requests      1 request(s) as expected
+PASS            E17-replace-live-no-max-duration D1 selection     1 opportunit(y/ies) as expected
+PASS            E17-replace-live-no-max-duration D1 presentation  2 segment(s) as expected; startup 198 before the first frame
+PASS            E17-replace-live-no-max-duration D1 beacons       no beacon, as expected
+PASS            E18-insert-live-alternative D1 requests      1 request(s) as expected
+PASS            E18-insert-live-alternative D1 selection     1 opportunit(y/ies) as expected
+PASS            E18-insert-live-alternative D1 presentation  3 segment(s) as expected; startup 154 before the first frame
+PASS            E18-insert-live-alternative D1 beacons       no beacon, as expected
+note: E1-execute-once-after-success D1: longest transition hold: 45 ms with nothing on screen at session 11011 ms, 45 ms held (1 transition(s))
+exit 0: PASS 67  FAIL 0  NOT_VERIFIABLE 0; wall 156.9 s; content 0.0 s (0 ffmpeg runs, 3 cuts from the cache), players 155.8 s

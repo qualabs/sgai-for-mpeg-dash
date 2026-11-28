@@ -1,0 +1,6 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-03/logs/rerun-UC-21-D3-head --reference /run/user/1000/cto/t03-202611280129-20094/head --only UC-21 --class D3
+ 08:22:19 up 15 days, 14:17,  0 users,  load average: 2.74, 2.48, 2.47
+12 PASS, 3 NOT_VERIFIABLE
+exit 0; wall 274.9 s; 3 note(s) in the log; full log: .project/phases/12-reference-player-fixes/tasks/T-03/logs/rerun-UC-21-D3-head/behaviour.log
+exit 0
+ 08:26:54 up 15 days, 14:22,  0 users,  load average: 2.84, 2.62, 2.52

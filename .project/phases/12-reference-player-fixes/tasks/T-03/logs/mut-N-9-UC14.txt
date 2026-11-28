@@ -1,0 +1,8 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-03/logs/mut-N-9-UC14 --reference /run/user/1000/cto/t03-202611280129-20094/mut/N-9 --only UC-14 --class D1
+ 08:12:03 up 15 days, 14:07,  0 users,  load average: 2.63, 2.66, 2.57
+2 PASS, 2 SHOULD_NOT_MET
+SHOULD_NOT_MET UC-14 D1 presentation | expected: observed a change at 73886 from overlay-lower-third [alternative examples/annex-n/N.4-1.mpd, ad examples/annex-n/N.3-2.xml:#1 option #1] to linear [alternative examples/annex-n/N.4-1.mpd], which th... | observed: none observed within 2000 (on screen: linear [alternative examples/annex-n/N.4-1.mpd] from 73886) [startup 271; observed: 0..60021 none [primary] from 2640007; 60021..73886 overlay-lower-third [alt... | log: .project/phases/12-reference-player-fixes/tasks/T-03/logs/mut-N-9-UC14/behaviour.log:3
+SHOULD_NOT_MET UC-14 D1 beacons | expected: beacons[1] https://t.example.com/complete?cr=1401 (@id 2) expected at 80000 | observed: observed at never | log: .project/phases/12-reference-player-fixes/tasks/T-03/logs/mut-N-9-UC14/behaviour.log:4
+exit 0; wall 92.8 s; full log: .project/phases/12-reference-player-fixes/tasks/T-03/logs/mut-N-9-UC14/behaviour.log
+exit 0
+ 08:13:36 up 15 days, 14:09,  0 users,  load average: 2.44, 2.59, 2.55

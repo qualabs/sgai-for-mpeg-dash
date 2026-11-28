@@ -1,0 +1,5 @@
+PASS            UC-08 D1                     requests      4 request(s) as expected
+PASS            UC-08 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D1                     presentation  6 segment(s) as expected; startup 304 before the first frame
+PASS            UC-08 D1                     beacons       5 beacon(s) as expected
+exit 0: PASS 4  FAIL 0  NOT_VERIFIABLE 0; wall 103.6 s; content 0.0 s (0 ffmpeg runs, 4 cuts from the cache), players 102.5 s

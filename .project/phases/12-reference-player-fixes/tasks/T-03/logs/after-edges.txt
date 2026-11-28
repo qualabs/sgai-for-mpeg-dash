@@ -1,0 +1,6 @@
+$ python3 reference-player/test/edges/run-edges.py --concurrency 1 --reference /run/user/1000/cto/t03-202611280129-20094/final --log-dir .project/phases/12-reference-player-fixes/tasks/T-03/logs/after-edges
+ 07:58:44 up 15 days, 13:54,  0 users,  load average: 3.07, 2.53, 2.53
+67 PASS
+exit 0; wall 156.9 s; 1 note(s) in the log; full log: .project/phases/12-reference-player-fixes/tasks/T-03/logs/after-edges/behaviour.log
+exit 0
+ 08:01:21 up 15 days, 13:56,  0 users,  load average: 2.63, 2.48, 2.51

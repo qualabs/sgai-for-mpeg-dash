@@ -1,0 +1,8 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-03/logs/mut-N-9 --reference /run/user/1000/cto/t03-202611280129-20094/mut/N-9 --only R1.9
+ 08:08:50 up 15 days, 14:04,  0 users,  load average: 2.47, 2.47, 2.48
+2 PASS, 2 SHOULD_NOT_MET
+SHOULD_NOT_MET R1.9-1 D1 presentation | expected: observed a change at 73794 from linear [alternative behaviour/fixtures/R1.9/alt.mpd] to overlay-lower-third [alternative behaviour/fixtures/R1.9/alt.mpd, ad behaviour/fixtures/R1.9/overlay.xml:#1 o... | observed: observed a change at 83774 from overlay-lower-third [alternative behaviour/fixtures/R1.9/alt.mpd, ad behaviour/fixtures/R1.9/overlay.xml:#1 option #1] to linear [alternative behaviour/fixtures/R1.9... | log: .project/phases/12-reference-player-fixes/tasks/T-03/logs/mut-N-9/behaviour.log:3
+SHOULD_NOT_MET R1.9-1 D1 beacons | expected: beacons[0] https://t.example.com/r1-9/imp (@id 1) expected at 80000 | observed: observed at 73782; beacons[1] https://t.example.com/r1-9/complete (@id 2) expected at 90000; observed at 83763; unexpected beacon https://t.example.com/r1-9/imp at 73782; unexpected beacon https://... | log: .project/phases/12-reference-player-fixes/tasks/T-03/logs/mut-N-9/behaviour.log:4
+exit 0; wall 98.4 s; full log: .project/phases/12-reference-player-fixes/tasks/T-03/logs/mut-N-9/behaviour.log
+exit 0
+ 08:10:29 up 15 days, 14:05,  0 users,  load average: 3.04, 2.79, 2.60
