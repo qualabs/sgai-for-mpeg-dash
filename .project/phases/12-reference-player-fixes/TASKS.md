@@ -9,9 +9,9 @@
 | T-05 | Los vectores mal escritos dicen lo que dicta el texto                                     | done | agent | —    | `tasks/T-05/README.md` |
 | T-06 | El formato dice capacidades por clase, la alternativa, los campos SHOULD y la media defectuosa | done | agent | —    | `tasks/T-06/README.md` |
 | T-07 | Los 3 jobs inestables dan el mismo veredicto cargados que solos                           | done | agent | —    | `tasks/T-07/README.md` |
-| T-08 | Los casos que tocó la fase y los controles lineales corrieron, con el antes y el después  | in-progress | agent | —    | —        |
+| T-08 | Los casos que tocó la fase y los controles lineales corrieron, con el antes y el después  | done | agent | —    | `tasks/T-08/battery.md`, `tasks/T-08/followup/README.md` |
 | T-09 | El proyecto lee la guía IAB de la v2.0 final, fijada a un commit                          | done | agent | —    | `tasks/T-09/README.md` |
-| T-10 | Cierre: REPORT.md (Mode D), LOG y validador                                               | pending | agent | —    | —        |
+| T-10 | Cierre: REPORT.md (Mode D), LOG y validador                                               | in-progress | agent | —    | —        |
 
 Lo común a todas: las decisiones están en `PHASE.md`, en `DESIGN.md` (N-1 a
 N-12, Y-1 a Y-5, D-1 a D-7) y en sus ADR. El texto exacto de cada criterio
@@ -287,6 +287,12 @@ repo: se citan oraciones.
   con el mismo veredicto que en la fase 11.
 - **nivel de verificación:** alto. Es la medición que dice si la batería ya
   sirve de juicio.
+- **post-ejecución:** 2026-11-28, la medición dio 2 FAIL en el control R4.8:
+  su vector escribía como `ad` una alternativa no List MPD, y un barrido
+  encontró otros cuatro igual (R20.1-7, R20.3-2, R30.2, R40.3-1). Los cinco
+  corregidos (52 PASS), y la causa cerrada en el instrumento: S-REF marca un
+  `ad` cuyo candidato vive en un MPD alternativo que no es List MPD (visto
+  encontrar los cinco antes de corregirlos).
 
 ## T-09 — La guía IAB v2.0 final
 

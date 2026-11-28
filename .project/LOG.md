@@ -2523,3 +2523,7 @@ Precarga de la pausa desde el inicio de la ventana (N-2), re-despacho en un seek
 ## 2026-11-28 — 12 T-07: inestables
 
 Tres reglas del instrumento: un seek del principal es un stall (el reloj quieto, sin tope); el `delay` del APS corre en el reloj de sesión; el último cuadro del principal retenido mientras arranca otra presentación es una transición, con el tope de 1000 ms de un cambio en negro (decisión del coordinador bajo ADR 0103: lo que el Player retiene es implementación). UC-21 D3 y R40.3-2 D1 pasan 3 de 3 bajo la carga que los hacía fallar, y un atraso inyectado de 1 s sigue en rojo. UC-17 bajo carga extrema vence `@validFor` de verdad; R28.1-1, UC-08 y UC-12 no se reprodujeron. Suite de `bin/` 30 de 30, checks en 0.
+
+## 2026-11-28 — 12 T-08: la medición
+
+166 jobs sobre el código final, concurrencia 2, 3 h 28 min: 676 PASS, 2 FAIL, 13 NOT_VERIFIABLE (audio). De los 142 jobs que ya existían en la fase 11: 505 PASS / 49 FAIL / 32 NV → 581 / 2 / 13. Ningún FAIL de la referencia ni inestable. Los 2 FAIL eran el vector de R4.8 con la alternativa escrita como `ad`; un barrido encontró cuatro más. Corregidos los cinco (52 PASS) y una regla nueva en S-REF que lo detecta, vista encontrar los cinco antes del arreglo. Con eso: cero FAIL en lo medido.
