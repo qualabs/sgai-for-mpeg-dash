@@ -1,0 +1,6 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-07/logs/head-long-t8-1b --save-raw /run/user/1000/cto/t07-202611280829-17794/long-t8-1b.json --cpu-throttle 8 --class D1,D2 --only UC-08
+ 08:42:45 up 15 days, 14:38,  0 users,  load average: 1.82, 2.06, 2.15
+8 PASS
+exit 0; wall 207.9 s; full log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/head-long-t8-1b/behaviour.log
+exit 0
+ 08:46:13 up 15 days, 14:41,  0 users,  load average: 1.78, 1.95, 2.09

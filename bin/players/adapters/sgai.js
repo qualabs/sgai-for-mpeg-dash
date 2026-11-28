@@ -283,6 +283,18 @@
       return tick(null);
     },
 
+    // How far the session has got since the wall time `wall` (ms since the
+    // epoch, as Date.now()): the session clock's advance since then, plus
+    // the wall time of start-up when `wall` is before the first frame (there
+    // is no session clock yet), and wall time when no frame has come. What
+    // the runner waits on for an `aps` entry's `delay`, which is a time on the
+    // session clock (spec-source/scenarios/README.md, "Times").
+    elapsedSince(wall) {
+      if (t0 === null || !container) return Date.now() - wall;
+      SGAI_ADAPTER.sessionNow();   // ticks the clock up to now
+      return window.SGAI_CLOCK.elapsedSince(clock, wall - t0, now());
+    },
+
     // A viewer action; `activate` is a click, made by the runner
     // (clickAtFrame). A `pause`
     // runs the session clock on wall time until the `resume`.

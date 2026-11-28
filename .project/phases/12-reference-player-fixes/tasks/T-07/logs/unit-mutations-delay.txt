@@ -1,0 +1,18 @@
+== wall-delay: 'return clock.now() - clock.at(t);' -> 'return nowWall - t;'
+FAIL: test_a_stall_holds_the_wait (__main__.SessionDelay.test_a_stall_holds_the_wait)
+FAIL: test_between_ticks_interpolates (__main__.SessionDelay.test_between_ticks_interpolates)
+FAIL: test_half_speed_counts_the_media_not_the_wall (__main__.SessionDelay.test_half_speed_counts_the_media_not_the_wall)
+Ran 8 tests in 0.414s
+FAILED (failures=3)
+== no-startup: 'return (clock.origin - t) + clock.now();' -> 'return clock.now();'
+FAIL: test_start_up_before_the_first_frame_counts_as_wall (__main__.SessionDelay.test_start_up_before_the_first_frame_counts_as_wall)
+Ran 8 tests in 0.416s
+FAILED (failures=1)
+== no-interpolation: 'return b > a ? sa + (sb - sa) * ((wall - a) / (b - a)) : sa;' -> 'return sa;'
+FAIL: test_at_agrees_with_the_comparisons_mapping (__main__.SessionDelay.test_at_agrees_with_the_comparisons_mapping)
+FAIL: test_between_ticks_interpolates (__main__.SessionDelay.test_between_ticks_interpolates)
+Ran 8 tests in 0.451s
+FAILED (failures=2)
+== at-last-zero: 'if (wall >= last[0]) return this.session;' -> 'if (wall >= last[0]) return last[1] + (wall - last[0]);'
+Ran 8 tests in 0.431s
+OK

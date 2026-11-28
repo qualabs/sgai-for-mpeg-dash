@@ -1,0 +1,13 @@
+PASS            UC-12 D1                     requests      3 request(s) as expected
+PASS            UC-12 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-12 D1                     presentation  3 segment(s) as expected; startup 995 before the first frame
+PASS            UC-12 D1                     beacons       2 beacon(s) as expected
+PASS            UC-12 D1 [path-2-both-empty] requests      2 request(s) as expected
+PASS            UC-12 D1 [path-2-both-empty] selection     2 opportunit(y/ies) as expected
+PASS            UC-12 D1 [path-2-both-empty] presentation  1 segment(s) as expected; startup 828 before the first frame
+PASS            UC-12 D1 [path-2-both-empty] beacons       no beacon, as expected
+PASS            UC-17 D1                     requests      1 request(s) as expected
+PASS            UC-17 D1                     selection     1 opportunit(y/ies) as expected
+PASS            UC-17 D1                     presentation  3 segment(s) as expected; startup 972 before the first frame
+PASS            UC-17 D1                     beacons       3 beacon(s) as expected
+exit 0: PASS 12  FAIL 0  NOT_VERIFIABLE 0; wall 305.8 s; content 5.2 s (2 ffmpeg runs, 4 cuts from the cache), players 299.6 s

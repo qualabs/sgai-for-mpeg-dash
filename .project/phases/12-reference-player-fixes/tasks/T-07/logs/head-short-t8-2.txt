@@ -1,0 +1,8 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-07/logs/head-short-t8-2 --save-raw /run/user/1000/cto/t07-202611280829-17794/short-t8-2.json --cpu-throttle 8 --class D1 --vector /run/user/1000/cto/t07-202611280829-17794/R40.3-2-alt.yaml --vector spec-source/behaviour/R28.1-1.yaml
+ 08:35:11 up 15 days, 14:30,  0 users,  load average: 1.96, 1.95, 2.20
+14 PASS, 2 FAIL
+FAIL R40.3-2-alt D1 presentation | expected: observed a change at 8442 from none [primary (paused)] to linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd], which the vector does not have | observed: observed a change at 12391 from linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd] to none [primary], which the vector does not have; presentation[2] expected a change at 12000 to none [... | log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/head-short-t8-2/behaviour.log:3
+FAIL R40.3-2-alt D1 beacons | expected: beacons[0] https://t.example.com/r40-3-2/imp (@id 1) expected at 8000 | observed: observed at 8483; unexpected beacon https://t.example.com/r40-3-2/imp at 8483 | log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/head-short-t8-2/behaviour.log:4
+exit 1; wall 44.3 s; full log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/head-short-t8-2/behaviour.log
+exit 1
+ 08:35:56 up 15 days, 14:31,  0 users,  load average: 1.70, 1.90, 2.17

@@ -135,11 +135,46 @@
 
     now() { return this.session; }
 
+    // The session time (ms) at an earlier wall time `wall` (same unit as
+    // tick's): piecewise linear between the ticks' points, as the comparison
+    // maps a time (behaviour_compare.session_map); 0 at or before the start,
+    // and the session now from the last tick on. Null before start().
+    at(wall) {
+      if (this.origin === null) return null;
+      const pts = this.points;
+      if (wall <= pts[0][0]) return 0;
+      const last = pts[pts.length - 1];
+      if (wall >= last[0]) return this.session;
+      let lo = 0;
+      let hi = pts.length - 1;
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (pts[mid][0] <= wall) lo = mid; else hi = mid;
+      }
+      const [a, sa] = pts[lo];
+      const [b, sb] = pts[hi];
+      return b > a ? sa + (sb - sa) * ((wall - a) / (b - a)) : sa;
+    }
+
     _remember(state) {
       for (const v of (state && state.videos) || []) this.times.set(v.id, { time: v.time, seeks: v.seeks || 0 });
     }
   }
 
-  const api = { SessionClock, driverOf, HOLD_MS };
+  // How far the session has got since the wall time `t` (the unit of tick's
+  // wall, ms since load() in the adapter), with the clock ticked up to now:
+  // the session clock's advance since `t`; plus the wall time from `t` to the
+  // first frame when `t` is before it (there is no session clock before
+  // start-up ends, and start-up is not presentation, but a wait that began
+  // there has to end); wall time while there is no frame yet (`clock`
+  // not started). `nowWall` is the wall time now. What an `aps` entry's
+  // `delay` is measured on (bin/players/behaviour.mjs, sessionDelay).
+  function elapsedSince(clock, t, nowWall) {
+    if (!clock || clock.origin === null) return nowWall - t;
+    if (t <= clock.origin) return (clock.origin - t) + clock.now();
+    return clock.now() - clock.at(t);
+  }
+
+  const api = { SessionClock, driverOf, elapsedSince, HOLD_MS };
   global.SGAI_CLOCK = api;
 })(typeof window !== 'undefined' ? window : globalThis);

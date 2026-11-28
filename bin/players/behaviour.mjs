@@ -54,7 +54,7 @@
 // (ADR 0079), and each is recorded with its wall time (ms since the epoch,
 // the clock of `t0` and `origin`):
 //   1. an `aps` entry for its URL (and request number): its status, document,
-//      delay, or no answer at all — kind 'aps', or 'aps-media' when the URL is
+//      delay (on the session clock, sessionDelay), or no answer at all — kind 'aps', or 'aps-media' when the URL is
 //      a media segment or a creative and not a document (`media`);
 //   2. a route covering its URL: the route's n-th answer for the n-th request
 //      it takes (the last one from then on) — kind 'document', 200 with that
@@ -84,6 +84,28 @@ const TIME_HOSTS = ['time.akamai.com'];
 const POLL_MS = 10;
 const FRAME_LEAD_MS = 100;
 
+// An `aps` entry's `delay` is a time on the session clock
+// (spec-source/scenarios/README.md, "Times"; schema.json: "how long after the
+// request the answer starts"), not on this machine's: the answer starts once
+// the session has advanced `ms` past the request (wall time before the first
+// frame, adapter.elapsedSince). On a page that plays slower than real time a
+// wall-clock sleep answers early on the session clock. Bounded by the job's
+// wall limit; a page that cannot be asked (gone, not loaded) falls back to
+// wall time.
+async function sessionDelay(page, wall, ms, limitMs) {
+  const until = wall + limitMs;
+  for (;;) {
+    let e;
+    try {
+      e = await page.evaluate((w) => (window.SGAI_ADAPTER && window.SGAI_ADAPTER.elapsedSince
+        ? window.SGAI_ADAPTER.elapsedSince(w) : Date.now() - w), wall);
+    } catch (err) {
+      e = Date.now() - wall;
+    }
+    if (e >= ms || Date.now() >= until) return;
+    await sleep(Math.min(POLL_MS, Math.max(1, ms - e)));
+  }
+}
 
 async function runJob(browser, job) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
@@ -123,7 +145,7 @@ async function runJob(browser, job) {
             status: rule.noResponse ? null : rule.status });
           requests.push(rec);
           if (rule.noResponse) return; // left open until the context closes
-          if (rule.delayMs) await sleep(rule.delayMs);
+          if (rule.delayMs) await sessionDelay(page, wall, rule.delayMs, job.wallLimitMs);
           return await route.fulfill({ status: rule.status, headers: CORS,
             contentType: rule.contentType || 'text/plain', body: rule.body || '' });
         }

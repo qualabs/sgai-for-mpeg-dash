@@ -1,0 +1,8 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-07/logs/head-short-t1  --class D1 --vector spec-source/behaviour/R40.3-2.yaml --vector spec-source/behaviour/R28.1-1.yaml
+ 08:30:43 up 15 days, 14:26,  0 users,  load average: 2.49, 2.28, 2.39
+14 PASS, 2 FAIL
+FAIL R40.3-2 D1 selection | expected: selection[0] event 2 (urn:mpeg:dash:event:alternativeMPD:insert:2025) of behaviour/fixtures/R40.3/r40-3-2-main.mpd (presented): expected linear behaviour/fixtures/R40.3/r40-3-2-alt.mpd:alt option null | observed: observed linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd] | log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/head-short-t1/behaviour.log:2
+FAIL R40.3-2 D1 presentation | expected: presentation[1] 8000..12000 expected linear [ad behaviour/fixtures/R40.3/r40-3-2-alt.mpd:alt option null] | observed: observed linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd] from 8094 to 12070 [startup 219; observed: 0..8094 none [primary] from 10; 8094..12070 linear [alternative behaviour/fixtures/... | log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/head-short-t1/behaviour.log:3
+exit 1; wall 41.0 s; full log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/head-short-t1/behaviour.log
+exit 1
+ 08:31:24 up 15 days, 14:26,  0 users,  load average: 2.28, 2.24, 2.37

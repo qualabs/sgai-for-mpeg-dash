@@ -1,0 +1,17 @@
+PASS            R40.3-2 D1                   requests      2 request(s) as expected
+FAIL            R40.3-2 D1                   selection     selection[0] event 2 (urn:mpeg:dash:event:alternativeMPD:insert:2025) of behaviour/fixtures/R40.3/r40-3-2-main.mpd (presented): expected linear behaviour/fixtures/R40.3/r40-3-2-alt.mpd:alt option null; observed linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd]
+FAIL            R40.3-2 D1                   presentation  presentation[1] 8000..12000 expected linear [ad behaviour/fixtures/R40.3/r40-3-2-alt.mpd:alt option null]; observed linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd] from 8094 to 12070 [startup 219; observed: 0..8094 none [primary] from 10; 8094..12070 linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd]; 12070..14000 none [primary] from 8066]
+PASS            R40.3-2 D1                   beacons       1 beacon(s) as expected
+PASS            R28.1-1 D1                   requests      1 request(s) as expected
+PASS            R28.1-1 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R28.1-1 D1                   presentation  3 segment(s) as expected; startup 170 before the first frame
+PASS            R28.1-1 D1                   beacons       1 beacon(s) as expected
+PASS            R28.1-1 D1                   clicks        2 click-tracking fire(s) as expected
+PASS            R28.1-1 D1                   destinations  1 destination(s) as expected
+PASS            R28.1-1 D1 [no-activation]   requests      1 request(s) as expected
+PASS            R28.1-1 D1 [no-activation]   selection     1 opportunit(y/ies) as expected
+PASS            R28.1-1 D1 [no-activation]   presentation  3 segment(s) as expected; startup 225 before the first frame
+PASS            R28.1-1 D1 [no-activation]   beacons       1 beacon(s) as expected
+PASS            R28.1-1 D1 [no-activation]   clicks        no click-tracking, as expected
+PASS            R28.1-1 D1 [no-activation]   destinations  no destination made available, as expected
+exit 1: PASS 14  FAIL 2  NOT_VERIFIABLE 0; wall 41.0 s; content 0.0 s (0 ffmpeg runs, 3 cuts from the cache), players 40.4 s

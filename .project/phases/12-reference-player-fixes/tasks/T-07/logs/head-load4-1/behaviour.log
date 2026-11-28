@@ -1,0 +1,33 @@
+PASS            UC-12 D1                     requests      3 request(s) as expected
+PASS            UC-12 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-12 D1                     presentation  3 segment(s) as expected; startup 3080 before the first frame
+PASS            UC-12 D1                     beacons       2 beacon(s) as expected
+PASS            UC-12 D1 [path-2-both-empty] requests      2 request(s) as expected
+PASS            UC-12 D1 [path-2-both-empty] selection     2 opportunit(y/ies) as expected
+PASS            UC-12 D1 [path-2-both-empty] presentation  1 segment(s) as expected; startup 1583 before the first frame
+PASS            UC-12 D1 [path-2-both-empty] beacons       no beacon, as expected
+PASS            UC-17 D1                     requests      1 request(s) as expected
+PASS            UC-17 D1                     selection     1 opportunit(y/ies) as expected
+PASS            UC-17 D1                     presentation  3 segment(s) as expected; startup 1404 before the first frame
+PASS            UC-17 D1                     beacons       3 beacon(s) as expected
+PASS            UC-08 D1                     requests      4 request(s) as expected
+PASS            UC-08 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D1                     presentation  6 segment(s) as expected; startup 1370 before the first frame
+PASS            UC-08 D1                     beacons       5 beacon(s) as expected
+FAIL            R40.3-2-alt D1               requests      requests[1] https://aps.example.com/b/r40-3-2/break expected at 8000, query {}, answered_by behaviour/fixtures/R40.3/r40-3-2-alt.mpd; observed https://aps.example.com/b/r40-3-2/break at 6972, query {}, answered_by behaviour/fixtures/R40.3/r40-3-2-alt.mpd; unexpected request https://aps.example.com/b/r40-3-2/break at 6972 (answered_by behaviour/fixtures/R40.3/r40-3-2-alt.mpd)
+PASS            R40.3-2-alt D1               selection     1 opportunit(y/ies) as expected
+FAIL            R40.3-2-alt D1               presentation  observed a change at 6972 from none [primary] to none [primary (paused)], which the vector does not have; observed a change at 7358 from none [primary (paused)] to linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd], which the vector does not have; observed a change at 11347 from linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd] to none [primary], which the vector does not have; presentation[1] expected a change at 8000 to linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd]; none observed within 250 (on screen: linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd] from 7358); presentation[2] expected a change at 12000 to none [primary from 8000]; none observed within 250 (on screen: none [primary] from 11347); presentation[2] primary from expected 8000, observed 7700 [startup 827; observed: 0..6972 none [primary] from 11; 6972..7358 none [primary (paused)] from 6983; 7358..11347 linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd]; 11347..14000 none [primary] from 7044]
+FAIL            R40.3-2-alt D1               beacons       beacons[0] https://t.example.com/r40-3-2/imp (@id 1) expected at 8000; observed at 7359; unexpected beacon https://t.example.com/r40-3-2/imp at 7359
+PASS            R28.1-1 D1                   requests      1 request(s) as expected
+PASS            R28.1-1 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R28.1-1 D1                   presentation  3 segment(s) as expected; startup 693 before the first frame
+PASS            R28.1-1 D1                   beacons       1 beacon(s) as expected
+PASS            R28.1-1 D1                   clicks        2 click-tracking fire(s) as expected
+PASS            R28.1-1 D1                   destinations  1 destination(s) as expected
+PASS            R28.1-1 D1 [no-activation]   requests      1 request(s) as expected
+PASS            R28.1-1 D1 [no-activation]   selection     1 opportunit(y/ies) as expected
+PASS            R28.1-1 D1 [no-activation]   presentation  3 segment(s) as expected; startup 674 before the first frame
+PASS            R28.1-1 D1 [no-activation]   beacons       1 beacon(s) as expected
+PASS            R28.1-1 D1 [no-activation]   clicks        no click-tracking, as expected
+PASS            R28.1-1 D1 [no-activation]   destinations  no destination made available, as expected
+exit 1: PASS 29  FAIL 3  NOT_VERIFIABLE 0; wall 622.2 s; content 0.2 s (0 ffmpeg runs, 9 cuts from the cache), players 617.3 s

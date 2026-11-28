@@ -259,6 +259,85 @@ class TransitionHold(unittest.TestCase):
         self.assertEqual((out, holds), ([0, 1000, 1500, 2000], []))
 
 
+# --------------------------------------------------------------------------- an `aps` delay, on the session clock
+
+def run_elapsed(ticks: list | None, queries: list) -> list:
+    """A SessionClock fed `ticks` ([wall ms, state], the first starts it; None:
+    never started), then elapsedSince(clock, t, now) for each [t, now] of
+    `queries` (`now` is the wall time of the last tick when the clock runs),
+    and clock.at(t) for each `t`."""
+    script = (f"require('vm').runInThisContext(require('fs').readFileSync({json.dumps(str(CLOCK_JS))}, 'utf8'));"
+              "const C = globalThis.SGAI_CLOCK;"
+              "const inp = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
+              "const c = new C.SessionClock('presentation');"
+              "if (inp.ticks) { c.start(inp.ticks[0][0], inp.ticks[0][1]);"
+              "  for (const [w, s] of inp.ticks.slice(1)) c.tick(w, s); }"
+              "process.stdout.write(JSON.stringify(inp.queries.map(([t, now]) =>"
+              "  [C.elapsedSince(c, t, now), c.at(t)])));")
+    p = subprocess.run(["node", "-e", script], input=json.dumps({"ticks": ticks, "queries": queries}),
+                       capture_output=True, text=True, timeout=30)
+    if p.returncode != 0:
+        raise AssertionError(p.stderr)
+    return [[None if x is None else round(x, 6) for x in r] for r in json.loads(p.stdout)]
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class SessionDelay(unittest.TestCase):
+    """An `aps` entry's `delay` is how long after the request the answer
+    starts, on the session clock (spec-source/scenarios/README.md, "Times"):
+    the runner answers once elapsedSince(request) reaches it. On a page that
+    plays at half speed, 1000 ms of session take 2000 ms of wall."""
+    # first frame at wall 500; the primary at half speed from there
+    HALF = [[500 + i * 100, {"videos": [vid("primary", i * 0.05)], "surfaces": 1}] for i in range(41)]  # to 4500
+
+    def test_half_speed_counts_the_media_not_the_wall(self):
+        # requested at wall 1500 (session 500): at wall 4500 (session 2000) 1500 ms have elapsed, not 3000
+        self.assertEqual(run_elapsed(self.HALF, [[1500, 4500]]), [[1500, 500]])
+
+    def test_between_ticks_interpolates(self):
+        # wall 1550 is half-way between the ticks at 1500 (500) and 1600 (550)
+        self.assertEqual(run_elapsed(self.HALF, [[1550, 4500]]), [[1475, 525]])
+
+    def test_a_request_at_the_last_tick_has_waited_nothing(self):
+        self.assertEqual(run_elapsed(self.HALF, [[4500, 4500]]), [[0, 2000]])
+
+    def test_start_up_before_the_first_frame_counts_as_wall(self):
+        # requested at wall 200, before the first frame at 500: 300 ms of start-up plus the 2000 ms of session
+        self.assertEqual(run_elapsed(self.HALF, [[200, 4500], [500, 4500]]), [[2300, 0], [2000, 0]])
+
+    def test_no_frame_yet_is_wall(self):
+        self.assertEqual(run_elapsed(None, [[200, 1700]]), [[1500, None]])
+
+    def test_a_stall_holds_the_wait(self):
+        # the primary stalls from wall 1000 to 3000: a request at 1000 has waited nothing at 3000
+        ticks = [[0, {"videos": [vid("primary", 0)], "surfaces": 1}],
+                 [1000, {"videos": [vid("primary", 1.0)], "surfaces": 1}],
+                 [3000, {"videos": [vid("primary", 1.0)], "surfaces": 1}]]
+        self.assertEqual(run_elapsed(ticks, [[1000, 3000]]), [[0, 1000]])
+
+    def test_a_viewer_pause_is_waited_on_wall(self):
+        ticks = [[0, {"videos": [vid("primary", 0)], "surfaces": 1}],
+                 [1000, {"viewerPaused": True, "videos": [vid("primary", 1.0, paused=True)], "surfaces": 1}],
+                 [3000, {"viewerPaused": True, "videos": [vid("primary", 1.0, paused=True)], "surfaces": 1}]]
+        self.assertEqual(run_elapsed(ticks, [[1000, 3000]]), [[2000, 1000]])
+
+    def test_at_agrees_with_the_comparisons_mapping(self):
+        # clock.at and behaviour_compare.session_map are the same map of the same points
+        script = (f"require('vm').runInThisContext(require('fs').readFileSync({json.dumps(str(CLOCK_JS))}, 'utf8'));"
+                  "const C = globalThis.SGAI_CLOCK;"
+                  "const inp = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
+                  "const c = new C.SessionClock('presentation');"
+                  "c.start(inp[0][0], inp[0][1]); for (const [w, s] of inp.slice(1)) c.tick(w, s);"
+                  "process.stdout.write(JSON.stringify(c.points));")
+        p = subprocess.run(["node", "-e", script], input=json.dumps(self.HALF), capture_output=True, text=True,
+                           timeout=30)
+        points = json.loads(p.stdout)
+        f = session_map(points, 500)
+        ts = [400, 500, 777, 1550, 3333, 4500]
+        got = run_elapsed(self.HALF, [[t, 4500] for t in ts])
+        self.assertEqual([g[1] for g in got], [round(f(t), 6) for t in ts])
+
+
 # --------------------------------------------------------------------------- the mapping
 
 class Mapping(unittest.TestCase):

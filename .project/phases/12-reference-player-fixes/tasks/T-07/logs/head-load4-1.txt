@@ -1,0 +1,10 @@
+# under 4 busy python loops (load generator, stopped by PID)
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-07/logs/head-load4-1 --save-raw /run/user/1000/cto/t07-202611280829-17794/load4-1.json --class D1 --vector /run/user/1000/cto/t07-202611280829-17794/R40.3-2-alt.yaml --vector spec-source/behaviour/R28.1-1.yaml --only UC-12,UC-17,UC-08
+ 08:51:02 up 15 days, 14:46,  0 users,  load average: 1.93, 1.89, 2.02
+29 PASS, 3 FAIL
+FAIL R40.3-2-alt D1 requests | expected: requests[1] https://aps.example.com/b/r40-3-2/break expected at 8000, query {}, answered_by behaviour/fixtures/R40.3/r40-3-2-alt.mpd | observed: observed https://aps.example.com/b/r40-3-2/break at 6972, query {}, answered_by behaviour/fixtures/R40.3/r40-3-2-alt.mpd; unexpected request https://aps.example.com/b/r40-3-2/break at 6972 (answere... | log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/head-load4-1/behaviour.log:17
+FAIL R40.3-2-alt D1 presentation | expected: observed a change at 6972 from none [primary] to none [primary (paused)], which the vector does not have | observed: observed a change at 7358 from none [primary (paused)] to linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd], which the vector does not have; observed a change at 11347 from linear [alte... | log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/head-load4-1/behaviour.log:19
+FAIL R40.3-2-alt D1 beacons | expected: beacons[0] https://t.example.com/r40-3-2/imp (@id 1) expected at 8000 | observed: observed at 7359; unexpected beacon https://t.example.com/r40-3-2/imp at 7359 | log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/head-load4-1/behaviour.log:20
+exit 1; wall 622.2 s; full log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/head-load4-1/behaviour.log
+exit 1
+ 09:01:26 up 15 days, 14:56,  0 users,  load average: 5.67, 4.94, 3.52
