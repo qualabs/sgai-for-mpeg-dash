@@ -66,10 +66,12 @@
 //   window's range with it held (an execution, also one that presents
 //   nothing), the viewer's seek drops it, and the new execution resolves anew
 //   (R34.6), ahead by the window's offset like a first one;
-// - a pause window's offset of zero means it is resolved only when it fires,
-//   at the pause (R36.1's last sentence, the reading of Annex H.3), not at the
-//   window's start, which the sentence measuring the offset "from the start of
-//   the window" would give; the two sentences disagree for a pause window;
+// - a pause window is resolved ahead of its first pause, from PT − offset:
+//   with an offset of zero, from the window's start (R36.1: the offset bounds
+//   only how early a resolution may be requested; ADR 0089), so the document
+//   is usually held when the viewer pauses. A pause that finds no usable
+//   document keeps the paused frame on screen until an ad renders, and one
+//   whose resolution never comes stays a pause with no ad (R36.8);
 // - an overlay suspended by a pause ad stays suspended until the resume
 //   (R17.1, R17.2), also when the pause ad ends first and the paused frame is
 //   left;
@@ -1017,16 +1019,14 @@
 
     // ------------------------------------------------------------------ the pause family
 
-    // PLY-7: a pause window may be resolved from PT − offset; once, ahead of
-    // its first pause (later documents are requested when a pause finds the
-    // held one expired, PLY-9).
+    // PLY-7, R36.1: a pause window is resolved from PT − offset (an offset
+    // of zero: from its start, never before it); once, ahead of its first
+    // pause (later documents are requested when a pause finds the held one
+    // expired, PLY-9).
     preResolvePause(chain, php) {
       if (this.pauseSlot) return;
       const w = chain.windows.find((x) => !x.consumed);
       if (!w || w.doc || w.inflight || w.preResolved) return;
-      // R36.1: an offset of zero is resolved only when the window fires, at
-      // the pause (tryPauseWindow), never ahead of it.
-      if (!(w.ERT > 0)) return;
       if (php >= w.PT - w.ERT - 1e-6 && php < w.end) { w.preResolved = true; this.resolve(w, 'early'); }
     }
 
