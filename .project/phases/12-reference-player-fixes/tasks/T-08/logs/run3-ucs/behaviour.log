@@ -1,0 +1,262 @@
+PASS            UC-06 D1                     requests      5 request(s) as expected
+PASS            UC-06 D1                     selection     1 opportunit(y/ies) as expected
+PASS            UC-06 D1                     presentation  6 segment(s) as expected; startup 399 before the first frame
+PASS            UC-06 D1                     beacons       9 beacon(s) as expected
+PASS            UC-06 D2                     requests      5 request(s) as expected
+PASS            UC-06 D2                     selection     1 opportunit(y/ies) as expected
+PASS            UC-06 D2                     presentation  6 segment(s) as expected; startup 402 before the first frame
+PASS            UC-06 D2                     beacons       9 beacon(s) as expected
+PASS            UC-06 D3                     requests      5 request(s) as expected
+PASS            UC-06 D3                     selection     1 opportunit(y/ies) as expected
+PASS            UC-06 D3                     presentation  6 segment(s) as expected; startup 350 before the first frame
+PASS            UC-06 D3                     beacons       9 beacon(s) as expected
+PASS            UC-06 D4                     requests      5 request(s) as expected
+PASS            UC-06 D4                     selection     1 opportunit(y/ies) as expected
+PASS            UC-06 D4                     presentation  6 segment(s) as expected; startup 350 before the first frame
+PASS            UC-06 D4                     beacons       9 beacon(s) as expected
+PASS            UC-06 D5                     requests      5 request(s) as expected
+PASS            UC-06 D5                     selection     1 opportunit(y/ies) as expected
+PASS            UC-06 D5                     presentation  6 segment(s) as expected; startup 387 before the first frame
+PASS            UC-06 D5                     beacons       9 beacon(s) as expected
+PASS            UC-07 legacy                 requests      2 request(s) as expected
+PASS            UC-07 legacy                 selection     1 opportunit(y/ies) as expected
+PASS            UC-07 legacy                 presentation  3 segment(s) as expected; startup 400 before the first frame
+PASS            UC-07 legacy                 beacons       2 beacon(s) as expected
+PASS            UC-07 legacy [pause-requests-nothing] requests      2 request(s) as expected
+PASS            UC-07 legacy [pause-requests-nothing] selection     1 opportunit(y/ies) as expected
+PASS            UC-07 legacy [pause-requests-nothing] presentation  5 segment(s) as expected; startup 402 before the first frame
+PASS            UC-07 legacy [pause-requests-nothing] beacons       2 beacon(s) as expected
+PASS            UC-08 D1                     requests      4 request(s) as expected
+PASS            UC-08 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D1                     presentation  6 segment(s) as expected; startup 427 before the first frame
+PASS            UC-08 D1                     beacons       5 beacon(s) as expected
+PASS            UC-08 D2                     requests      4 request(s) as expected
+PASS            UC-08 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D2                     presentation  6 segment(s) as expected; startup 252 before the first frame
+PASS            UC-08 D2                     beacons       5 beacon(s) as expected
+PASS            UC-08 D3                     requests      2 request(s) as expected
+PASS            UC-08 D3                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D3                     presentation  6 segment(s) as expected; startup 288 before the first frame
+PASS            UC-08 D3                     beacons       5 beacon(s) as expected
+PASS            UC-08 D4                     requests      2 request(s) as expected
+PASS            UC-08 D4                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D4                     presentation  6 segment(s) as expected; startup 278 before the first frame
+PASS            UC-08 D4                     beacons       5 beacon(s) as expected
+PASS            UC-08 D5                     requests      2 request(s) as expected
+PASS            UC-08 D5                     selection     2 opportunit(y/ies) as expected
+PASS            UC-08 D5                     presentation  3 segment(s) as expected; startup 255 before the first frame
+PASS            UC-08 D5                     beacons       no beacon, as expected
+PASS            UC-13 D1                     requests      2 request(s) as expected
+PASS            UC-13 D1                     selection     1 opportunit(y/ies) as expected
+PASS            UC-13 D1                     presentation  3 segment(s) as expected; startup 279 before the first frame
+PASS            UC-13 D1                     beacons       3 beacon(s) as expected
+PASS            UC-13 D2                     requests      2 request(s) as expected
+PASS            UC-13 D2                     selection     1 opportunit(y/ies) as expected
+PASS            UC-13 D2                     presentation  3 segment(s) as expected; startup 254 before the first frame
+PASS            UC-13 D2                     beacons       3 beacon(s) as expected
+PASS            UC-13 D3                     requests      1 request(s) as expected
+PASS            UC-13 D3                     selection     1 opportunit(y/ies) as expected
+PASS            UC-13 D3                     presentation  3 segment(s) as expected; startup 252 before the first frame
+PASS            UC-13 D3                     beacons       3 beacon(s) as expected
+PASS            UC-13 D4                     requests      1 request(s) as expected
+PASS            UC-13 D4                     selection     1 opportunit(y/ies) as expected
+PASS            UC-13 D4                     presentation  3 segment(s) as expected; startup 244 before the first frame
+PASS            UC-13 D4                     beacons       3 beacon(s) as expected
+PASS            UC-13 D5                     requests      2 request(s) as expected
+PASS            UC-13 D5                     selection     1 opportunit(y/ies) as expected
+PASS            UC-13 D5                     presentation  3 segment(s) as expected; startup 257 before the first frame
+PASS            UC-13 D5                     beacons       3 beacon(s) as expected
+PASS            UC-14 D1                     requests      2 request(s) as expected
+PASS            UC-14 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-14 D1                     presentation  3 segment(s) as expected; startup 220 before the first frame
+PASS            UC-14 D1                     beacons       2 beacon(s) as expected
+PASS            UC-14 D2                     requests      2 request(s) as expected
+PASS            UC-14 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-14 D2                     presentation  2 segment(s) as expected; startup 420 before the first frame
+PASS            UC-14 D2                     beacons       no beacon, as expected
+PASS            UC-14 D3                     requests      2 request(s) as expected
+PASS            UC-14 D3                     selection     2 opportunit(y/ies) as expected
+PASS            UC-14 D3                     presentation  3 segment(s) as expected; startup 341 before the first frame
+PASS            UC-14 D3                     beacons       2 beacon(s) as expected
+PASS            UC-14 D4                     requests      2 request(s) as expected
+PASS            UC-14 D4                     selection     2 opportunit(y/ies) as expected
+PASS            UC-14 D4                     presentation  3 segment(s) as expected; startup 240 before the first frame
+PASS            UC-14 D4                     beacons       2 beacon(s) as expected
+PASS            UC-14 D5                     requests      2 request(s) as expected
+PASS            UC-14 D5                     selection     2 opportunit(y/ies) as expected
+PASS            UC-14 D5                     presentation  2 segment(s) as expected; startup 232 before the first frame
+PASS            UC-14 D5                     beacons       no beacon, as expected
+PASS            UC-14 legacy                 requests      1 request(s) as expected
+PASS            UC-14 legacy                 selection     2 opportunit(y/ies) as expected
+PASS            UC-14 legacy                 presentation  2 segment(s) as expected; startup 373 before the first frame
+PASS            UC-14 legacy                 beacons       no beacon, as expected
+PASS            UC-17 D1                     requests      1 request(s) as expected
+PASS            UC-17 D1                     selection     1 opportunit(y/ies) as expected
+PASS            UC-17 D1                     presentation  3 segment(s) as expected; startup 277 before the first frame
+PASS            UC-17 D1                     beacons       3 beacon(s) as expected
+PASS            UC-17 D2                     requests      4 request(s) as expected
+PASS            UC-17 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-17 D2                     presentation  4 segment(s) as expected; startup 201 before the first frame
+PASS            UC-17 D2                     beacons       4 beacon(s) as expected
+PASS            UC-17 D3                     requests      1 request(s) as expected
+PASS            UC-17 D3                     selection     1 opportunit(y/ies) as expected
+PASS            UC-17 D3                     presentation  3 segment(s) as expected; startup 232 before the first frame
+PASS            UC-17 D3                     beacons       3 beacon(s) as expected
+PASS            UC-17 D4                     requests      1 request(s) as expected
+PASS            UC-17 D4                     selection     1 opportunit(y/ies) as expected
+PASS            UC-17 D4                     presentation  3 segment(s) as expected; startup 223 before the first frame
+PASS            UC-17 D4                     beacons       3 beacon(s) as expected
+PASS            UC-17 D5                     requests      4 request(s) as expected
+PASS            UC-17 D5                     selection     2 opportunit(y/ies) as expected
+PASS            UC-17 D5                     presentation  4 segment(s) as expected; startup 235 before the first frame
+PASS            UC-17 D5                     beacons       4 beacon(s) as expected
+PASS            UC-17 legacy                 requests      3 request(s) as expected
+PASS            UC-17 legacy                 selection     2 opportunit(y/ies) as expected
+PASS            UC-17 legacy                 presentation  4 segment(s) as expected; startup 201 before the first frame
+PASS            UC-17 legacy                 beacons       4 beacon(s) as expected
+PASS            UC-19 D1                     requests      1 request(s) as expected
+PASS            UC-19 D1                     selection     1 opportunit(y/ies) as expected
+PASS            UC-19 D1                     presentation  3 segment(s) as expected; startup 202 before the first frame
+NOT_VERIFIABLE  UC-19 D1                     audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-19 D1                     beacons       3 beacon(s) as expected
+PASS            UC-21 D1                     requests      2 request(s) as expected
+PASS            UC-21 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-21 D1                     presentation  10 segment(s) as expected; startup 211 before the first frame
+NOT_VERIFIABLE  UC-21 D1                     audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-21 D1                     beacons       18 beacon(s) as expected
+PASS            UC-21 D3                     requests      2 request(s) as expected
+PASS            UC-21 D3                     selection     2 opportunit(y/ies) as expected
+PASS            UC-21 D3                     presentation  10 segment(s) as expected; startup 299 before the first frame
+NOT_VERIFIABLE  UC-21 D3                     audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-21 D3                     beacons       18 beacon(s) as expected
+PASS            UC-21 D4                     requests      2 request(s) as expected
+PASS            UC-21 D4                     selection     2 opportunit(y/ies) as expected
+PASS            UC-21 D4                     presentation  10 segment(s) as expected; startup 236 before the first frame
+NOT_VERIFIABLE  UC-21 D4                     audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-21 D4                     beacons       18 beacon(s) as expected
+PASS            UC-21 D2                     requests      2 request(s) as expected
+PASS            UC-21 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-21 D2                     presentation  2 segment(s) as expected; startup 247 before the first frame
+PASS            UC-21 D2                     beacons       no beacon, as expected
+PASS            UC-21 D5                     requests      2 request(s) as expected
+PASS            UC-21 D5                     selection     2 opportunit(y/ies) as expected
+PASS            UC-21 D5                     presentation  2 segment(s) as expected; startup 202 before the first frame
+PASS            UC-21 D5                     beacons       no beacon, as expected
+PASS            UC-21 D1 [seek-to-1015]      requests      1 request(s) as expected
+PASS            UC-21 D1 [seek-to-1015]      selection     1 opportunit(y/ies) as expected
+PASS            UC-21 D1 [seek-to-1015]      presentation  4 segment(s) as expected; startup 254 before the first frame
+NOT_VERIFIABLE  UC-21 D1 [seek-to-1015]      audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-21 D1 [seek-to-1015]      beacons       5 beacon(s) as expected
+PASS            UC-21 D3 [seek-to-1015]      requests      1 request(s) as expected
+PASS            UC-21 D3 [seek-to-1015]      selection     1 opportunit(y/ies) as expected
+PASS            UC-21 D3 [seek-to-1015]      presentation  4 segment(s) as expected; startup 233 before the first frame
+NOT_VERIFIABLE  UC-21 D3 [seek-to-1015]      audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-21 D3 [seek-to-1015]      beacons       5 beacon(s) as expected
+PASS            UC-21 D4 [seek-to-1015]      requests      1 request(s) as expected
+PASS            UC-21 D4 [seek-to-1015]      selection     1 opportunit(y/ies) as expected
+PASS            UC-21 D4 [seek-to-1015]      presentation  4 segment(s) as expected; startup 252 before the first frame
+NOT_VERIFIABLE  UC-21 D4 [seek-to-1015]      audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-21 D4 [seek-to-1015]      beacons       5 beacon(s) as expected
+PASS            UC-21 D2 [seek-to-1015]      requests      1 request(s) as expected
+PASS            UC-21 D2 [seek-to-1015]      selection     1 opportunit(y/ies) as expected
+PASS            UC-21 D2 [seek-to-1015]      presentation  2 segment(s) as expected; startup 253 before the first frame
+PASS            UC-21 D2 [seek-to-1015]      beacons       no beacon, as expected
+PASS            UC-21 D5 [seek-to-1015]      requests      1 request(s) as expected
+PASS            UC-21 D5 [seek-to-1015]      selection     1 opportunit(y/ies) as expected
+PASS            UC-21 D5 [seek-to-1015]      presentation  2 segment(s) as expected; startup 312 before the first frame
+PASS            UC-21 D5 [seek-to-1015]      beacons       no beacon, as expected
+PASS            UC-21 D1 [dismiss-then-rewind] requests      2 request(s) as expected
+PASS            UC-21 D1 [dismiss-then-rewind] selection     2 opportunit(y/ies) as expected
+PASS            UC-21 D1 [dismiss-then-rewind] presentation  8 segment(s) as expected; startup 298 before the first frame
+NOT_VERIFIABLE  UC-21 D1 [dismiss-then-rewind] audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-21 D1 [dismiss-then-rewind] beacons       11 beacon(s) as expected
+PASS            UC-21 D3 [dismiss-then-rewind] requests      2 request(s) as expected
+PASS            UC-21 D3 [dismiss-then-rewind] selection     2 opportunit(y/ies) as expected
+PASS            UC-21 D3 [dismiss-then-rewind] presentation  8 segment(s) as expected; startup 252 before the first frame
+NOT_VERIFIABLE  UC-21 D3 [dismiss-then-rewind] audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-21 D3 [dismiss-then-rewind] beacons       11 beacon(s) as expected
+PASS            UC-21 D4 [dismiss-then-rewind] requests      2 request(s) as expected
+PASS            UC-21 D4 [dismiss-then-rewind] selection     2 opportunit(y/ies) as expected
+PASS            UC-21 D4 [dismiss-then-rewind] presentation  8 segment(s) as expected; startup 242 before the first frame
+NOT_VERIFIABLE  UC-21 D4 [dismiss-then-rewind] audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-21 D4 [dismiss-then-rewind] beacons       11 beacon(s) as expected
+PASS            UC-22 D1                     requests      3 request(s) as expected
+PASS            UC-22 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-22 D1                     presentation  6 segment(s) as expected; startup 300 before the first frame
+NOT_VERIFIABLE  UC-22 D1                     audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-22 D1                     beacons       11 beacon(s) as expected
+PASS            UC-22 D3                     requests      3 request(s) as expected
+PASS            UC-22 D3                     selection     2 opportunit(y/ies) as expected
+PASS            UC-22 D3                     presentation  6 segment(s) as expected; startup 289 before the first frame
+NOT_VERIFIABLE  UC-22 D3                     audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-22 D3                     beacons       11 beacon(s) as expected
+PASS            UC-22 D4                     requests      3 request(s) as expected
+PASS            UC-22 D4                     selection     2 opportunit(y/ies) as expected
+PASS            UC-22 D4                     presentation  6 segment(s) as expected; startup 352 before the first frame
+NOT_VERIFIABLE  UC-22 D4                     audio         the observation carries no audio state: what is heard is not measured
+PASS            UC-22 D4                     beacons       11 beacon(s) as expected
+PASS            UC-22 D2                     requests      3 request(s) as expected
+PASS            UC-22 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-22 D2                     presentation  3 segment(s) as expected; startup 221 before the first frame
+PASS            UC-22 D2                     beacons       5 beacon(s) as expected
+PASS            UC-22 D5                     requests      3 request(s) as expected
+PASS            UC-22 D5                     selection     2 opportunit(y/ies) as expected
+PASS            UC-22 D5                     presentation  3 segment(s) as expected; startup 239 before the first frame
+PASS            UC-22 D5                     beacons       5 beacon(s) as expected
+PASS            UC-22 legacy                 requests      2 request(s) as expected
+PASS            UC-22 legacy                 selection     2 opportunit(y/ies) as expected
+PASS            UC-22 legacy                 presentation  3 segment(s) as expected; startup 222 before the first frame
+PASS            UC-22 legacy                 beacons       5 beacon(s) as expected
+PASS            UC-23 D1                     requests      5 request(s) as expected
+PASS            UC-23 D1                     selection     2 opportunit(y/ies) as expected
+PASS            UC-23 D1                     presentation  6 segment(s) as expected; startup 195 before the first frame
+PASS            UC-23 D1                     beacons       6 beacon(s) as expected
+PASS            UC-23 D2                     requests      5 request(s) as expected
+PASS            UC-23 D2                     selection     2 opportunit(y/ies) as expected
+PASS            UC-23 D2                     presentation  6 segment(s) as expected; startup 218 before the first frame
+PASS            UC-23 D2                     beacons       6 beacon(s) as expected
+PASS            UC-23 D3                     requests      4 request(s) as expected
+PASS            UC-23 D3                     selection     2 opportunit(y/ies) as expected
+PASS            UC-23 D3                     presentation  6 segment(s) as expected; startup 188 before the first frame
+PASS            UC-23 D3                     beacons       6 beacon(s) as expected
+PASS            UC-23 D4                     requests      4 request(s) as expected
+PASS            UC-23 D4                     selection     2 opportunit(y/ies) as expected
+PASS            UC-23 D4                     presentation  6 segment(s) as expected; startup 170 before the first frame
+PASS            UC-23 D4                     beacons       6 beacon(s) as expected
+PASS            UC-23 D5                     requests      4 request(s) as expected
+PASS            UC-23 D5                     selection     2 opportunit(y/ies) as expected
+PASS            UC-23 D5                     presentation  4 segment(s) as expected; startup 187 before the first frame
+PASS            UC-23 D5                     beacons       4 beacon(s) as expected
+PASS            UC-23 legacy                 requests      3 request(s) as expected
+PASS            UC-23 legacy                 selection     2 opportunit(y/ies) as expected
+PASS            UC-23 legacy                 presentation  4 segment(s) as expected; startup 202 before the first frame
+PASS            UC-23 legacy                 beacons       4 beacon(s) as expected
+note: UC-06 D1: longest transition hold: 7 ms of transition at session 39987 ms, 7 ms held (1 transition(s))
+note: UC-06 D2: longest transition hold: 15 ms of transition at session 39986 ms, 15 ms held (1 transition(s))
+note: UC-06 D3: longest transition hold: 4 ms of transition at session 39984 ms, 4 ms held (1 transition(s))
+note: UC-06 D4: longest transition hold: 7 ms of transition at session 39981 ms, 7 ms held (1 transition(s))
+note: UC-06 D5: longest transition hold: 2 ms of transition at session 39988 ms, 2 ms held (1 transition(s))
+note: UC-07 legacy: longest transition hold: 21 ms of transition at session 69983 ms, 21 ms held (1 transition(s))
+note: UC-07 legacy [pause-requests-nothing]: longest transition hold: 3 ms of transition at session 72939 ms, 3 ms held (1 transition(s))
+note: UC-14 D1: longest transition hold: 30 ms of transition at session 59999 ms, 30 ms held (1 transition(s))
+note: UC-14 D2: longest transition hold: 52 ms of transition at session 59974 ms, 52 ms held (1 transition(s))
+note: UC-14 D3: longest transition hold: 39 ms of transition at session 59982 ms, 39 ms held (1 transition(s))
+note: UC-14 D4: longest transition hold: 37 ms of transition at session 59994 ms, 37 ms held (1 transition(s))
+note: UC-14 D5: longest transition hold: 50 ms of transition at session 59993 ms, 50 ms held (1 transition(s))
+note: UC-14 legacy: longest transition hold: 50 ms of transition at session 59975 ms, 50 ms held (1 transition(s))
+note: UC-17 D2: longest transition hold: 3 ms of transition at session 69998 ms, 3 ms held (1 transition(s))
+note: UC-17 D5: longest transition hold: 4 ms of transition at session 69996 ms, 4 ms held (1 transition(s))
+note: UC-17 legacy: longest transition hold: 12 ms of transition at session 69984 ms, 12 ms held (1 transition(s))
+note: UC-22 D1: longest transition hold: 4 ms of transition at session 29994 ms, 4 ms held (1 transition(s))
+note: UC-22 D3: longest transition hold: 5 ms of transition at session 29984 ms, 5 ms held (1 transition(s))
+note: UC-22 D4: longest transition hold: 9 ms of transition at session 29975 ms, 9 ms held (1 transition(s))
+note: UC-22 D2: longest transition hold: 14 ms of transition at session 29979 ms, 14 ms held (1 transition(s))
+note: UC-22 D5: longest transition hold: 10 ms of transition at session 29993 ms, 10 ms held (1 transition(s))
+note: UC-22 legacy: longest transition hold: 8 ms of transition at session 29977 ms, 8 ms held (1 transition(s))
+note: UC-23 D1: longest transition hold: 13 ms of transition at session 4979 ms, 13 ms held (1 transition(s))
+note: UC-23 D2: longest transition hold: 6 ms of transition at session 4979 ms, 6 ms held (1 transition(s))
+note: UC-23 D3: longest transition hold: 14 ms of transition at session 4980 ms, 14 ms held (1 transition(s))
+note: UC-23 D4: longest transition hold: 9 ms of transition at session 4996 ms, 9 ms held (1 transition(s))
+note: UC-23 D5: longest transition hold: 2 ms of transition at session 4996 ms, 2 ms held (1 transition(s))
+note: UC-23 legacy: longest transition hold: 9 ms of transition at session 4987 ms, 9 ms held (1 transition(s))
+exit 0: PASS 220  FAIL 0  NOT_VERIFIABLE 13; wall 2550.8 s; content 0.1 s (0 ffmpeg runs, 11 cuts from the cache), players 2548.8 s
