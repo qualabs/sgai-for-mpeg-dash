@@ -42,7 +42,9 @@
 // - an alternative MPD of type "dynamic" (a live alternative) is a single
 //   Period like a static one; with no MPD@mediaPresentationDuration its APD
 //   is infinite (nothing in the MPD ends it), and its playhead is counted
-//   from where it started, its live edge (§5.16.2.2.6).
+//   from where it started: its live edge (§5.16.2.2.6) minus the live delay
+//   the primary is played at (R1.9, a SHOULD; ADR 0096), or minus one
+//   segment when the primary is not live.
 //
 // Observation contract (sgai-reference.js): the <video> of the alternative is
 // `data-sgai-element="ad"` with `data-sgai-doc` (the alternative MPD, or the
@@ -256,14 +258,19 @@
       SgaiClick.arm(v, this.click && (() => f.activate(this)));
       const p = dashjs.MediaPlayer().create();
       p.updateSettings({ debug: { logLevel: dashjs.Debug.LOG_LEVEL_NONE } });
-      // A live Part starts at "the most recent available segment (i.e. the
-      // live edge)" (§5.16.4, @returnOffset NOTE 1): one segment behind the
-      // end of its availability window, not dash.js's default of four.
+      // A live Part starts at its live edge (§5.16.2.2.6) minus the delay at
+      // which the primary is played (R1.9, ADR 0096): the primary player's
+      // live delay, the one it started at and holds. With a primary that is
+      // not live, at "the most recent available segment (i.e. the live
+      // edge)" (§5.16.4, @returnOffset NOTE 1): one segment behind the end
+      // of its availability window, not dash.js's default of four.
       // (liveDelayFragmentCount does not do it: dash.js has no segment
       // duration yet when it computes the delay, and falls back to 4 x
-      // @minBufferTime — measured.)
+      // @minBufferTime — measured.) The delay is set before the player is
+      // initialised: dash.js fixes its live delay then.
       const seg = this.live ? segmentDuration(doc) : NaN;
-      if (seg > 0) p.updateSettings({ streaming: { delay: { liveDelay: seg } } });
+      const delay = this.live ? f.primaryDelay() || seg : NaN;
+      if (delay > 0) p.updateSettings({ streaming: { delay: { liveDelay: delay } } });
       p.clearDefaultUTCTimingSources();
       p.on(dashjs.MediaPlayer.events.STREAM_INITIALIZED, () => { this.initialized = true; });
       p.on(dashjs.MediaPlayer.events.ERROR, (e) => {
@@ -276,13 +283,15 @@
       p.initialize(v, this.blobUrl, false);
       this.player = p;
       this.seg = seg;
+      this.delay = delay;
       if (seg > 0) this.trackLiveEdge(seg);
       return true;
     }
 
     // A preloaded live Part follows its live edge until it plays: each time a
-    // new segment becomes available it is sought to again, so the segment it
-    // will start from is already buffered when the execution comes (one
+    // new segment becomes available it is sought to again (to the edge minus
+    // its delay), so the segment it will start from is already buffered when
+    // the execution comes (one
     // sought to only then is fetched then: 0.3-0.8 s of the paused primary
     // on screen, measured on E15/E17).
     trackLiveEdge(seg) {
@@ -347,6 +356,16 @@
     get video() {
       const part = this.alt && this.alt.parts[this.alt.index];
       return part && part.shown && part.video ? part.video : null;
+    }
+
+    // The live delay the primary is played at (s; R1.9), or NaN when the
+    // primary is not live.
+    primaryDelay() {
+      try {
+        if (!this.player.isDynamic()) return NaN;
+        const d = this.player.getTargetLiveDelay();
+        return d > 0 ? d : NaN;
+      } catch (e) { return NaN; }
     }
 
     // The viewport's layout follows from what every family has on screen.
@@ -634,14 +653,15 @@
         if (part.live) {
           part.playing = true;
           clearInterval(part.tracker);
-          // Already in the most recent available segment (the tracker put
-          // it there): it plays from where it is, without a new seek.
+          // Already in the segment that holds the edge minus its delay (the
+          // tracker put it there): it plays from where it is, without a new
+          // seek.
           const w = p.getDvrWindow();
           const edge = w && w.end;
-          const inLast = part.seg > 0 && edge > 0
-            && part.video.currentTime >= (Math.floor(edge / part.seg) - 1) * part.seg - 0.001;
-          if (!inLast) p.seekToOriginalLive();
-          this.log('linear:live-seek', { id: part.id, edge, from: part.video.currentTime, sought: !inLast });
+          const inPlace = part.seg > 0 && edge > 0 && part.delay > 0
+            && part.video.currentTime >= Math.floor((edge - part.delay) / part.seg) * part.seg - 0.001;
+          if (!inPlace) p.seekToOriginalLive();
+          this.log('linear:live-seek', { id: part.id, edge, delay: part.delay, from: part.video.currentTime, sought: !inPlace });
         } else if (offset > 0) p.seek(offset);
         p.setPlaybackRate(alt.rate);
         p.play();
