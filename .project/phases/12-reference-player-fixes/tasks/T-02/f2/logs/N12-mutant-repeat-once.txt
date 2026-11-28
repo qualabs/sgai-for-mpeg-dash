@@ -1,0 +1,7 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N12-mutant-repeat-once --reference /run/user/1000/cto/t02f2-20261127194846-21689/mut/repeat-once --vector spec-source/behaviour/R16.3-2.yaml
+ 01:08:54 up 15 days,  7:04,  0 users,  load average: 5.80, 3.80, 3.95
+6 PASS, 2 FAIL
+FAIL R16.3-2 D1 beacons | expected: beacons[3] https://t.example.com/r16-3-2/imp (@id 1) expected at 32000 (its ad observed from 2063, written 2000) | observed: observed at never; beacons[4] https://t.example.com/r16-3-2/mid (@id 2) expected at 47000 (its ad observed from 2063, written 2000); observed at never; beacons[5] https://t.example.com/r16-3-2/comp... | log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N12-mutant-repeat-once/behaviour.log:4
+FAIL R16.3-2 D4 beacons | expected: beacons[3] https://t.example.com/r16-3-2/imp (@id 1) expected at 32000 (its ad observed from 2057, written 2000) | observed: observed at never; beacons[4] https://t.example.com/r16-3-2/mid (@id 2) expected at 47000 (its ad observed from 2057, written 2000); observed at never; beacons[5] https://t.example.com/r16-3-2/comp... | log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N12-mutant-repeat-once/behaviour.log:8
+exit 1; wall 151.9 s; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N12-mutant-repeat-once/behaviour.log
+exit 1

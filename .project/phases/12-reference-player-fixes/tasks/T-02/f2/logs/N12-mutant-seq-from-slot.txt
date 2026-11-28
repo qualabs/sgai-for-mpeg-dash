@@ -1,0 +1,6 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N12-mutant-seq-from-slot --reference /run/user/1000/cto/t02f2-20261127194846-21689/mut/seq-from-slot --vector spec-source/behaviour/R16.3-3.yaml
+ 01:14:00 up 15 days,  7:09,  0 users,  load average: 3.66, 3.78, 3.89
+3 PASS, 1 FAIL
+FAIL R16.3-3 D4 beacons | expected: beacons[3] https://t.example.com/r16-3-3/b-at-2s (@id 2) expected at 8000 (its ad observed from 6062, written 6000) | observed: observed at 6067; unexpected beacon https://t.example.com/r16-3-3/b-at-2s at 6067 | log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N12-mutant-seq-from-slot/behaviour.log:4
+exit 1; wall 15.6 s; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N12-mutant-seq-from-slot/behaviour.log
+exit 1

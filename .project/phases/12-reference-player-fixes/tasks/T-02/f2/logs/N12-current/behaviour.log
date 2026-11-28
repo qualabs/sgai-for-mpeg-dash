@@ -1,0 +1,17 @@
+PASS            R16.3-1 D4                   requests      1 request(s) as expected
+PASS            R16.3-1 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R16.3-1 D4                   presentation  3 segment(s) as expected; startup 212 before the first frame
+PASS            R16.3-1 D4                   beacons       2 beacon(s) as expected
+PASS            R16.3-2 D1                   requests      1 request(s) as expected
+PASS            R16.3-2 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R16.3-2 D1                   presentation  5 segment(s) as expected; startup 149 before the first frame
+PASS            R16.3-2 D1                   beacons       7 beacon(s) as expected
+PASS            R16.3-2 D4                   requests      1 request(s) as expected
+PASS            R16.3-2 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R16.3-2 D4                   presentation  5 segment(s) as expected; startup 201 before the first frame
+PASS            R16.3-2 D4                   beacons       7 beacon(s) as expected
+PASS            R16.3-3 D4                   requests      1 request(s) as expected
+PASS            R16.3-3 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R16.3-3 D4                   presentation  5 segment(s) as expected; startup 151 before the first frame
+PASS            R16.3-3 D4                   beacons       4 beacon(s) as expected
+exit 0: PASS 16  FAIL 0  NOT_VERIFIABLE 0; wall 176.1 s; content 0.0 s (0 ffmpeg runs, 2 cuts from the cache), players 175.1 s

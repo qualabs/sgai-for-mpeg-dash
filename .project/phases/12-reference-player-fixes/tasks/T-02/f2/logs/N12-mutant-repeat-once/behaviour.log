@@ -1,0 +1,9 @@
+PASS            R16.3-2 D1                   requests      1 request(s) as expected
+PASS            R16.3-2 D1                   selection     1 opportunit(y/ies) as expected
+PASS            R16.3-2 D1                   presentation  5 segment(s) as expected; startup 226 before the first frame
+FAIL            R16.3-2 D1                   beacons       beacons[3] https://t.example.com/r16-3-2/imp (@id 1) expected at 32000 (its ad observed from 2063, written 2000); observed at never; beacons[4] https://t.example.com/r16-3-2/mid (@id 2) expected at 47000 (its ad observed from 2063, written 2000); observed at never; beacons[5] https://t.example.com/r16-3-2/complete (@id 3) expected at 62000 (its ad observed from 2063, written 2000); observed at never; beacons[6] https://t.example.com/r16-3-2/imp (@id 1) expected at 62000 (its ad observed from 2063, written 2000); observed at never
+PASS            R16.3-2 D4                   requests      1 request(s) as expected
+PASS            R16.3-2 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R16.3-2 D4                   presentation  5 segment(s) as expected; startup 151 before the first frame
+FAIL            R16.3-2 D4                   beacons       beacons[3] https://t.example.com/r16-3-2/imp (@id 1) expected at 32000 (its ad observed from 2057, written 2000); observed at never; beacons[4] https://t.example.com/r16-3-2/mid (@id 2) expected at 47000 (its ad observed from 2057, written 2000); observed at never; beacons[5] https://t.example.com/r16-3-2/complete (@id 3) expected at 62000 (its ad observed from 2057, written 2000); observed at never; beacons[6] https://t.example.com/r16-3-2/imp (@id 1) expected at 62000 (its ad observed from 2057, written 2000); observed at never
+exit 1: PASS 6  FAIL 2  NOT_VERIFIABLE 0; wall 151.9 s; content 0.0 s (0 ffmpeg runs, 2 cuts from the cache), players 150.9 s

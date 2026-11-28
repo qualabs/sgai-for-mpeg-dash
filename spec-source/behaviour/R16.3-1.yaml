@@ -1,0 +1,53 @@
+# R16.3 — "A pause ad with no media timeline of its own (an image, an HTML
+# document) gets one from the Player: it starts at zero when the ad is first
+# rendered and advances at the rate of the wall clock while the ad stays on
+# screen, whatever the playback speed of the primary content."
+#
+# A pause window over the first 120 s (fixtures/R16.3/main.mpd), its document
+# one 20 s fullscreen image with beacons at 0 and 2 s (fixtures/R16.3/rate.xml).
+# The viewer sets the primary content to 2x at 1 s, pauses at 3 s (the film at
+# 5 s) and resumes at 8 s. The image is rendered at the pause; its beacon at
+# 2 s fires 2 s later on the wall clock, at 5 s, not 1 s later as a timeline
+# advancing at the primary's 2x would put it.
+format: sgai-scenario/1
+criterion: R16.3
+criterion_sha256: 5a0b62de9f4c8898d9bcb83c025af097f6e8996fad456109d7f7479e099c6630
+timescale: 1000
+tolerance: 250
+play_from: 0
+observe_until: 10000
+entry: behaviour/fixtures/R16.3/main.mpd
+fixtures:
+  - {path: behaviour/fixtures/R16.3/main.mpd, class: publisher-mpd}
+  - {path: behaviour/fixtures/R16.3/rate.xml, class: overlay-list}
+player_capabilities:
+  D4: {sgai-video-decoders: 1, sgai-image-over-video: 1, sgai-html-over-video: 0, sgai-custom-layout: 0, sgai-ad-audio: 0}
+sends_capabilities: []
+aps:
+  - {url: "https://aps.example.com/b/r16-3/pause", status: 200, document: behaviour/fixtures/R16.3/rate.xml}
+actions:
+  - {at: 1000, do: rate, rate: 2}
+  - {at: 3000, do: pause}
+  - {at: 8000, do: resume}
+
+outcomes:
+  D4:
+    summary: >-
+      Decides "advances at the rate of the wall clock while the ad stays on
+      screen, whatever the playback speed of the primary content": with the
+      primary at 2x, the image from the pause at 3 s, its beacon at 2 s at
+      session 5 s; the film resumes at 2x from 5 s.
+    requests:
+      - {at: {from: 0, to: 3000}, url: "https://aps.example.com/b/r16-3/pause", query: {sgai-allowed-layouts: pause-fullscreen}, answered_by: behaviour/fixtures/R16.3/rate.xml}
+    selection:
+      - opportunity: {fixture: behaviour/fixtures/R16.3/main.mpd, event_id: "1"}
+        result: presented
+        presented:
+          - {candidate: &c {fixture: behaviour/fixtures/R16.3/rate.xml, index: 1}, option: {index: 1}, layout: pause-fullscreen}
+    presentation:
+      - {start: 0, end: 3000, layout: none, shows: [{element: primary, from: 0}], note: "2x from 1 s"}
+      - {start: 3000, end: 8000, layout: pause-fullscreen, shows: [{element: ad, candidate: *c, option: {index: 1}}]}
+      - {start: 8000, end: 10000, layout: none, shows: [{element: primary, from: 5000}], note: "2x"}
+    beacons:
+      - {at: 3000, fixture: behaviour/fixtures/R16.3/rate.xml, candidate: *c, id: "1", url: "https://t.example.com/r16-3-1/imp"}
+      - {at: 5000, fixture: behaviour/fixtures/R16.3/rate.xml, candidate: *c, id: "2", url: "https://t.example.com/r16-3-1/at-2s"}

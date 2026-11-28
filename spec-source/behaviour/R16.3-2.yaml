@@ -1,0 +1,67 @@
+# R16.3 — the pause slot's timeline "runs on through ... every pass of
+# `repeat` (R32.1) ... An ad's beacons are measured from the start of its
+# stretch"; R32.1 `repeat`: "each pass is a new presentation of each
+# candidate, and its beacons fire again"; R13.3: "A trim, a dismissal or a
+# resume ends the ad's presentation timeline at that instant; its events are
+# dispatched under R13.1 up to and including that instant."
+#
+# The numbers of context/04 UC-05's `repeat` variant: one 30 s image with
+# beacons at 0, 15 and 30 s, `repeat` (fixtures/R16.3/repeat.xml); the viewer
+# pauses at 2 s and stays paused 70 s. Three passes, from 2, 32 and 62 s;
+# each fires its beacons again from its own start; the resume at 72 s, 10 s
+# into the third pass, removes the image, and of that pass only the beacon at
+# 0 has fired. A Player that takes the passes as one presentation fires the
+# beacons once; one that lets the cut pass run out fires its 15 s and 30 s
+# beacons anyway.
+format: sgai-scenario/1
+criterion: R16.3
+criterion_sha256: 5a0b62de9f4c8898d9bcb83c025af097f6e8996fad456109d7f7479e099c6630
+timescale: 1000
+tolerance: 250
+play_from: 0
+observe_until: 74000
+entry: behaviour/fixtures/R16.3/main.mpd
+fixtures:
+  - {path: behaviour/fixtures/R16.3/main.mpd, class: publisher-mpd}
+  - {path: behaviour/fixtures/R16.3/repeat.xml, class: overlay-list}
+player_capabilities:
+  D1: {sgai-video-decoders: 2, sgai-image-over-video: 1, sgai-html-over-video: 1, sgai-custom-layout: 0, sgai-ad-audio: 0}
+  D4: {sgai-video-decoders: 1, sgai-image-over-video: 1, sgai-html-over-video: 0, sgai-custom-layout: 0, sgai-ad-audio: 0}
+sends_capabilities: []
+aps:
+  - {url: "https://aps.example.com/b/r16-3/pause", status: 200, document: behaviour/fixtures/R16.3/repeat.xml}
+actions:
+  - {at: 2000, do: pause}
+  - {at: 72000, do: resume}
+
+outcomes:
+  D1: &o
+    summary: >-
+      Decides R16.3's slot timeline through the passes of `repeat`, R32.1's
+      "its beacons fire again" and R13.3's cut: the image in three passes
+      (2-32 s, 32-62 s, 62-72 s), each firing its beacons from its own start;
+      the third cut by the resume at 72 s after its beacon at 0 only.
+    requests:
+      - {at: {from: 0, to: 2000}, url: "https://aps.example.com/b/r16-3/pause", query: {sgai-allowed-layouts: pause-fullscreen}, answered_by: behaviour/fixtures/R16.3/repeat.xml}
+    selection:
+      - opportunity: {fixture: behaviour/fixtures/R16.3/main.mpd, event_id: "1"}
+        result: presented
+        presented:
+          - &p {candidate: &c {fixture: behaviour/fixtures/R16.3/repeat.xml, index: 1}, option: {index: 1}, layout: pause-fullscreen}
+          - *p
+          - *p
+    presentation:
+      - {start: 0, end: 2000, layout: none, shows: [{element: primary, from: 0}]}
+      - {start: 2000, end: 32000, layout: pause-fullscreen, shows: [&ad {element: ad, candidate: *c, option: {index: 1}}], note: first pass}
+      - {start: 32000, end: 62000, layout: pause-fullscreen, shows: [*ad], note: second pass}
+      - {start: 62000, end: 72000, layout: pause-fullscreen, shows: [*ad], note: "third pass, cut by the resume"}
+      - {start: 72000, end: 74000, layout: none, shows: [{element: primary, from: 2000}]}
+    beacons:
+      - {at: 2000, fixture: behaviour/fixtures/R16.3/repeat.xml, candidate: *c, id: "1", url: "https://t.example.com/r16-3-2/imp"}
+      - {at: 17000, fixture: behaviour/fixtures/R16.3/repeat.xml, candidate: *c, id: "2", url: "https://t.example.com/r16-3-2/mid"}
+      - {at: 32000, fixture: behaviour/fixtures/R16.3/repeat.xml, candidate: *c, id: "3", url: "https://t.example.com/r16-3-2/complete"}
+      - {at: 32000, fixture: behaviour/fixtures/R16.3/repeat.xml, candidate: *c, id: "1", url: "https://t.example.com/r16-3-2/imp"}
+      - {at: 47000, fixture: behaviour/fixtures/R16.3/repeat.xml, candidate: *c, id: "2", url: "https://t.example.com/r16-3-2/mid"}
+      - {at: 62000, fixture: behaviour/fixtures/R16.3/repeat.xml, candidate: *c, id: "3", url: "https://t.example.com/r16-3-2/complete"}
+      - {at: 62000, fixture: behaviour/fixtures/R16.3/repeat.xml, candidate: *c, id: "1", url: "https://t.example.com/r16-3-2/imp"}
+  D4: *o

@@ -1,0 +1,62 @@
+# R16.3 — the pause slot's timeline "is one and continuous: it starts at zero
+# when the slot's first ad begins rendering and runs on through the sequence
+# of candidates (R7.1) ... An ad's beacons are measured from the start of its
+# stretch; the dismissal delay, from the start of the slot."
+#
+# A sequence of two 4 s images, A and B, each with beacons at 0 and 2 s of
+# its own presentation; the document declares @dismissAfter PT7S and `stop`
+# (fixtures/R16.3/sequence.xml). The viewer pauses at 2 s: A 2-6 s, B from
+# 6 s; B's beacon at 2 s fires at 8 s, 2 s after B's render. The viewer
+# dismisses at 9.5 s: 7.5 s into the slot, 3.5 s into B, so the slot is
+# dismissible (the delay runs from A's render) and B leaves; the paused frame
+# stays until the resume at 11 s. A Player that times B's beacons from the
+# slot's start fires B's 2 s beacon at B's render; one that restarts the
+# dismissal delay with B refuses the dismissal and shows B to 10 s.
+format: sgai-scenario/1
+criterion: R16.3
+criterion_sha256: 5a0b62de9f4c8898d9bcb83c025af097f6e8996fad456109d7f7479e099c6630
+timescale: 1000
+tolerance: 250
+play_from: 0
+observe_until: 13000
+entry: behaviour/fixtures/R16.3/main.mpd
+fixtures:
+  - {path: behaviour/fixtures/R16.3/main.mpd, class: publisher-mpd}
+  - {path: behaviour/fixtures/R16.3/sequence.xml, class: overlay-list}
+player_capabilities:
+  D4: {sgai-video-decoders: 1, sgai-image-over-video: 1, sgai-html-over-video: 0, sgai-custom-layout: 0, sgai-ad-audio: 0}
+sends_capabilities: []
+aps:
+  - {url: "https://aps.example.com/b/r16-3/pause", status: 200, document: behaviour/fixtures/R16.3/sequence.xml}
+actions:
+  - {at: 2000, do: pause}
+  - {at: 9500, do: dismiss}
+  - {at: 11000, do: resume}
+
+outcomes:
+  D4:
+    summary: >-
+      Decides "An ad's beacons are measured from the start of its stretch; the
+      dismissal delay, from the start of the slot": A 2-6 s and B from 6 s,
+      each firing its beacons from its own render; the dismissal at 9.5 s
+      (7.5 s into the slot, 3.5 s into B) is honoured; the paused frame to
+      the resume at 11 s.
+    requests:
+      - {at: {from: 0, to: 2000}, url: "https://aps.example.com/b/r16-3/pause", query: {sgai-allowed-layouts: pause-fullscreen}, answered_by: behaviour/fixtures/R16.3/sequence.xml}
+    selection:
+      - opportunity: {fixture: behaviour/fixtures/R16.3/main.mpd, event_id: "1"}
+        result: presented
+        presented:
+          - {candidate: &a {fixture: behaviour/fixtures/R16.3/sequence.xml, index: 1}, option: {index: 1}, layout: pause-fullscreen}
+          - {candidate: &b {fixture: behaviour/fixtures/R16.3/sequence.xml, index: 2}, option: {index: 1}, layout: pause-fullscreen}
+    presentation:
+      - {start: 0, end: 2000, layout: none, shows: [{element: primary, from: 0}]}
+      - {start: 2000, end: 6000, layout: pause-fullscreen, shows: [{element: ad, candidate: *a, option: {index: 1}}]}
+      - {start: 6000, end: 9500, layout: pause-fullscreen, shows: [{element: ad, candidate: *b, option: {index: 1}}]}
+      - {start: 9500, end: 11000, layout: none, shows: [{element: primary, from: 2000}], note: "dismissed: the paused frame"}
+      - {start: 11000, end: 13000, layout: none, shows: [{element: primary, from: 2000}]}
+    beacons:
+      - {at: 2000, fixture: behaviour/fixtures/R16.3/sequence.xml, candidate: *a, id: "1", url: "https://t.example.com/r16-3-3/a-imp"}
+      - {at: 4000, fixture: behaviour/fixtures/R16.3/sequence.xml, candidate: *a, id: "2", url: "https://t.example.com/r16-3-3/a-at-2s"}
+      - {at: 6000, fixture: behaviour/fixtures/R16.3/sequence.xml, candidate: *b, id: "1", url: "https://t.example.com/r16-3-3/b-imp"}
+      - {at: 8000, fixture: behaviour/fixtures/R16.3/sequence.xml, candidate: *b, id: "2", url: "https://t.example.com/r16-3-3/b-at-2s"}

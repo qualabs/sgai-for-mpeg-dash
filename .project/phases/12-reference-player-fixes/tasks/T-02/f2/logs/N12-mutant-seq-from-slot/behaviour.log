@@ -1,0 +1,5 @@
+PASS            R16.3-3 D4                   requests      1 request(s) as expected
+PASS            R16.3-3 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R16.3-3 D4                   presentation  5 segment(s) as expected; startup 222 before the first frame
+FAIL            R16.3-3 D4                   beacons       beacons[3] https://t.example.com/r16-3-3/b-at-2s (@id 2) expected at 8000 (its ad observed from 6062, written 6000); observed at 6067; unexpected beacon https://t.example.com/r16-3-3/b-at-2s at 6067
+exit 1: PASS 3  FAIL 1  NOT_VERIFIABLE 0; wall 15.6 s; content 0.0 s (0 ffmpeg runs, 2 cuts from the cache), players 14.4 s

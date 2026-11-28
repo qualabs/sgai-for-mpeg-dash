@@ -1,0 +1,6 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N12-mutant-dismiss-per-ad --reference /run/user/1000/cto/t02f2-20261127194846-21689/mut/dismiss-per-ad --vector spec-source/behaviour/R16.3-3.yaml
+ 01:14:16 up 15 days,  7:09,  0 users,  load average: 3.07, 3.64, 3.84
+3 PASS, 1 FAIL
+FAIL R16.3-3 D4 presentation | expected: observed a change at 10056 from pause-fullscreen [ad behaviour/fixtures/R16.3/sequence.xml:#2 option #1] to none [primary (paused)], which the vector does not have; presentation[3] expected a chang... | observed: none observed within 250 (on screen: pause-fullscreen [ad behaviour/fixtures/R16.3/sequence.xml:#2 option #1] from 6056); presentation[3] 9500..11000 expected none [primary from 2000]; observed pau... | log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N12-mutant-dismiss-per-ad/behaviour.log:3
+exit 1; wall 15.8 s; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N12-mutant-dismiss-per-ad/behaviour.log
+exit 1

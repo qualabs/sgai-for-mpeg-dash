@@ -1,0 +1,7 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N12-mutant-cut-late --reference /run/user/1000/cto/t02f2-20261127194846-21689/mut/cut-late --vector spec-source/behaviour/R16.3-2.yaml
+ 01:11:26 up 15 days,  7:06,  0 users,  load average: 4.25, 3.86, 3.94
+6 PASS, 2 FAIL
+FAIL R16.3-2 D1 beacons | expected: (see log) | observed: unexpected beacon https://t.example.com/r16-3-2/mid at 72006; unexpected beacon https://t.example.com/r16-3-2/complete at 72006 | log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N12-mutant-cut-late/behaviour.log:4
+FAIL R16.3-2 D4 beacons | expected: (see log) | observed: unexpected beacon https://t.example.com/r16-3-2/mid at 72013; unexpected beacon https://t.example.com/r16-3-2/complete at 72013 | log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N12-mutant-cut-late/behaviour.log:8
+exit 1; wall 152.9 s; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N12-mutant-cut-late/behaviour.log
+exit 1
