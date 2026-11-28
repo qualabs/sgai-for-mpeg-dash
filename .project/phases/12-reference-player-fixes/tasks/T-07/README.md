@@ -203,3 +203,28 @@ engaged in every job — the stall's wall length and where (from the record's
 clock points): D1 1001 ms at 45 015, D3 1279 ms at 45 016, [seek-to-1015] D1
 483 ms at 5004, D3 506 ms at 5044, [dismiss-then-rewind] D1 1299 ms at
 45 014, D3 1024 ms at 45 021; no transition hold in any.
+
+## Definition of done, job by job
+
+| Job | Condition that reproduced it on HEAD | Cause | Fix | 3/3 after, same condition | 1 s delay injected, same condition |
+|---|---|---|---|---|---|
+| UC-21 D3 (and [seek-to-1015] D1/D3, [dismiss-then-rewind] D1) | 8 busy loops (`load8-1`) | harness: a seek inside the primary was a transition (cause 3) | stall rule, `sgai-clock.js` | **PASS 3/3**: `fix2-uc21-load8-1` (D1+D3, 24 PASS), `-2`, `-3` (D3, 12 PASS each) | **FAIL**: `mut-m2-uc21-load8` (overlay execution 1 s late, `m2-overlay`): D3 and [dismiss-then-rewind] D3 red (overlay at 10 548 / 10 482) |
+| R40.3-2 D1 (draft with `alternative`) | 4 busy loops: break requested at 6972 (`head-load4-1`); throttle 8 ×3: ad 344–442 ms late | 1: harness, `aps` delay on wall (fixed). 2: the switch to a late alternative with the primary held on screen, counted by the clock's contract | 1: `sessionDelay`. 2: none (see cause 2) | **No**: `fix1-r403-load4-{1,2,3}` FAIL ×3 (`requests` now PASS; ad at 8666 / 8519 / 8731) | quiet: `mut-m1-r403-quiet` FAIL (ad at 9026) vs `after-r403-quiet` 4 PASS |
+| UC-17 D1 (and D3) | 8 busy loops: `complete` never, a second resolution | `@validFor` on real time while the machine ran 3.4× slow (cause 4) | none: the reference is right | not applicable | not run |
+| R28.1-1 D1 [no-activation] | **not reproduced** (throttle 4 ×3, throttle 8 ×3, 4 loops, 8 loops) | — | — | — | — |
+| UC-08 D1/D2 `presentation` | **not reproduced** (D1: throttle 8, 4 loops, 8 loops; D2: throttle 8, 8 loops) | — | — | — | — |
+| UC-12 D1 | **not reproduced** (throttle 8, 4 loops, 8 loops) | — | — | — | — |
+
+On the UC-21 mutant: in [seek-to-1015] D3 the injected second elapsed while
+the primary was still seeking (the seek took ~1100 ms of wall), so the
+overlay came back with the content and the job passed (5 PASS). That is what
+the clock's stall says (the viewer saw the overlay and the content appear
+together), and it is the limit of this reference case: a Player delay
+shorter than a stall it overlaps is not visible on the session clock. In the
+main run and [dismiss-then-rewind] the second is not covered by a stall and
+both are red. Under that load 1 s of wall was ~0.5 s of session, which is
+why the overlay is ~500 ms late and not 1000.
+
+UC-21 D3's FAIL handed over by T-03 (the first overlay at 10 342, no seek
+involved) is a different failure from the one reproduced here; it did not
+recur in any run of this task (first overlay at 10 011 in `load8-1`).

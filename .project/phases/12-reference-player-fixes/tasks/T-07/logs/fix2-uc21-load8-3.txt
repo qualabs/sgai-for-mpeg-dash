@@ -1,0 +1,7 @@
+# under 8 busy python loops (load generator, stopped by PID)
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-07/logs/fix2-uc21-load8-3 --save-raw /run/user/1000/cto/t07-202611280829-17794/fix2-uc21-load8-3.json --class D3 --only UC-21
+ 11:27:29 up 15 days, 17:22,  0 users,  load average: 5.82, 7.17, 8.22
+12 PASS, 3 NOT_VERIFIABLE
+exit 0; wall 646.3 s; full log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/fix2-uc21-load8-3/behaviour.log
+exit 0
+ 11:38:19 up 15 days, 17:33,  0 users,  load average: 7.09, 6.93, 7.57
