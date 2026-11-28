@@ -1,0 +1,32 @@
+$ for t in bin/test_*.py; do uv run -q --no-project --with lxml==6.1.3 --with pyyaml==6.0.3 --with jsonschema==4.25.1 python3 -B "$t"; done
+0 bin/test_apply_spec_patch.py | Ran 35 tests in 3.069s | OK
+0 bin/test_assemble_spec.py | Ran 15 tests in 7.523s | OK
+0 bin/test_behaviour_compare.py | Ran 161 tests in 0.416s | OK
+0 bin/test_behaviour_harness.py | Ran 104 tests in 7.497s | OK
+0 bin/test_behaviour_opt_in.py | Ran 11 tests in 10.676s | OK
+0 bin/test_behaviour_summary.py | Ran 15 tests in 0.002s | OK
+0 bin/test_check_behaviour.py | Ran 62 tests in 117.616s | OK
+0 bin/test_check_context_interfaces.py | Ran 19 tests in 2.226s | OK
+0 bin/test_check_incremental.py | Ran 15 tests in 0.174s | OK
+0 bin/test_check_promotable_conformance.py | Ran 5 tests in 0.974s | OK
+0 bin/test_check_promotable_flags.py | Ran 1 test in 0.000s | OK
+0 bin/test_check_scenarios.py | Ran 84 tests in 83.510s | OK
+0 bin/test_check_trace.py | Ran 38 tests in 0.716s | OK
+0 bin/test_compare_candidates.py | Ran 11 tests in 0.875s | OK
+0 bin/test_conformance_core.py | Ran 9 tests in 1.066s | OK
+0 bin/test_conformance_dash.py | Ran 6 tests in 0.586s | OK
+0 bin/test_conformance_players.py | Ran 6 tests in 24.045s |   P-INSERT-shaka PASS xml#39 (line 5189) broken: InsertPresentation at 900 s; ad-cue-points-changed cue starts seen [900]; insert-scheme timeline regions 1; ad events none
+0 bin/test_conformance_source.py | Ran 32 tests in 10.786s | OK
+0 bin/test_conformance_spec.py | Ran 63 tests in 8.427s | OK
+0 bin/test_gen_syntax_tables.py | Ran 37 tests in 9.208s | OK
+0 bin/test_lint_spec.py | Ran 32 tests in 1.969s | OK
+0 bin/test_measure_run.py | Ran 4 tests in 0.650s | OK
+0 bin/test_name_candidates.py | Ran 22 tests in 2.676s | OK
+0 bin/test_promote.py | Ran 6 tests in 0.093s | OK
+0 bin/test_reference_legacy.py | Ran 14 tests in 0.796s | OK
+0 bin/test_step_inputs.py | Ran 8 tests in 0.124s | OK
+0 bin/test_strip_legacy_annotations.py | Ran 9 tests in 3.636s | OK
+0 bin/test_validate.py | Ran 34 tests in 15.860s | OK
+0 bin/test_validation_summary.py | Ran 13 tests in 0.965s | OK
+0 bin/test_walk_batches.py | Ran 9 tests in 0.009s | OK
+files 30, non-zero 0

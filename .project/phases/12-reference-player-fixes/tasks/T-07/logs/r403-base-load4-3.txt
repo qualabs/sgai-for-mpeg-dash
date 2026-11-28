@@ -1,0 +1,9 @@
+# under 4 busy python loops (load generator, stopped by PID)
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-base-load4-3 --save-raw /run/user/1000/cto/t07b-202611281328-8348/base-load4-3.json --class D1 --vector spec-source/behaviour/R40.3-2.yaml
+ 13:31:09 up 15 days, 19:26,  0 users,  load average: 4.45, 3.53, 3.80
+2 PASS, 2 FAIL
+FAIL R40.3-2 D1 presentation | expected: observed a change at 8328 from none [primary (paused)] to linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd], which the vector does not have | observed: observed a change at 12342 from linear [alternative behaviour/fixtures/R40.3/r40-3-2-alt.mpd] to none [primary], which the vector does not have; presentation[2] expected a change at 12000 to none [... | log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-base-load4-3/behaviour.log:3
+FAIL R40.3-2 D1 beacons | expected: beacons[0] https://t.example.com/r40-3-2/imp (@id 1) expected at 8000 | observed: observed at 8320; unexpected beacon https://t.example.com/r40-3-2/imp at 8320 | log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-base-load4-3/behaviour.log:4
+exit 1; wall 24.5 s; full log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/r403-base-load4-3/behaviour.log
+exit 1
+ 13:31:35 up 15 days, 19:26,  0 users,  load average: 6.40, 4.07, 3.97

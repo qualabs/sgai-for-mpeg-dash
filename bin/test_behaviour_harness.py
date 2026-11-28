@@ -239,12 +239,6 @@ class TransitionHold(unittest.TestCase):
         self.assertEqual(out, [0, 1000, 1000, 2000, 2000, 2100])
         self.assertEqual(holds, [[1000, 1000, 400, 400], [2400, 2000, 600, 600]])
 
-    def test_something_shown_is_not_a_transition(self):
-        # an image takeover (a surface, no video) and the content held by the Player
-        img = {"videos": [vid("primary", 5, shown=False)], "surfaces": 1}
-        held = {"videos": [vid("primary", 5, paused=True)], "surfaces": 1}
-        for st in (img, held):
-            self.assertEqual(run_clock_holds("presentation", [[0, st], [700, st]]), ([0, 700], []))
 
     def test_the_longest_hold_is_a_note(self):
         obs = {"clock": {"holds": [[1000, 900, 300, 300], [5000, 4800, 1000, 1450], [9000, 8700, 50, 50]]}}
@@ -257,6 +251,96 @@ class TransitionHold(unittest.TestCase):
     def test_wall_mode_never_holds(self):
         out, holds = run_clock_holds("wall", [[0, ad_on(0)], [1000, ad_on(1.0)], [1500, blank()], [2000, blank()]])
         self.assertEqual((out, holds), ([0, 1000, 1500, 2000], []))
+
+
+# the primary (id 1) plays to 8 s, the Player pauses it there and starts a
+# linear presentation (id 2): `nxt` puts its <video> on the page, with no frame
+def playing(t):
+    return {"videos": [vid("primary", t)], "surfaces": 1}
+
+
+def held(nxt=True, paused=False, ad_paused=False):
+    vs = [vid("primary", 8.0, paused=True)]
+    return {"viewerPaused": paused,
+            "videos": vs + ([vid("ad", 0, shown=False, paused=ad_paused)] if nxt else []), "surfaces": 1}
+
+
+def switched(t):
+    return {"videos": [vid("primary", 8.0, shown=False, paused=True), vid("ad", t)], "surfaces": 1}
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class HeldFrame(unittest.TestCase):
+    """The primary's last frame held on screen while the Player starts
+    another presentation (a linear <video> on the page with no frame yet):
+    a transition, as a blank one. Anything else shown keeps its rule."""
+    PLAY = [[0, playing(7.0)], [1000, playing(8.0)]]
+
+    def test_a_held_frame_before_the_next_presentation_is_held(self):
+        out, holds = run_clock_holds("presentation", self.PLAY + [[1400, held()], [1900, held()],
+                                                                  [2000, switched(0.1)], [3000, switched(1.1)]])
+        self.assertEqual(out, [0, 1000, 1000, 1000, 1100, 2100])
+        self.assertEqual(holds, [[1000, 1000, 900, 900]])
+
+    def test_the_next_one_started_or_not_yet(self):
+        # the linear <video> paused (not yet told to play) or playing: either
+        # is the next presentation on its way
+        for ad_paused in (True, False):
+            out, _ = run_clock_holds("presentation", self.PLAY + [[1500, held(ad_paused=ad_paused)]])
+            self.assertEqual(out, [0, 1000, 1000])
+
+    def test_past_the_bound_runs_on_wall(self):
+        out, holds = run_clock_holds("presentation", self.PLAY + [[2000, held()], [2600, held()],
+                                                                  [2700, switched(0.1)]])
+        self.assertEqual(out, [0, 1000, 1000, 1600, 1700])
+        self.assertEqual(holds, [[1000, 1000, 1000, 1600]])
+
+    def test_held_then_blank_is_one_transition(self):
+        # the Player hides the primary before the next one has its frame: the
+        # same switch, one bound
+        blank_ = {"videos": [vid("primary", 8.0, shown=False, paused=True), vid("ad", 0, shown=False)],
+                  "surfaces": 0}
+        out, holds = run_clock_holds("presentation", self.PLAY + [[1600, held()], [2300, blank_],
+                                                                  [2400, switched(0.1)]])
+        self.assertEqual(out, [0, 1000, 1000, 1300, 1400])
+        self.assertEqual(holds, [[1000, 1000, 1000, 1300]])
+
+    def test_once_the_next_one_shows_it_is_over(self):
+        # the next presentation has its frame while the held one is still on
+        # screen (one tick, before the Player hides the primary): not a
+        # transition any more
+        both = {"videos": [vid("primary", 8.0, paused=True), vid("ad", 0.1)], "surfaces": 2}
+        out, holds = run_clock_holds("presentation", self.PLAY + [[1400, held()], [1500, both]])
+        self.assertEqual(out, [0, 1000, 1000, 1100])
+        self.assertEqual(holds, [[1000, 1000, 400, 400]])
+
+    def test_held_with_nothing_starting_is_wall(self):
+        # no linear <video> on the page (an execution failing before its
+        # document, the content held for anything else): the content held by
+        # the Player, wall time, as before; the primary resuming is no change
+        out, holds = run_clock_holds("presentation", self.PLAY + [[1500, held(nxt=False)],
+                                                                  [2500, held(nxt=False)], [2600, playing(8.1)]])
+        self.assertEqual((out, holds), ([0, 1000, 1500, 2500, 2600], []))
+
+    def test_a_viewer_pause_is_wall(self):
+        # R36.8: the viewer paused, a frame held, whatever is on the page
+        out, holds = run_clock_holds("presentation", self.PLAY + [[1500, held(paused=True)],
+                                                                  [3000, held(paused=True)]])
+        self.assertEqual((out, holds), ([0, 1000, 1500, 3000], []))
+
+    def test_an_image_in_place_of_the_content_is_wall(self):
+        # an image takeover (a surface, the primary covered), with or without
+        # a linear <video> waiting hidden on the page
+        for nxt in (False, True):
+            img = {"videos": [vid("primary", 5, shown=False, paused=True)]
+                   + ([vid("ad", 0, shown=False)] if nxt else []), "surfaces": 1}
+            self.assertEqual(run_clock_holds("presentation", [[0, img], [700, img]]), ([0, 700], []))
+
+    def test_a_preloaded_one_under_a_playing_primary_is_nothing(self):
+        # a linear <video> preloaded hidden while the primary plays: the primary drives
+        st = lambda t: {"videos": [vid("primary", t), vid("ad", 0, shown=False, paused=True)],  # noqa: E731
+                        "surfaces": 1}
+        self.assertEqual(run_clock_holds("presentation", [[0, st(1.0)], [500, st(1.5)]]), ([0, 500], []))
 
 
 def seeking(visible=True, paused=False, t=45.0):

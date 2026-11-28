@@ -53,12 +53,17 @@ outcome for a class the UC does not state is a finding.
   while it has taken over the screen. It advances with wall-clock time while
   the viewer has paused (a pause has no media time) and while what is shown
   has none (an image or HTML ad in place of the content, the content held
-  by the Player). It stands still in a transition: while the viewer has
-  not paused and nothing is shown in place of the content (one presentation
-  has ended and the next has not shown its first frame), up to 1000 ms per
-  transition, and runs on wall-clock time past that bound, so the time a
-  Player takes to switch is not presented time, as its start-up is not, and
-  a Player that shows nothing for longer is still late. A stall stands it
+  by the Player with no other presentation starting). It stands still in a
+  transition: while the viewer has not paused, one presentation has ended
+  and the next has not shown its first frame, and what is on screen is
+  nothing in place of the content or the primary content's last frame held
+  (not advancing) while the Player starts the next presentation (its video
+  is on the page, with no frame yet); up to 1000 ms per transition, and
+  runs on wall-clock time past that bound, so the time a Player takes to
+  switch is not presented time, as its start-up is not, and a Player that
+  switches for longer is still late. The clock cannot know what follows: a
+  presentation put on the page and dropped before its first frame was a
+  transition all the same. A stall stands it
   still, and a seek's jump is not an advance. So a Player on a slow machine is judged by what it presented and
   when in that presentation, not by how late the machine ran; a Player that
   shows something at the wrong point of the presentation is still late on

@@ -1,0 +1,43 @@
+## rule removed (held frame on wall)
+- "return { kind: 'hold', why: 'transition-held' };" -> "return { kind: 'wall', why: 'no-playing-video' };"
+- FAILED (failures=5)  (5 red)
+  - HeldFrame.test_a_held_frame_before_the_next_presentation_is_held
+  - HeldFrame.test_held_then_blank_is_one_transition
+  - HeldFrame.test_once_the_next_one_shows_it_is_over
+  - HeldFrame.test_past_the_bound_runs_on_wall
+  - HeldFrame.test_the_next_one_started_or_not_yet
+## primary.shown dropped
+- 'if (primary && primary.shown && primary.paused\n' -> 'if (primary && primary.paused\n'
+- FAILED (failures=1)  (1 red)
+  - HeldFrame.test_an_image_in_place_of_the_content_is_wall
+## next one not shown dropped
+- "v.role === 'ad' && !v.shown)) {" -> "v.role === 'ad')) {"
+- FAILED (failures=1)  (1 red)
+  - HeldFrame.test_once_the_next_one_shows_it_is_over
+## held without a bound (a stall)
+- "return { kind: 'hold', why: 'transition-held' };" -> "return { kind: 'stall', why: 'transition-held' };"
+- FAILED (failures=4)  (4 red)
+  - HeldFrame.test_a_held_frame_before_the_next_presentation_is_held
+  - HeldFrame.test_held_then_blank_is_one_transition
+  - HeldFrame.test_once_the_next_one_shows_it_is_over
+  - HeldFrame.test_past_the_bound_runs_on_wall
+## viewer pause taken as a switch
+- 'if (state.viewerPaused) return' -> "if (state.viewerPaused && !(state.videos || []).some((v) => v.role === 'ad' && !v.shown)) return"
+- FAILED (failures=2)  (2 red)
+  - HeldFrame.test_a_viewer_pause_is_wall
+  - TransitionHold.test_viewer_pause_in_a_transition_is_wall
+## held and blank bounded apart
+- 'if (!this.hold) {' -> "if (!this.hold || d.why !== (this.why || '').split(':')[0]) {"
+- FAILED (failures=1)  (1 red)
+  - HeldFrame.test_held_then_blank_is_one_transition
+## nothing starting is enough (no next one needed)
+- "\n      && videos.some((v) => v.role === 'ad' && !v.shown)) {" -> ') {'
+- FAILED (failures=3)  (3 red)
+  - HeldFrame.test_held_with_nothing_starting_is_wall
+  - HeldFrame.test_once_the_next_one_shows_it_is_over
+  - SeekStall.test_after_the_primary_held_by_the_player_it_is_a_transition
+## a paused next one is not a switch
+- "v.role === 'ad' && !v.shown)) {" -> "v.role === 'ad' && !v.shown && !v.paused)) {"
+- FAILED (failures=1)  (1 red)
+  - HeldFrame.test_the_next_one_started_or_not_yet
+## restored: OK

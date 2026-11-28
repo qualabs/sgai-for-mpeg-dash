@@ -19,17 +19,27 @@
 //      was presented before it was the primary itself: a stall, as in 3,
 //      with no bound, since no presentation ended (a seek's jump is not an
 //      advance, and the time it takes to land is not presented either);
-//   5. else, while nothing is on screen in place of the content (no `primary`
-//      and no `ad` surface shown: one presentation has ended and the next
-//      has not shown its first frame), nothing, for at most HOLD_MS of wall
-//      time per such transition, and the wall time that passed beyond it: the
-//      Player's switching latency is not presented time, as start-up is not,
-//      and a Player that shows nothing for longer still runs late;
+//   5. else, in a transition, nothing, for at most HOLD_MS of wall time per
+//      transition, and the wall time that passed beyond it: the Player's
+//      switching latency is not presented time, as start-up is not, and a
+//      Player that switches for longer still runs late. A transition is
+//      either nothing on screen in place of the content (no `primary` and no
+//      `ad` surface shown: one presentation has ended and the next has not
+//      shown its first frame), or the primary's last frame held while
+//      another presentation starts: the primary shown and paused (not by the
+//      viewer) while an `ad` <video> is on the page with no frame yet (the
+//      Player has put the next presentation there; paused or not, since a
+//      Player tells it to play only once it is loaded);
 //   6. else the wall time that passed: an image or HTML takeover, the primary
-//      held paused by the Player.
+//      held paused by the Player with no presentation starting (an execution
+//      that fails before its document, any other hold).
 //
-// A transition is a run of consecutive ticks in case 5; a viewer pause, or
-// anything shown, ends it, and the next one has a bound of its own. Each one
+// A transition is a run of consecutive ticks in case 5, held frame and blank
+// alike (a Player that hides the primary before the next one shows is still
+// one switch); a viewer pause, or a frame of the next one, ends it, and the
+// next one has a bound of its own. The clock reads the page at each tick and
+// cannot know what follows: a presentation put on the page and dropped
+// before its first frame was a transition, bounded as a blank one is. Each one
 // is kept in `holds` as [wall ms at its start, session ms at its start, ms
 // held, ms long]. A state that does not say whether a surface is shown
 // (`surfaces` absent) is never a transition.
@@ -51,7 +61,7 @@
   const JUMP_SLACK_MS = 200;   // a media advance this much above the wall time is a jump
   const JUMP_FACTOR = 1.5;
   const SETTLE_MS = 100;       // after a change of driver, media counts at most wall time
-  const HOLD_MS = 1000;        // a transition with nothing on screen holds the clock this long at most
+  const HOLD_MS = 1000;        // a transition holds the clock this long at most
 
   // Which source drives the clock now. `state`: { viewerPaused, videos: [{ id,
   // role: 'primary' | 'ad', shown, visible, paused, time (s), rate }],
@@ -70,6 +80,11 @@
       if (ad) return { kind: 'media', id: ad.id, why: 'linear-ad' };
     }
     if (primary && primary.shown && !primary.paused) return { kind: 'media', id: primary.id, why: 'primary' };
+    // case 5, the primary's last frame held while another presentation starts
+    if (primary && primary.shown && primary.paused
+      && videos.some((v) => v.role === 'ad' && !v.shown)) {
+      return { kind: 'hold', why: 'transition-held' };
+    }
     if (primary && primary.visible === true && !primary.shown && !primary.paused && prev === 'primary') {
       return { kind: 'stall', why: 'primary-stall' };
     }

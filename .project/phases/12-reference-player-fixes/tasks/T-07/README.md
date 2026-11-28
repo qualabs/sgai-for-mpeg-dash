@@ -321,3 +321,84 @@ FAIL R40.3-2 D1 beacons | … expected at 8000 | observed: observed at 9093
 ```
 
 (`logs/r403-rest*.txt`; load average 2.5–3.0.)
+
+### Step B — the held frame before another presentation is a transition
+
+Reproduced first, with the vector of step A on the clock as it was
+(`logs/r403-base-load4-{1,2,3}.txt`, 4 busy loops): **FAIL ×3**,
+`presentation` and `beacons`, the alternative from 8394 / 8327 / 8328. From
+`base-load4-1`'s record (wall ms since load, session ms, what drove the
+clock):
+
+```
+   10880 st=8045.6 LOG linear:resolve  …/b/r40-3-2/break
+   10884 st=8049.6 PT  no-playing-video     ← the primary paused, its frame on screen
+   10902 st=8067.6 LOG linear:execute       ← the alternative's <video> is on the page
+   11279 st=8393.9 PT  linear-ad            ← its first frame: 395 ms of wall, all counted
+```
+
+The rule, decided by the coordinator (instrument rule, ADR 0103), in
+`sgai-clock.js` (`driverOf`, case 5) and `spec-source/scenarios/README.md`
+("Times"):
+
+> It advances with wall-clock time while the viewer has paused (a pause has
+> no media time) and while what is shown has none (an image or HTML ad in
+> place of the content, the content held by the Player with no other
+> presentation starting). It stands still in a transition: while the viewer
+> has not paused, one presentation has ended and the next has not shown its
+> first frame, and what is on screen is nothing in place of the content or
+> the primary content's last frame held (not advancing) while the Player
+> starts the next presentation (its video is on the page, with no frame
+> yet); up to 1000 ms per transition, and runs on wall-clock time past that
+> bound, so the time a Player takes to switch is not presented time, as its
+> start-up is not, and a Player that switches for longer is still late. The
+> clock cannot know what follows: a presentation put on the page and
+> dropped before its first frame was a transition all the same.
+
+What the page says, and nothing the module reports: the primary shown and
+paused, the viewer not paused, and an `ad`-role <video> (`ad` or
+`alternative`, `sgai.js` `clockState`) in the viewport with no frame. A
+held frame and a blank that follow each other are one transition with one
+bound. `sgai.js` needed no new field (it already reports every `ad`
+<video>, shown or not); only its comments changed.
+
+**Decided here, two edges.** (1) *A held frame not followed by a new
+presentation*: with no linear <video> on the page (an execution that fails
+before its document arrives, the primary held for anything else) it is not
+a transition — wall time, as before. One that was put on the page and
+dropped before its first frame is counted as a transition up to the bound:
+the clock reads the page at each tick and cannot know what follows, as with
+a blank transition followed by the primary. (2) *Whether the next <video>
+must already be playing*: no. Probed under the same load with the rule
+requiring it not paused (`logs/probe-notpaused-load4.txt`): FAIL, the
+alternative at 8505, because the reference tells it to play only once
+dash.js has initialised it — from the primary's pause, 298 ms ran on wall
+as `no-playing-video` and only the last 206 ms were held. With the
+<video> on the page, paused or not (`logs/probe-exists-load4.txt`): PASS,
+held 375 ms from the tick before `linear:execute`.
+
+Unit tests (`bin/test_behaviour_harness.py`, class `HeldFrame`, 9; they
+replace `TransitionHold.test_something_shown_is_not_a_transition`, whose
+image case is kept in `test_an_image_in_place_of_the_content_is_wall`):
+a held frame before the next one frozen (900 ms held), the next one paused
+or playing, past the bound on wall (1600 ms long, 1000 held), held then
+blank one transition, the next one's frame ends it, held with nothing
+starting on wall, a viewer pause on wall, an image in place of the content
+on wall with or without a hidden <video>, a preloaded <video> under a
+playing primary changes nothing.
+
+Scoped mutations of the rule (`logs/unit-mutations-held.txt`), each red:
+
+| Mutation | Red |
+|---|---|
+| rule removed (held frame on wall) | 5 |
+| `primary.shown` dropped | 1 |
+| the next one's "no frame" dropped | 1 |
+| held without a bound (a stall) | 4 |
+| a viewer pause with a switch on the page taken as a switch | 2 |
+| held and blank bounded apart | 1 |
+| no next <video> needed | 3 |
+| the next <video> must be playing | 1 |
+
+Suite (`logs/suite-held.txt`, as `SETUP.md` runs it under `uv`): 30 files,
+0 non-zero; `test_behaviour_harness.py` 104 tests.

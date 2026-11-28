@@ -1,0 +1,7 @@
+# under 4 busy python loops (load generator, stopped by PID)
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-07/logs/probe-exists-load4 --save-raw /run/user/1000/cto/t07b-202611281328-8348/probe-ex.json --class D1 --vector spec-source/behaviour/R40.3-2.yaml
+ 13:32:53 up 15 days, 19:28,  0 users,  load average: 4.92, 3.90, 3.90
+4 PASS
+exit 0; wall 26.2 s; 1 note(s) in the log; full log: .project/phases/12-reference-player-fixes/tasks/T-07/logs/probe-exists-load4/behaviour.log
+exit 0
+ 13:33:20 up 15 days, 19:28,  0 users,  load average: 7.39, 4.56, 4.13
