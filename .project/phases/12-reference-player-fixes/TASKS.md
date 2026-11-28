@@ -4,11 +4,11 @@
 | ---- | ----------------------------------------------------------------------------------------- | ------- | ----- | ---- | -------- |
 | T-01 | `context/` dice lo que el líder decidió en N-1 a N-12, con las citas y hashes al día       | done | agent | —    | `tasks/T-01/README.md` |
 | T-02 | Cada decisión tiene el test o vector que la cubre, visto fallar                           | done | agent | —    | `tasks/T-02/f1/README.md`, `tasks/T-02/f2/README.md` |
-| T-03 | La referencia toma la lectura decidida en cada punto                                       | in-progress | agent | —    | —        |
+| T-03 | La referencia toma la lectura decidida en cada punto                                       | done | agent | —    | `tasks/T-03/README.md` |
 | T-04 | La clase legacy es el dash.js fijado con el lineal de la 6ta                               | done | agent | —    | `tasks/T-04/README.md` |
 | T-05 | Los vectores mal escritos dicen lo que dicta el texto                                     | done | agent | —    | `tasks/T-05/README.md` |
 | T-06 | El formato dice capacidades por clase, la alternativa, los campos SHOULD y la media defectuosa | done | agent | —    | `tasks/T-06/README.md` |
-| T-07 | Los 3 jobs inestables dan el mismo veredicto cargados que solos                           | pending | agent | —    | —        |
+| T-07 | Los 3 jobs inestables dan el mismo veredicto cargados que solos                           | in-progress | agent | —    | —        |
 | T-08 | Los casos que tocó la fase y los controles lineales corrieron, con el antes y el después  | pending | agent | —    | —        |
 | T-09 | El proyecto lee la guía IAB de la v2.0 final, fijada a un commit                          | done | agent | —    | `tasks/T-09/README.md` |
 | T-10 | Cierre: REPORT.md (Mode D), LOG y validador                                               | pending | agent | —    | —        |
@@ -162,6 +162,13 @@ repo: se citan oraciones.
 - **Definition of done:** los tests de T-02 pasan; E1–E18 pasan; los jobs de
   los criterios que tocó cada cambio dan el mismo veredicto que antes o mejor.
 - **nivel de verificación:** alto. Es el juez de la batería.
+- **post-ejecución:** 2026-11-28, los vectores de borde E1, E3–E18 se
+  regeneraron con `alternative` (N-10 cambió la marca), sin cambiar ningún
+  tiempo esperado; N-9 en dos pasos (la demora tal como se reproduce, no la
+  objetivo de dash.js). La precarga de N-2 no la distingue ningún test con
+  la máquina tranquila: es un MAY (R36.1), y sólo se ve en el log del módulo
+  y bajo carga. R4.12-1 no falla en un Player con su propia tolerancia al
+  final del aviso, que es conforme: mide el `complete`.
 
 ## T-04 — Legacy es un Player de la 6ta
 
@@ -240,7 +247,8 @@ repo: se citan oraciones.
 ## T-07 — Sin inestables
 
 - **Objective:** R40.3-2 D1, R28.1-1 D1 [no-activation] y UC-12 D1, y los
-  que T-05 encontró (UC-08 D1/D2 `presentation`, UC-17 D1 `beacons`), dan el
+  que encontraron T-05 (UC-08 D1/D2 `presentation`, UC-17 D1 `beacons`) y
+  T-03 (UC-21 D3 `presentation`), dan el
   mismo veredicto con la máquina cargada que solos.
 - **What it must cover:** D-4. Reproducir el FAIL (`--cpu-throttle N`, o carga
   propia bajada por su PID), encontrar dónde entra tiempo de pared en el reloj
