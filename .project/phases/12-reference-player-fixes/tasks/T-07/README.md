@@ -79,3 +79,39 @@ After, same load (`fix1-r403-load4-3`):
    4584 st=2005  REQ aps …/b/r40-3-2/w 404
   13087 st=8027  LOG nonlinear:resolve-failed "HTTP 404"   ← on time
   13099 st=8039  REQ document …/b/r40-3-2/break
+  13207 st=8147  LOG linear:execute
+  13800 st=8740  LOG linear:started  gapMs 592  ← the ad's first frame
+```
+
+R40.3-2's `requests` field passes after the fix; its `presentation` and
+`beacons` still fail under the same load (`fix1-r403-load4-{1,2,3}`: ad from
+8666 / 8519 / 8731), which is cause 2.
+
+## Cause 2 (R40.3-2): the switch to a late alternative, with the primary held on screen
+
+What is left is the time between the decision to execute (8028) and the
+alternative's first frame (8740). In it the reference holds the primary
+paused on screen (`execute()` pauses the main <video> before resolving and
+starting the alternative; its frame stays visible until `onPartPlaying`), and
+the session clock runs on wall time there by its contract: README "Times"
+lists "the content held by the Player" among what advances with wall-clock
+time, and `test_behaviour_harness.py` `TransitionHold.test_something_shown_is_not_a_transition`
+pins it (`held = primary paused, shown`). The transition rule (≤ 1000 ms not
+counted) applies only when nothing is shown.
+
+What the time is: the alternative MPD's fetch (~10–90 ms) and the start of a
+second dash.js MediaPlayer on it, up to its first frame (`gapMs` 250 at
+throttle 8, 372–592 under 4 busy loops; on a quiet machine the job passes).
+It cannot be moved earlier inside R40.3: the alternative may not be resolved
+while the superseding window is pending (`addSuppressor`), and the vector
+requires the break request at 8000, so there is nothing to preload before the
+window fails. It is CPU work of the Player, on the clock by the contract.
+
+**Not fixed, not loosened.** Whether a primary frozen during a switch is
+"content held" (counted) or "a transition" (not counted up to 1 s) is the
+clock contract's call, not this task's (the README and the test that pins it
+are outside its ownership); the README's own words describe both ("one
+presentation has ended and the next has not shown its first frame" vs "the
+content held by the Player"). Hiding the primary during the switch in the
+reference would pass the job by changing what the viewer sees to suit the
+instrument; not done.
