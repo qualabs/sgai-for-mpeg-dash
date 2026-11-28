@@ -151,9 +151,12 @@ holds [[111195, 45007.1, 1000, 1306]]
 While the primary seeks, Chromium reports no frame (`readyState` < 2), so
 the adapter saw nothing shown, and the clock took it for a **transition**
 (one presentation ended, the next not yet on screen), held 1000 ms and ran
-wall time after. Under load the seek took 1306 ms (UC-21 D2), 1012 and
-2507 ms ([dismiss-then-rewind] D1), and the 306–1507 ms past the bound
-moved everything after the seek late. But no presentation ended: it is the
+wall time after. Under load the seek took 1306 ms (UC-21 D3), 1012 ms (D2)
+and 2507 ms ([dismiss-then-rewind] D1), and what passed the bound moved
+everything after the seek late. In [seek-to-1015] the seek lands inside the
+overlay window: the overlay stayed on screen while the primary had no frame,
+so it was not even a transition but case 6, wall time from the first
+millisecond (`no-playing-video` from 5045 to 5542 in D1). But no presentation ended: it is the
 primary waiting for data inside its own presentation, which the README
 calls a stall ("A stall stands it still, and a seek's jump is not an
 advance").
@@ -193,3 +196,10 @@ ahead stays usable) holds only when the session runs at real speed. Making
 `@validFor` run on presented time would make the reference wrong to pass the
 job; not done. The T-05 FAIL of the same job (`complete` 660–2469 ms late)
 did not recur in any condition here.
+
+After the fix, same condition (`fix2-uc21-load8-1`, UC-21 D1 and D3, main
+and both variants): **24 PASS, 6 NOT_VERIFIABLE** (`audio`), and the rule
+engaged in every job — the stall's wall length and where (from the record's
+clock points): D1 1001 ms at 45 015, D3 1279 ms at 45 016, [seek-to-1015] D1
+483 ms at 5004, D3 506 ms at 5044, [dismiss-then-rewind] D1 1299 ms at
+45 014, D3 1024 ms at 45 021; no transition hold in any.

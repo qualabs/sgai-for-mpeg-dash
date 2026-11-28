@@ -1,0 +1,2 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-07/logs/fix2-uc21-load8-2 --save-raw /run/user/1000/cto/t07-202611280829-17794/fix2-uc21-load8-2.json --class D3 --only UC-21
+ 11:14:52 up 15 days, 17:10,  0 users,  load average: 8.72, 10.48, 9.43
