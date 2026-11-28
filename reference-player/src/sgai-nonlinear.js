@@ -82,6 +82,12 @@
 //   is usually held when the viewer pauses. A pause that finds no usable
 //   document keeps the paused frame on screen until an ad renders, and one
 //   whose resolution never comes stays a pause with no ad (R36.8);
+// - the windows of an alternative presentation are resolved ahead, from PT −
+//   offset of where that presentation stands, while it is preloaded, and
+//   executed only once it is on screen (R40.6, PLY-51); one whose start is
+//   that presentation's first frame (it starts at or within EPS of PT) is
+//   reached by playing, not entered late: its slot timeline begins at PT, so
+//   a candidate as long as the window completes (UC-14);
 // - an overlay suspended by a pause ad stays suspended until the resume
 //   (R17.1, R17.2), also when the pause ad ends first and the paused frame is
 //   left;
@@ -616,10 +622,16 @@
       const linear = this.ref.linear;
       for (const tl of this.timelines.slice()) {
         if (!tl.live()) { this.dropTimeline(tl); continue; }
-        // An alternative's windows run while it is on screen (PLY-51).
-        if (!tl.main && !(tl.part && tl.part.shown)) continue;
         if (!tl.ready() || tl.video.readyState < 1) continue;
         const php = tl.time();
+        // An alternative's windows run while it is on screen (PLY-51); while
+        // it is preloaded they are only resolved ahead, from PT − offset of
+        // where it stands, as the main presentation's are (PLY-6), so that a
+        // window open at its first frame has its document then.
+        if (!tl.main && !(tl.part && tl.part.shown)) {
+          if (tl.part) for (const chain of tl.chains.overlay) this.resolveAhead(chain, php);
+          continue;
+        }
         const over = tl.main && !!(linear && linear.active);
         // R34.6: the playhead in a window's range is an execution of it,
         // also one that presents nothing; the held document has served it.
@@ -676,10 +688,16 @@
       if (tl.main && this.ref.linear && this.ref.linear.gated) return;
       if (w.doc && (this.usable(w, php) || w.doc.fresh)) {
         // §3.1: an overlay's slot timeline is the timeline of the content it
-        // is composited over, so a window fired on the tick that crossed its
-        // start begins at PT, not at the tick (the beacon at the candidate's
-        // end would otherwise fall past the span's end by the tick's lag).
-        w.lateBy = before !== undefined && before < w.PT && php - w.PT <= MAX_STEP ? php - w.PT : 0;
+        // is composited over, so a window whose start the content reached by
+        // playing begins at PT, not at the tick that saw it (the beacon at the
+        // candidate's end would otherwise fall past the span's end by the
+        // tick's lag; R4.12's tolerance). Reached by playing: the tick before
+        // saw the playhead before PT, or, for a window of an alternative
+        // presentation, that presentation started at or before PT (its first
+        // frame is PT when it starts there; ADR 0096, UC-14). Anything else is
+        // a late execution (a join or a seek into the range, R34).
+        const reached = before !== undefined ? before < w.PT : !!tl.part && tl.part.fromT <= w.PT + EPS;
+        w.lateBy = reached && php - w.PT <= MAX_STEP ? Math.max(0, php - w.PT) : 0;
         this.fire(w);
         return;
       }
@@ -688,6 +706,15 @@
       this.resolve(w, w.doc ? 'expired at the opportunity' : 'at the opportunity').then((r) => {
         if (r.failed) this.fail(w, r.failed); else r.fresh = true;
       });
+    }
+
+    // The current window of a chain, resolved ahead while the presentation
+    // that declares it is preloaded (tick).
+    resolveAhead(chain, php) {
+      if (chain.windows.some((w) => w.executed)) return;
+      const w = chain.windows.find((x) => !x.failed);
+      if (!w || w.doc || w.inflight || php >= w.end - EPS || php < w.PT - w.ERT - 1e-6) return;
+      this.resolve(w, 'early').then((r) => { if (r.failed) this.fail(w, r.failed); });
     }
 
     fail(w, reason) {
