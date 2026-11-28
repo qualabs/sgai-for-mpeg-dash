@@ -32,21 +32,15 @@ outcomes:
         event_id: '1'
       result: presented
       presented:
-      - candidate:
-          fixture: fixtures/rep.mpd
-          id: rep
-        option: null
+      - document: fixtures/rep.mpd
         layout: linear
     presentation:
     - start: 0
       end: 6000
       layout: linear
       shows:
-      - element: ad
-        candidate:
-          fixture: fixtures/rep.mpd
-          id: rep
-        option: null
+      - element: alternative
+        document: fixtures/rep.mpd
     - start: 6000
       end: 8000
       layout: none

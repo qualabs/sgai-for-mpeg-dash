@@ -38,10 +38,7 @@ outcomes:
         event_id: '1'
       result: presented
       presented:
-      - candidate:
-          fixture: fixtures/rep-end.mpd
-          id: rep-end
-        option: null
+      - document: fixtures/rep-end.mpd
         layout: linear
     presentation:
     - start: 0
@@ -54,11 +51,8 @@ outcomes:
       end: 8000
       layout: linear
       shows:
-      - element: ad
-        candidate:
-          fixture: fixtures/rep-end.mpd
-          id: rep-end
-        option: null
+      - element: alternative
+        document: fixtures/rep-end.mpd
     - start: 8000
       end: 10000
       layout: none

@@ -23,14 +23,24 @@ def prim(start, end, frm, note=None):
     return s
 
 
+def is_list(fixture):
+    """A List MPD's Periods are candidates (`ad`); any other alternative MPD
+    is recorded as `alternative` with its document (ADR 0097)."""
+    path = HERE.parents[2] / "spec-source" / fixture
+    path = path if path.exists() else HERE / fixture
+    return 'type="list"' in path.read_text(encoding="utf-8")
+
+
 def ad(start, end, fixture, cid):
-    return {"start": start, "end": end, "layout": "linear",
-            "shows": [{"element": "ad", "candidate": {"fixture": fixture, "id": cid}, "option": None}]}
+    shown = ({"element": "ad", "candidate": {"fixture": fixture, "id": cid}, "option": None} if is_list(fixture)
+             else {"element": "alternative", "document": fixture})
+    return {"start": start, "end": end, "layout": "linear", "shows": [shown]}
 
 
 def sel(main, cands):
     return [{"opportunity": {"fixture": main, "event_id": "1"}, "result": "presented",
-             "presented": [{"candidate": {"fixture": f, "id": c}, "option": None, "layout": "linear"} for f, c in cands]}]
+             "presented": [{"candidate": {"fixture": f, "id": c}, "option": None, "layout": "linear"} if is_list(f)
+                           else {"document": f, "layout": "linear"} for f, c in cands]}]
 
 
 def vector(name, doc, *, entry, fixtures, play_from, observe, summary, requests, selection, presentation,

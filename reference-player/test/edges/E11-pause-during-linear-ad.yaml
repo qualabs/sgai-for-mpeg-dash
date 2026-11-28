@@ -40,10 +40,7 @@ outcomes:
         event_id: '1'
       result: presented
       presented:
-      - candidate:
-          fixture: behaviour/fixtures/R4.8/alt.mpd
-          id: alt
-        option: null
+      - document: behaviour/fixtures/R4.8/alt.mpd
         layout: linear
     presentation:
     - start: 0
@@ -56,11 +53,8 @@ outcomes:
       end: 12000
       layout: linear
       shows:
-      - element: ad
-        candidate:
-          fixture: behaviour/fixtures/R4.8/alt.mpd
-          id: alt
-        option: null
+      - element: alternative
+        document: behaviour/fixtures/R4.8/alt.mpd
     - start: 12000
       end: 14000
       layout: none
