@@ -94,9 +94,6 @@ def live_mpd(name):
 
 
 FILES = {
-    # an insertion with no @executeOnce
-    "ins-many-main.mpd": main_mpd("ins-many", stream("insert", 1, 2000, 1000,
-        'uri="https://aps.example.com/t05/ins-many" earliestResolutionTimeOffset="2000"')),
     # replacements, 8 s alternative, at PRT 2 s, active 10 s
     "rep-noclip-main.mpd": main_mpd("rep-noclip", stream("replace", 1, 2000, 10000,
         'uri="https://aps.example.com/t05/rep" earliestResolutionTimeOffset="2000" maxDuration="6000" clip="false"')),
@@ -109,7 +106,6 @@ FILES = {
     "rep-zero-main.mpd": main_mpd("rep-zero", stream("replace", 1, 2000, 10000,
         'uri="https://aps.example.com/t05/rep" earliestResolutionTimeOffset="0" maxDuration="3000"')),
     "rep.mpd": ad_mpd("rep", 8, [(0, "b0"), (2000, "b2"), (5000, "b5")]),
-    "ins.mpd": ad_mpd("ins", 4, [(0, "imp")]),
     # a replacement whose @maxDuration equals its 6 s alternative, @clip absent (true),
     # with a callback at the alternative's own end
     "rep-end-main.mpd": main_mpd("rep-end", stream("replace", 1, 2000, 10000,

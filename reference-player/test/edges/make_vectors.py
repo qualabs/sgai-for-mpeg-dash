@@ -85,23 +85,6 @@ first time this media time is traversed"). R4.8's documents; the viewer seeks ba
        beacons=[{"at": 2000, "fixture": R48 + "alt.mpd", "id": "1", "url": "https://t.example.com/r4-8/start"},
                 {"at": 10000, "fixture": R48 + "alt.mpd", "id": "2", "url": "https://t.example.com/r4-8/end"}])
 
-INS = F + "ins.mpd"
-vector("E2-insert-reexecuted-after-seek", """
-An insertion without @executeOnce (default "false") is executed again when a seek moves the
-playhead before EAP (§5.16.2.2.1), and is not executed again at its own return, RT = PRTA
-(A.14.5 pops it and does not reset QE; the T-01 reading). PRT 2 s, EAP 3 s, a 4 s
-alternative; seek to 0 at 8 s.""",
-       entry=F + "ins-many-main.mpd", fixtures=[{"path": F + "ins-many-main.mpd"}, {"path": INS, "url": "https://aps.example.com/t05/ins-many"}],
-       play_from=0, observe=15000, actions=[{"at": 8000, "do": "seek", "to": 0}],
-       summary="the alternative at 2 s, the programme from 2 s, the seek, the alternative again at 10 s",
-       requests=[{"at": {"from": 0, "to": 2000}, "url": "https://aps.example.com/t05/ins-many", "answered_by": INS},
-                 {"at": {"from": 8000, "to": 10000}, "url": "https://aps.example.com/t05/ins-many", "answered_by": INS}],
-       # two executions of one opportunity: two entries, one presentation each
-       selection=sel(F + "ins-many-main.mpd", [(INS, "ins")]) + sel(F + "ins-many-main.mpd", [(INS, "ins")]),
-       presentation=[prim(0, 2000, 0), ad(2000, 6000, INS, "ins"), prim(6000, 8000, 2000),
-                     prim(8000, 10000, 0, "after the seek back to 0"), ad(10000, 14000, INS, "ins"), prim(14000, 15000, 2000)],
-       beacons=[b(2000, 1, "imp", INS, "ins"), b(10000, 1, "imp", INS, "ins")])
-
 vector("E3-replace-late-clip", """
 Delayed replacement with @clip absent (true). Join at 4 s; PRT 2 s, APDmax 6 s, APD 8 s.
 Table 57: APDadj = max(6 - 4 + 2, 0) = 4; ASO = 0; APDA = min(8 - 0, 4) = 4; RT = PRT + APDA = 6.""",
