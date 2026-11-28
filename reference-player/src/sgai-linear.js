@@ -27,6 +27,10 @@
 // player initialises, before anything is shown.
 //
 // Readings this file takes where the base leaves room (each said where used):
+// - an event the playhead reaches by playing up to it executes at PRTA = PRT
+//   (R4.12, ADR 0094): the latency of the tick that sees it is not a late
+//   start, so @clip takes nothing off the ad for it; a join, a seek or a
+//   previous alternative still playing make PRTA the playhead's position;
 // - after a termination the queue is not reset (A.14.5), so an insertion
 //   with @executeOnce="false" does not re-execute at RT = PRTA;
 // - before the alternative plays, only its first Linked Period is resolved;
@@ -547,7 +551,13 @@
     async execute(E, php, crossed = false) {
       const wasPlaying = !this.main.paused;
       this.main.pause();
-      const PRTA = php;
+      // R4.12: in normal playback (the playhead crossed PRT by playing up to
+      // it) the event counts as executed at its scheduled time, PRTA = PRT
+      // (§5.16.2.2.1 step 4); the latency of the tick that saw it is an
+      // implementation tolerance, not a late start, and @clip does not take
+      // it off the ad. Only a join, a seek or a previous alternative still
+      // playing (§5.16.2.2.6) make PRTA later than PRT.
+      const PRTA = crossed ? E.PRT : php;
       this.holding = E;
       // "The alternative MPD is resolved at each execution of the Event"
       // (§5.16.2.2.6): a resolution is used by one execution only.
@@ -569,11 +579,10 @@
       // (§5.16.4): its ASO is 0.
       const live = parts[0].live;
       const ASO = isReplace && E.startWithOffset && !live ? PRTA - E.PRT : 0;
-      const APDadj = isReplace && E.clip ? Math.max(E.APDmax - PRTA + E.PRT, 0) : E.APDmax;
-      // An execution on time is still late by the time between PRT and the
-      // tick that saw it; @clip's APDadj takes exactly that off the end.
-      const lag = crossed ? PRTA - E.PRT : 0;
-      const alt = { E, parts, PRTA, ASO, APDadj, lag, wasPlaying, index: -1, started: false, startWall: Date.now(),
+      const APDadj = isReplace && E.clip ? Math.max(E.APDmax - (PRTA - E.PRT), 0) : E.APDmax;
+      // `stoppedAt`: where the primary was paused (PRTA plus the tick's
+      // latency in normal playback); an insertion resumes there (RT = PRTA).
+      const alt = { E, parts, PRTA, stoppedAt: php, ASO, APDadj, wasPlaying, index: -1, started: false, startWall: Date.now(),
         rate: this.main.playbackRate || 1, fired: new Set() };
       // "If at time PRTA the duration APDA is determined to be 0, the event is
       // not executed" (§5.16.2.2.1 step 3).
@@ -581,7 +590,7 @@
       if (!(this.apda(alt) > 0)) return this.failed(E, wasPlaying, 'APDA is 0', parts);
       this.holding = null;
       this.alt = alt;
-      this.log('linear:execute', { key: E.key, PRT: E.PRT, PRTA, lag, ASO, APDadj, APD: this.apd(alt), APDA: this.apda(alt), parts: parts.map((p) => p.id) });
+      this.log('linear:execute', { key: E.key, PRT: E.PRT, PRTA, at: php, onTime: crossed, ASO, APDadj, APD: this.apd(alt), APDA: this.apda(alt), parts: parts.map((p) => p.id) });
       // ASO falls in the Part whose span holds it.
       let i = parts.findIndex((p) => ASO < p.start + p.duration);
       if (i < 0) i = parts.length - 1;
@@ -749,7 +758,9 @@
     // Table 57: RT, the time the primary resumes at.
     returnTime(alt, APDA) {
       const E = alt.E;
-      if (E.scheme === INSERT) return alt.PRTA;
+      // Insertion: RT = PRTA, the primary where it was paused (the tick's
+      // latency past PRT is not a time shift, R4.12).
+      if (E.scheme === INSERT) return alt.stoppedAt;
       if (E.returnOffset !== null) return E.PRT + E.returnOffset;
       if (!E.clip) return alt.PRTA + APDA;
       return E.PRT + APDA;
@@ -796,16 +807,11 @@
       // duration (Table 57's APDE) is what played.
       if (!isFinite(APDA)) APDA = Math.max(this.altPosition(alt) - alt.ASO, 0);
       const RT = this.returnTime(alt, APDA);
-      // The callbacks up to where the alternative stops. A stop within EPS of
-      // the Part's end, or within the lag of an execution on time, counts as
-      // its end, as when it plays to it: otherwise @clip would take an ad's
-      // own end-of-ad callback for the time a Player needs to see PRT (an
-      // event at the Period's end has no media sample of its own either).
+      // The callbacks up to where the alternative stops (APDA on its
+      // timeline), the instant itself included: an event at the Period's end
+      // is dispatched when the presentation reaches that end (R1.8).
       const cur = alt.parts[alt.index];
-      if (cur && cur.shown) {
-        const reached = cur.origin + APDA + alt.ASO - cur.start;
-        this.fireCallbacks(alt, cur, reached >= cur.duration - Math.max(EPS, alt.lag) ? cur.duration : reached);
-      }
+      if (cur && cur.shown) this.fireCallbacks(alt, cur, cur.origin + APDA + alt.ASO - cur.start);
       this.alt = null;
       for (const p of alt.parts) p.destroy();
       this.gated = false;
