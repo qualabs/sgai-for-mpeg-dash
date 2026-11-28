@@ -1,0 +1,6 @@
+PASS            R4.8 D1                      requests      1 request(s) as expected
+FAIL            R4.8 D1                      selection     selection[0] event 1 (urn:mpeg:dash:event:alternativeMPD:insert:2025) of behaviour/fixtures/R4.8/main.mpd (presented): expected linear behaviour/fixtures/R4.8/alt.mpd:alt option null; observed linear [alternative behaviour/fixtures/R4.8/alt.mpd]
+FAIL            R4.8 D1                      presentation  presentation[1] 2000..10000 expected linear [ad behaviour/fixtures/R4.8/alt.mpd:alt option null]; observed linear [alternative behaviour/fixtures/R4.8/alt.mpd] from 2005 to 9980 [startup 383; observed: 0..2005 none [primary] from 12; 2005..9980 linear [alternative behaviour/fixtures/R4.8/alt.mpd]; 9980..12000 none [primary] from 2071]
+PASS            R4.8 D1                      beacons       2 beacon(s) as expected
+note: R4.8 D1: longest transition hold: 8 ms of transition at session 1989 ms, 8 ms held (1 transition(s))
+exit 1: PASS 2  FAIL 2  NOT_VERIFIABLE 0; wall 14.7 s; content 0.0 s (0 ffmpeg runs, 3 cuts from the cache), players 13.7 s

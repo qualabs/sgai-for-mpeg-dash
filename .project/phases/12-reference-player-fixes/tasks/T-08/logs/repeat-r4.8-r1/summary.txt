@@ -1,0 +1,5 @@
+2 PASS, 2 FAIL
+FAIL R4.8 D1 selection | expected: selection[0] event 1 (urn:mpeg:dash:event:alternativeMPD:insert:2025) of behaviour/fixtures/R4.8/main.mpd (presented): expected linear behaviour/fixtures/R4.8/alt.mpd:alt option null | observed: observed linear [alternative behaviour/fixtures/R4.8/alt.mpd] | log: .project/phases/12-reference-player-fixes/tasks/T-08/logs/repeat-r4.8-r1/behaviour.log:2
+FAIL R4.8 D1 presentation | expected: presentation[1] 2000..10000 expected linear [ad behaviour/fixtures/R4.8/alt.mpd:alt option null] | observed: observed linear [alternative behaviour/fixtures/R4.8/alt.mpd] from 2010 to 9980 [startup 358; observed: 0..2010 none [primary] from 8; 2010..9980 linear [alternative behaviour/fixtures/R4.8/alt.mpd... | log: .project/phases/12-reference-player-fixes/tasks/T-08/logs/repeat-r4.8-r1/behaviour.log:3
+exit 1; wall 15.2 s; 1 note(s) in the log; full log: .project/phases/12-reference-player-fixes/tasks/T-08/logs/repeat-r4.8-r1/behaviour.log
+exit 1
