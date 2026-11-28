@@ -1,0 +1,6 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-03/logs/after-targets --reference /run/user/1000/cto/t03-202611280129-20094/final --only R36.1,R36.8,UC-08,R13.1,R34.6,R4.12,R1.8,R1.9,R40.6,UC-14
+ 01:57:29 up 15 days,  7:52,  0 users,  load average: 2.58, 3.57, 3.93
+155 PASS
+exit 0; wall 1621.7 s; 12 note(s) in the log; full log: .project/phases/12-reference-player-fixes/tasks/T-03/logs/after-targets/behaviour.log
+exit 0
+ 02:24:32 up 15 days,  8:19,  0 users,  load average: 2.52, 2.96, 3.47

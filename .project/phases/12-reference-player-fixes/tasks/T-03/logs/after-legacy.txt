@@ -1,0 +1,6 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-03/logs/after-legacy --reference /run/user/1000/cto/t03-202611280129-20094/final --class legacy --only UC-07,UC-11,UC-14,UC-17,UC-22
+ 02:24:32 up 15 days,  8:19,  0 users,  load average: 2.52, 2.96, 3.47
+24 PASS
+exit 0; wall 1555.9 s; full log: .project/phases/12-reference-player-fixes/tasks/T-03/logs/after-legacy/behaviour.log
+exit 0
+ 02:50:28 up 15 days,  8:45,  0 users,  load average: 2.41, 3.07, 3.27
