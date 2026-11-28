@@ -1,0 +1,3 @@
+52 PASS
+exit 0; wall 5684.7 s; full log: .project/phases/12-reference-player-fixes/tasks/T-08/logs/run5-uc05/behaviour.log
+exit 0
