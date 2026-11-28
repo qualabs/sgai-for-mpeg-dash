@@ -1,0 +1,25 @@
+## R6.8 mutation: the duplicate key includes @id (two events with different @id never collide)
+$ python -I bin/test_conformance_spec.py -k R6.8   (mutated copy)
+AssertionError: False is not true : spec-R6.8-same-url-same-time: R6.8 gave no FAIL containing 'Event'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.055s
+
+FAILED (failures=1)
+$ python -I bin/test_conformance_spec.py -k R6.8   (restored)
+Ran 1 test in 0.093s
+
+OK
+
+## S-REF mutation: the scheme is not compared
+$ python3 bin/test_check_scenarios.py -k opportunity_scheme   (mutated copy)
+AssertionError: [] is not true : []
+
+----------------------------------------------------------------------
+Ran 1 test in 3.566s
+
+FAILED (failures=1)
+$ python3 bin/test_check_scenarios.py -k opportunity   (restored)
+Ran 3 tests in 7.554s
+
+OK

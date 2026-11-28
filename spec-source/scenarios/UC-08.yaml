@@ -62,15 +62,19 @@ outcomes:
         url: https://ads-cdn.example.com/nl/801/cr801v.mpd
         answered_by: examples/annex-h/H.6-1.mpd
       - &req_pause
-        # H.3: "this Player resolves at the pause instead, at 5:10". The
-        # second request of H.3-1.http; `matches` compares only a file's first
-        # request, so it is not set here.
-        at: 30000
+        # The pause window (H.2-1: from 0, earliestResolutionTimeOffset 0)
+        # may be resolved from its start, never before it (R36.1): any time
+        # from the session's start to the pause. H.3: "the Player may resolve
+        # it from the start of playback; this Player resolves at the pause
+        # instead". The second request of H.3-1.http; `matches` compares only
+        # a file's first request, so it is not set here.
+        at: {from: 0, to: 30000}
         url: https://aps.example.com/nl/pause?t=film20
         query: {sgai-allowed-layouts: pause-fullscreen pause-partial}
         answered_by: examples/annex-h/H.5-1.xml
       - &sub802
-        at: 30000
+        # With the pause document, whenever it was resolved.
+        at: {from: 0, to: 30000}
         url: https://ads-cdn.example.com/pz/802/cr802v.mpd
         answered_by: examples/annex-h/H.6-2.mpd
     selection:

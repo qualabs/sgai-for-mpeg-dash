@@ -1,0 +1,9 @@
+PASS            R36.8-1 D4                   requests      1 request(s) as expected
+PASS            R36.8-1 D4                   selection     1 opportunit(y/ies) as expected
+FAIL            R36.8-1 D4                   presentation  presentation[1] 2500..5000..5500 expected none [primary from 2500]; observed none [nothing] from 2510 to 5532 [startup 309; observed: 0..2510 none [primary] from 10; 2510..5532 none [nothing]; 5532..10007 pause-fullscreen [ad behaviour/fixtures/R36.8/pause.xml:#1 option #1]; 10007..13000 none [primary] from 2561]
+PASS            R36.8-1 D4                   beacons       no beacon, as expected
+NOT_APPLICABLE  R36.8-2 D4                   requests      requests not compared: R36.8 binds what is on screen; whether a Player that got no answer asks again within the pause is its own choice.
+PASS            R36.8-2 D4                   selection     no opportunity, as expected
+FAIL            R36.8-2 D4                   presentation  presentation[1] 2500..16000 expected none [primary from 2500]; observed none [nothing] from 2521 to 16010 [startup 242; observed: 0..2521 none [primary] from 15; 2521..16010 none [nothing]; 16010..18000 none [primary] from 2582]
+PASS            R36.8-2 D4                   beacons       no beacon, as expected
+exit 1: PASS 5  FAIL 2  NOT_VERIFIABLE 0; wall 34.8 s; content 0.0 s (0 ffmpeg runs, 2 cuts from the cache), players 33.7 s

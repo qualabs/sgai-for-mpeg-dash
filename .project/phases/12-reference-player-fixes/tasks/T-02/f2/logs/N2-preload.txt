@@ -1,0 +1,5 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N2-preload --reference /run/user/1000/cto/t02f2-20261127194846-21689/mut/preload --only R36.8,UC-08
+ 20:08:54 up 15 days,  2:04,  0 users,  load average: 4.12, 5.35, 5.07
+27 PASS
+exit 0; wall 542.0 s; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N2-preload/behaviour.log
+exit 0

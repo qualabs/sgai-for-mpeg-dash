@@ -1,0 +1,9 @@
+PASS            R36.8-1 D4                   requests      1 request(s) as expected
+PASS            R36.8-1 D4                   selection     1 opportunit(y/ies) as expected
+PASS            R36.8-1 D4                   presentation  4 segment(s) as expected; startup 374 before the first frame
+PASS            R36.8-1 D4                   beacons       no beacon, as expected
+NOT_APPLICABLE  R36.8-2 D4                   requests      requests not compared: R36.8 binds what is on screen; whether a Player that got no answer asks again within the pause is its own choice.
+PASS            R36.8-2 D4                   selection     no opportunity, as expected
+FAIL            R36.8-2 D4                   presentation  observed a change at 12507 from none [primary (paused)] to none [primary], which the vector does not have; presentation[2] expected a change at 16003.0 to none [primary from 2500]; none observed within 250 (on screen: none [primary] from 12507); presentation[2] primary from expected 2500, observed 6008 [startup 194; observed: 0..2504 none [primary] from 13; 2504..12507 none [primary (paused)] from 2515; 12507..18000 none [primary] from 2515]
+PASS            R36.8-2 D4                   beacons       no beacon, as expected
+exit 1: PASS 6  FAIL 1  NOT_VERIFIABLE 0; wall 34.5 s; content 0.0 s (0 ffmpeg runs, 2 cuts from the cache), players 33.7 s

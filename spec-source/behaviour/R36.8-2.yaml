@@ -1,0 +1,50 @@
+# R36.8 — "If no usable resolution arrives within a time the Player chooses,
+# the pause continues with no ad, as for an empty resolution (R30)", and until
+# then "MUST keep the paused primary frame on screen ... MUST NOT cover it with
+# a blank or loading surface".
+#
+# The window and documents of R36.8-1 (fixtures/R36.8/); the test APS never
+# answers. The viewer pauses at 2.5 s and stays paused 13.5 s, past any
+# reasonable wait, then resumes at 16 s.
+#
+# What the harness sees of "a blank or loading surface": the primary not
+# shown (hidden, off screen, transparent) or an ad surface while nothing has
+# been resolved. A surface laid over the primary that is not marked and does
+# not hide it is not seen: the harness computes no occlusion.
+format: sgai-scenario/1
+criterion: R36.8
+criterion_sha256: 0147b4b4ee021b87f9dc135a303d7321d686c6e81be9d495311db66448fd8181
+timescale: 1000
+tolerance: 250
+play_from: 0
+observe_until: 18000
+entry: behaviour/fixtures/R36.8/main.mpd
+fixtures:
+  - path: behaviour/fixtures/R36.8/main.mpd
+    class: publisher-mpd
+player_capabilities:
+  D4: {sgai-video-decoders: 1, sgai-image-over-video: 1, sgai-html-over-video: 0, sgai-custom-layout: 0, sgai-ad-audio: 0}
+sends_capabilities: []
+aps:
+  - {url: "https://aps.example.com/b/r36-8/pause", no_response: true}
+actions:
+  - {at: 2500, do: pause}
+  - {at: 16000, do: resume}
+
+outcomes:
+  D4:
+    summary: >-
+      Decides "If no usable resolution arrives within a time the Player
+      chooses, the pause continues with no ad": the APS never answers; the
+      paused frame alone from the pause to the viewer's resume at 16 s,
+      then the primary content from where it paused.
+    requests: []
+    requests_not_compared: >-
+      R36.8 binds what is on screen; whether a Player that got no answer
+      asks again within the pause is its own choice.
+    selection: []
+    presentation:
+      - {start: 0, end: 2500, layout: none, shows: [{element: primary, from: 0}]}
+      - {start: 2500, end: 16000, layout: none, shows: [{element: primary, from: 2500}], note: "the paused frame, nothing over it"}
+      - {start: 16000, end: 18000, layout: none, shows: [{element: primary, from: 2500}]}
+    beacons: []

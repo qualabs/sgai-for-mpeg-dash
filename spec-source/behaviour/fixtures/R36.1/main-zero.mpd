@@ -7,7 +7,7 @@
      minBufferTime="PT2S">
   <BaseURL>https://content.example.com/behaviour/</BaseURL>
   <Period id="main" start="PT0S">
-    <!-- 10 s to 12 s, resolvable only when it fires. -->
+    <!-- 10 s to 12 s, resolvable from its start, never before it. -->
     <EventStream schemeIdUri="urn:svta:dash:sgai-overlay:2026" timescale="1000">
       <Event id="1" presentationTime="10000" duration="2000">
         <svta:OverlayPresentation

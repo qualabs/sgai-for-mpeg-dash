@@ -1,0 +1,7 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N2-mutant-blank --reference /run/user/1000/cto/t02f2-20261127194846-21689/mut/blank --only R36.8
+ 20:07:44 up 15 days,  2:03,  0 users,  load average: 6.13, 5.86, 5.20
+5 PASS, 2 FAIL
+FAIL R36.8-1 D4 presentation | expected: presentation[1] 2500..5000..5500 expected none [primary from 2500] | observed: observed none [nothing] from 2510 to 5532 [startup 309; observed: 0..2510 none [primary] from 10; 2510..5532 none [nothing]; 5532..10007 pause-fullscreen [ad behaviour/fixtures/R36.8/pause.xml:#1 o... | log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N2-mutant-blank/behaviour.log:3
+FAIL R36.8-2 D4 presentation | expected: presentation[1] 2500..16000 expected none [primary from 2500] | observed: observed none [nothing] from 2521 to 16010 [startup 242; observed: 0..2521 none [primary] from 15; 2521..16010 none [nothing]; 16010..18000 none [primary] from 2582] | log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N2-mutant-blank/behaviour.log:7
+exit 1; wall 34.8 s; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N2-mutant-blank/behaviour.log
+exit 1

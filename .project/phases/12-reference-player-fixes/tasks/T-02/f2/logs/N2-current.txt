@@ -1,0 +1,6 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N2-current --only R36.1,R36.8,UC-08
+ 19:55:36 up 15 days,  1:51,  0 users,  load average: 4.29, 4.62, 4.70
+50 PASS, 1 FAIL
+FAIL UC-08 D1 presentation | expected: observed a change at 30364 from pause-fullscreen [primary (paused)] to pause-fullscreen [ad examples/annex-h/H.5-1.xml:#1 option #1], which the vector does not have; presentation[2] 30000..60000 ex... | observed: observed pause-fullscreen [primary (paused)] from 30094 to 30364 [startup 188; observed: 0..20009 none [primary] from 280004; 20009..30094 overlay-lower-third [primary, ad examples/annex-h/H.4-1.xm... | log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N2-current/behaviour.log:35
+exit 1; wall 635.0 s; 2 note(s) in the log; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N2-current/behaviour.log
+exit 1

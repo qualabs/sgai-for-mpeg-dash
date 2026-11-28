@@ -1,0 +1,6 @@
+$ python3 bin/check-dash-conformance.py --behaviour --concurrency 1 --log-dir .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N2-mutant-resume-on-fail --reference /run/user/1000/cto/t02f2-20261127194846-21689/mut/resume-on-fail --only R36.8
+ 20:08:19 up 15 days,  2:03,  0 users,  load average: 5.10, 5.66, 5.16
+6 PASS, 1 FAIL
+FAIL R36.8-2 D4 presentation | expected: observed a change at 12507 from none [primary (paused)] to none [primary], which the vector does not have; presentation[2] expected a change at 16003.0 to none [primary from 2500] | observed: none observed within 250 (on screen: none [primary] from 12507); presentation[2] primary from expected 2500, observed 6008 [startup 194; observed: 0..2504 none [primary] from 13; 2504..12507 none [... | log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N2-mutant-resume-on-fail/behaviour.log:7
+exit 1; wall 34.5 s; full log: .project/phases/12-reference-player-fixes/tasks/T-02/f2/logs/N2-mutant-resume-on-fail/behaviour.log
+exit 1
