@@ -1,0 +1,3 @@
+262 PASS
+exit 0; wall 605.0 s; 11 note(s) in the log; full log: .project/phases/12-reference-player-fixes/tasks/T-08/logs/run1-criteria/behaviour.log
+exit 0

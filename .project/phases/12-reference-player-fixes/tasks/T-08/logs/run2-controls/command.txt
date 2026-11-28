@@ -1,0 +1,1 @@
+python3 -B bin/check-dash-conformance.py --behaviour --clock presentation --concurrency 2 --log-dir .project/phases/12-reference-player-fixes/tasks/T-08/logs/run2-controls --out-json .project/phases/12-reference-player-fixes/tasks/T-08/logs/run2-controls/results.json --only UC-01\,UC-02\,R1.4\,R4.2\,R4.7\,R4.8\,R4.9\,R4.10\,R17.1\,R17.2\,R17.5 

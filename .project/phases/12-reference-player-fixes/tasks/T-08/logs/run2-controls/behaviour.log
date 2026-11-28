@@ -1,0 +1,126 @@
+PASS            UC-01 D1                     requests      3 request(s) as expected
+PASS            UC-01 D1                     selection     1 opportunit(y/ies) as expected
+PASS            UC-01 D1                     presentation  3 segment(s) as expected; startup 1133 before the first frame
+PASS            UC-01 D1                     beacons       9 beacon(s) as expected
+PASS            UC-01 D2                     requests      3 request(s) as expected
+PASS            UC-01 D2                     selection     1 opportunit(y/ies) as expected
+PASS            UC-01 D2                     presentation  3 segment(s) as expected; startup 1019 before the first frame
+PASS            UC-01 D2                     beacons       9 beacon(s) as expected
+PASS            UC-01 D3                     requests      3 request(s) as expected
+PASS            UC-01 D3                     selection     1 opportunit(y/ies) as expected
+PASS            UC-01 D3                     presentation  3 segment(s) as expected; startup 664 before the first frame
+PASS            UC-01 D3                     beacons       9 beacon(s) as expected
+PASS            UC-01 D4                     requests      3 request(s) as expected
+PASS            UC-01 D4                     selection     1 opportunit(y/ies) as expected
+PASS            UC-01 D4                     presentation  3 segment(s) as expected; startup 570 before the first frame
+PASS            UC-01 D4                     beacons       9 beacon(s) as expected
+PASS            UC-01 D5                     requests      3 request(s) as expected
+PASS            UC-01 D5                     selection     1 opportunit(y/ies) as expected
+PASS            UC-01 D5                     presentation  3 segment(s) as expected; startup 502 before the first frame
+PASS            UC-01 D5                     beacons       9 beacon(s) as expected
+PASS            UC-02 D1                     requests      2 request(s) as expected
+PASS            UC-02 D1                     selection     1 opportunit(y/ies) as expected
+PASS            UC-02 D1                     presentation  3 segment(s) as expected; startup 327 before the first frame
+PASS            UC-02 D1                     beacons       5 beacon(s) as expected
+PASS            UC-02 D2                     requests      2 request(s) as expected
+PASS            UC-02 D2                     selection     1 opportunit(y/ies) as expected
+PASS            UC-02 D2                     presentation  3 segment(s) as expected; startup 230 before the first frame
+PASS            UC-02 D2                     beacons       5 beacon(s) as expected
+PASS            UC-02 D3                     requests      2 request(s) as expected
+PASS            UC-02 D3                     selection     1 opportunit(y/ies) as expected
+PASS            UC-02 D3                     presentation  3 segment(s) as expected; startup 282 before the first frame
+PASS            UC-02 D3                     beacons       5 beacon(s) as expected
+PASS            UC-02 D4                     requests      2 request(s) as expected
+PASS            UC-02 D4                     selection     1 opportunit(y/ies) as expected
+PASS            UC-02 D4                     presentation  3 segment(s) as expected; startup 215 before the first frame
+PASS            UC-02 D4                     beacons       5 beacon(s) as expected
+PASS            UC-02 D5                     requests      2 request(s) as expected
+PASS            UC-02 D5                     selection     1 opportunit(y/ies) as expected
+PASS            UC-02 D5                     presentation  3 segment(s) as expected; startup 202 before the first frame
+PASS            UC-02 D5                     beacons       5 beacon(s) as expected
+PASS            UC-02 D1 [trick-play-2x]     requests      2 request(s) as expected
+PASS            UC-02 D1 [trick-play-2x]     selection     1 opportunit(y/ies) as expected
+PASS            UC-02 D1 [trick-play-2x]     presentation  3 segment(s) as expected; startup 221 before the first frame
+PASS            UC-02 D1 [trick-play-2x]     beacons       5 beacon(s) as expected
+PASS            UC-02 D2 [trick-play-2x]     requests      2 request(s) as expected
+PASS            UC-02 D2 [trick-play-2x]     selection     1 opportunit(y/ies) as expected
+PASS            UC-02 D2 [trick-play-2x]     presentation  3 segment(s) as expected; startup 209 before the first frame
+PASS            UC-02 D2 [trick-play-2x]     beacons       5 beacon(s) as expected
+PASS            UC-02 D3 [trick-play-2x]     requests      2 request(s) as expected
+PASS            UC-02 D3 [trick-play-2x]     selection     1 opportunit(y/ies) as expected
+PASS            UC-02 D3 [trick-play-2x]     presentation  3 segment(s) as expected; startup 402 before the first frame
+PASS            UC-02 D3 [trick-play-2x]     beacons       5 beacon(s) as expected
+PASS            UC-02 D4 [trick-play-2x]     requests      2 request(s) as expected
+PASS            UC-02 D4 [trick-play-2x]     selection     1 opportunit(y/ies) as expected
+PASS            UC-02 D4 [trick-play-2x]     presentation  3 segment(s) as expected; startup 231 before the first frame
+PASS            UC-02 D4 [trick-play-2x]     beacons       5 beacon(s) as expected
+PASS            UC-02 D5 [trick-play-2x]     requests      2 request(s) as expected
+PASS            UC-02 D5 [trick-play-2x]     selection     1 opportunit(y/ies) as expected
+PASS            UC-02 D5 [trick-play-2x]     presentation  3 segment(s) as expected; startup 258 before the first frame
+PASS            UC-02 D5 [trick-play-2x]     beacons       5 beacon(s) as expected
+PASS            R1.4 D1                      requests      2 request(s) as expected
+PASS            R1.4 D1                      selection     1 opportunit(y/ies) as expected
+PASS            R1.4 D1                      presentation  3 segment(s) as expected; startup 267 before the first frame
+PASS            R1.4 D1                      beacons       1 beacon(s) as expected
+PASS            R4.2-1 D4                    requests      1 request(s) as expected
+PASS            R4.2-1 D4                    selection     1 opportunit(y/ies) as expected
+PASS            R4.2-1 D4                    presentation  4 segment(s) as expected; startup 192 before the first frame
+PASS            R4.2-1 D4                    beacons       3 beacon(s) as expected
+PASS            R4.2-2 D1                    requests      3 request(s) as expected
+PASS            R4.2-2 D1                    selection     1 opportunit(y/ies) as expected
+PASS            R4.2-2 D1                    presentation  4 segment(s) as expected; startup 187 before the first frame
+PASS            R4.2-2 D1                    beacons       2 beacon(s) as expected
+PASS            R4.7-1 D1                    requests      no document request, as expected
+PASS            R4.7-1 D1                    selection     no opportunity, as expected
+PASS            R4.7-1 D1                    presentation  1 segment(s) as expected; startup 181 before the first frame
+PASS            R4.7-1 D1                    beacons       no beacon, as expected
+PASS            R4.7-2 D4                    requests      no document request, as expected
+PASS            R4.7-2 D4                    selection     no opportunity, as expected
+PASS            R4.7-2 D4                    presentation  1 segment(s) as expected; startup 188 before the first frame
+PASS            R4.7-2 D4                    beacons       no beacon, as expected
+PASS            R4.8 D1                      requests      1 request(s) as expected
+FAIL            R4.8 D1                      selection     selection[0] event 1 (urn:mpeg:dash:event:alternativeMPD:insert:2025) of behaviour/fixtures/R4.8/main.mpd (presented): expected linear behaviour/fixtures/R4.8/alt.mpd:alt option null; observed linear [alternative behaviour/fixtures/R4.8/alt.mpd]
+FAIL            R4.8 D1                      presentation  presentation[1] 2000..10000 expected linear [ad behaviour/fixtures/R4.8/alt.mpd:alt option null]; observed linear [alternative behaviour/fixtures/R4.8/alt.mpd] from 2002 to 9980 [startup 202; observed: 0..2002 none [primary] from 6; 2002..9980 linear [alternative behaviour/fixtures/R4.8/alt.mpd]; 9980..12000 none [primary] from 2072]
+PASS            R4.8 D1                      beacons       2 beacon(s) as expected
+PASS            R4.9 D4                      requests      1 request(s) as expected
+PASS            R4.9 D4                      selection     1 opportunit(y/ies) as expected
+PASS            R4.9 D4                      presentation  3 segment(s) as expected; startup 168 before the first frame
+PASS            R4.9 D4                      beacons       1 beacon(s) as expected
+NOT_APPLICABLE  R4.10 D1                     requests      requests not compared: R4.10 forbids presenting ads from the slot, not requesting its resolution document
+PASS            R4.10 D1                     selection     no opportunity, as expected
+PASS            R4.10 D1                     presentation  1 segment(s) as expected; startup 168 before the first frame
+PASS            R4.10 D1                     beacons       no beacon, as expected
+NOT_APPLICABLE  R4.10 D4                     requests      requests not compared: R4.10 forbids presenting ads from the slot, not requesting its resolution document
+PASS            R4.10 D4                     selection     no opportunity, as expected
+PASS            R4.10 D4                     presentation  1 segment(s) as expected; startup 190 before the first frame
+PASS            R4.10 D4                     beacons       no beacon, as expected
+PASS            R17.1 D1                     requests      2 request(s) as expected
+PASS            R17.1 D1                     selection     2 opportunit(y/ies) as expected
+PASS            R17.1 D1                     presentation  5 segment(s) as expected; startup 201 before the first frame
+PASS            R17.1 D1                     beacons       3 beacon(s) as expected
+PASS            R17.2-2 D1                   requests      2 request(s) as expected
+PASS            R17.2-2 D1                   selection     2 opportunit(y/ies) as expected
+PASS            R17.2-2 D1                   presentation  6 segment(s) as expected; startup 200 before the first frame
+PASS            R17.2-2 D1                   beacons       3 beacon(s) as expected
+PASS            R17.2 D1                     requests      2 request(s) as expected
+PASS            R17.2 D1                     selection     2 opportunit(y/ies) as expected
+PASS            R17.2 D1                     presentation  5 segment(s) as expected; startup 259 before the first frame
+PASS            R17.2 D1                     beacons       3 beacon(s) as expected
+PASS            R17.5 D1                     requests      3 request(s) as expected
+PASS            R17.5 D1                     selection     2 opportunit(y/ies) as expected
+PASS            R17.5 D1                     presentation  5 segment(s) as expected; startup 310 before the first frame
+PASS            R17.5 D1                     beacons       3 beacon(s) as expected
+note: UC-02 D1: longest transition hold: 3 ms of transition at session 29993 ms, 3 ms held (1 transition(s))
+note: UC-02 D2: longest transition hold: 8 ms of transition at session 29990 ms, 8 ms held (1 transition(s))
+note: UC-02 D3: longest transition hold: 11 ms of transition at session 29973 ms, 11 ms held (1 transition(s))
+note: UC-02 D4: longest transition hold: 4 ms of transition at session 29988 ms, 4 ms held (1 transition(s))
+note: UC-02 D5: longest transition hold: 6 ms of transition at session 29990 ms, 6 ms held (1 transition(s))
+note: UC-02 D1 [trick-play-2x]: longest transition hold: 5 ms of transition at session 15002 ms, 5 ms held (1 transition(s))
+note: UC-02 D2 [trick-play-2x]: longest transition hold: 23 ms of transition at session 14986 ms, 23 ms held (1 transition(s))
+note: UC-02 D3 [trick-play-2x]: longest transition hold: 5 ms of transition at session 14999 ms, 5 ms held (1 transition(s))
+note: UC-02 D4 [trick-play-2x]: longest transition hold: 7 ms of transition at session 15002 ms, 7 ms held (1 transition(s))
+note: UC-02 D5 [trick-play-2x]: longest transition hold: 5 ms of transition at session 15012 ms, 5 ms held (1 transition(s))
+note: R4.2-2 D1: longest transition hold: 4 ms of transition at session 1985 ms, 4 ms held (1 transition(s))
+note: R4.8 D1: longest transition hold: 13 ms of transition at session 1989 ms, 13 ms held (1 transition(s))
+note: R17.5 D1: longest transition hold: 6 ms of transition at session 2994 ms, 6 ms held (1 transition(s))
+exit 1: PASS 108  FAIL 2  NOT_VERIFIABLE 0; wall 540.8 s; content 0.1 s (0 ffmpeg runs, 10 cuts from the cache), players 538.8 s
